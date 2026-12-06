@@ -5,9 +5,9 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { TokenService } from '../token/token.service.js';
-import { Role } from '../generated/prisma/enums.js';
-import { Prisma } from '../generated/prisma/client.js';
+
 import { PasswordService } from './password.service.js';
+import { Prisma, Role } from '../prisma/generated/client.js';
 
 @Injectable()
 export class AuthService {

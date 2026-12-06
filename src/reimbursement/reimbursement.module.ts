@@ -4,6 +4,7 @@ import { ReimbursementService } from './reimbursement.service.js';
 
 @Module({
   controllers: [ReimbursementController],
-  providers: [ReimbursementService]
+  providers: [ReimbursementService],
+  imports: [],
 })
 export class ReimbursementModule {}
