@@ -1,8 +1,21 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
+import { z } from 'zod';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
-  imports: [ConfigModule.forRoot({ isGlobal: true })],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+      validationSchema: z.object({
+        NODE_ENV: z
+          .enum(['development', 'production', 'test'])
+          .default('development'),
+        DATABASE_URL: z.string(),
+      }),
+    }),
+    AuthModule,
+  ],
   controllers: [],
   providers: [],
 })
