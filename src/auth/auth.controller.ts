@@ -22,15 +22,20 @@ export class AuthController {
     return this.auth.register(dto.email, dto.password);
   }
 
-  @Public() // o access token pode já ter expirado
+  @Public()
   @Post('refresh')
   refresh(@Body('refreshToken') refreshToken: string) {
     return this.auth.refresh(refreshToken);
   }
 
-  @Post('logout') // protegida: precisa saber quem é
+  @Post('logout')
   @HttpCode(204)
   async logout(@CurrentUser('id') userId: string) {
     await this.auth.revokeAll(userId);
+  }
+
+  @Post('me')
+  async me(@CurrentUser('id') userId: string) {
+    await this.auth.me(userId);
   }
 }

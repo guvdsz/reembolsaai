@@ -57,11 +57,53 @@ export class AuthService {
     });
   }
 
-  private async issuePair(userId: string, tokenVersion: number, role: Role) {
+  async me(userId: string) {
+    const user = await this.prismaService.user.findUnique({
+      where: { id: userId },
+      select: { id: true, name: true, email: true, role: true },
+    });
+
+    if (!user) {
+      throw new UnauthorizedException();
+    }
+
     return {
-      accessToken: await this.tokensService.signAccess(userId, role),
-      refreshToken: await this.tokensService.signRefresh(userId, tokenVersion),
+      id: user.id,
+      nome: user.name,
+      email: user.email,
+      papel: user.role,
     };
+  }
+
+  private async issuePair(userId: string, tokenVersion: number, role: Role) {
+    const accessToken = await this.tokensService.signAccess(userId, role);
+    const refreshToken = await this.tokensService.signRefresh(
+      userId,
+      tokenVersion,
+    );
+
+    const accessPayload = await this.tokensService.verifyAccess(accessToken);
+    const refreshPayload = await this.tokensService.verifyRefresh(refreshToken);
+
+    if (
+      !accessPayload ||
+      !refreshPayload ||
+      typeof accessPayload.exp !== 'number' ||
+      typeof refreshPayload.exp !== 'number'
+    ) {
+      throw new UnauthorizedException();
+    }
+
+    return {
+      accessToken,
+      accessTokenExpiresIn: this.getExpiresIn(accessPayload.exp),
+      refreshToken,
+      refreshTokenExpiresIn: this.getExpiresIn(refreshPayload.exp),
+    };
+  }
+
+  private getExpiresIn(exp: number): number {
+    return Math.max(0, exp - Math.floor(Date.now() / 1000));
   }
 
   private async createUser(email: string, passwordHash: string) {

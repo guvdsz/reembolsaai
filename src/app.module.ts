@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { z } from 'zod';
 import { AuthModule } from './auth/auth.module.js';
+import { ExtractionModule } from './extraction/extraction.module.js';
+import { ReimbursementModule } from './reimbursement/reimbursement.module.js';
 
 @Module({
   imports: [
@@ -15,6 +17,8 @@ import { AuthModule } from './auth/auth.module.js';
       }),
     }),
     AuthModule,
+    ExtractionModule,
+    ReimbursementModule,
   ],
   controllers: [],
   providers: [],
