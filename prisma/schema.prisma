@@ -20,8 +20,9 @@ model User {
   tokenVersion Int    @default(0)
   role         Role   @default(EMPLOYEE)
 
-  companyId      String
-  company        Company         @relation(fields: [companyId], references: [id])
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id])
+
   reimbursements Reimbursement[]
   decisions      Decision[]
 }
@@ -43,9 +44,10 @@ enum Category {
 }
 
 model Company {
-  id             String          @id @default(uuid())
-  name           String
-  email          String          @unique
+  id    String @id @default(uuid())
+  name  String
+  email String @unique
+
   users          User[]
   reimbursements Reimbursement[]
   llmCalls       LlmCall[]

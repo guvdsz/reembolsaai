@@ -1,4 +1,4 @@
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
 import { Public } from '../common/decorators/public.decorator.js';
 import { CurrentUser } from '../common/decorators/current-user.decorator.js';
 import { AuthService } from './auth.service.js';
@@ -19,7 +19,7 @@ export class AuthController {
   @Public()
   @Post('register')
   register(@Body({ schema: registerDtoSchema }) dto: RegisterDto) {
-    return this.auth.register(dto.email, dto.password);
+    return this.auth.register(dto.email, dto.password, dto.name, dto.companyId);
   }
 
   @Public()
@@ -34,8 +34,8 @@ export class AuthController {
     await this.auth.revokeAll(userId);
   }
 
-  @Post('me')
+  @Get('me')
   async me(@CurrentUser('id') userId: string) {
-    await this.auth.me(userId);
+    return this.auth.me(userId);
   }
 }

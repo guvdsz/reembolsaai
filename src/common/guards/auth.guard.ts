@@ -4,9 +4,9 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import { TokenService } from '../token/token.service.js';
 import { Reflector } from '@nestjs/core';
-import { IS_PUBLIC_KEY } from '../common/decorators/public.decorator.js';
+import { IS_PUBLIC_KEY } from '../decorators/public.decorator.js';
+import { TokenService } from '../../token/token.service.js';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
@@ -30,7 +30,7 @@ export class AuthGuard implements CanActivate {
 
     try {
       const payload = await this.tokensService.verifyAccess(token);
-      request.user = { id: payload.sub };
+      request.user = { id: payload.sub, role: payload.role };
     } catch (e) {
       console.log(e);
       throw new UnauthorizedException();

@@ -1,0 +1,1359 @@
+[
+  {
+    "id": "nf-001",
+    "type": "CF-e SAT",
+    "document": {
+      "number": "048213",
+      "series": null,
+      "accessKey": "35260331840276000101590001845260482133177255",
+      "verificationCode": null,
+      "issuedAt": "2026-03-04T12:47:19-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Sabor da Vila Restaurante Ltda",
+      "tradeName": "Restaurante Sabor da Vila",
+      "cnpj": "31.840.276/0001-01",
+      "stateRegistration": "114.582.907.113",
+      "municipalRegistration": null,
+      "address": {
+        "street": "Rua Fradique Coutinho",
+        "number": "842",
+        "district": "Pinheiros",
+        "city": "São Paulo",
+        "state": "SP",
+        "zipCode": "05416-001"
+      }
+    },
+    "recipient": {
+      "name": "Horizonte Tecnologia Ltda",
+      "taxId": "27.419.385/0001-82"
+    },
+    "items": [
+      {
+        "code": "0012",
+        "description": "PRATO EXECUTIVO FILE DE FRANGO",
+        "ncm": "21069090",
+        "cfop": "5102",
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 38.9,
+        "totalPrice": 38.9,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "0045",
+        "description": "SUCO NATURAL LARANJA 400ML",
+        "ncm": "20091200",
+        "cfop": "5102",
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 12.0,
+        "totalPrice": 12.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "0078",
+        "description": "CAFE ESPRESSO",
+        "ncm": "09012100",
+        "cfop": "5102",
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 6.5,
+        "totalPrice": 6.5,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 57.4,
+      "discount": 0.0,
+      "surcharge": 5.74,
+      "shipping": 0.0,
+      "total": 63.14
+    },
+    "taxes": {
+      "icms": 10.33,
+      "ipi": 0.0,
+      "iss": 0.0,
+      "pis": 0.37,
+      "cofins": 1.72,
+      "approximateTaxes": 19.73
+    },
+    "payments": [
+      {
+        "method": "CREDIT_CARD",
+        "amountPaid": 63.14,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 6314,
+      "receiptDate": "2026-03-04T12:47:19-03:00",
+      "cnpj": "31840276000101",
+      "category": "MEALS",
+      "isValid": true,
+      "rejectionReasons": []
+    }
+  },
+  {
+    "id": "nf-002",
+    "type": "NFC-e",
+    "document": {
+      "number": "000.905.113",
+      "series": "3",
+      "accessKey": "31260346291735000112650030009051131771203945",
+      "verificationCode": null,
+      "issuedAt": "2026-03-11T08:15:42-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Auto Posto Estrela da Serra Ltda",
+      "tradeName": "Posto Estrela da Serra",
+      "cnpj": "46.291.735/0001-12",
+      "stateRegistration": "0627419850034",
+      "municipalRegistration": null,
+      "address": {
+        "street": "Av. Amazonas",
+        "number": "5120",
+        "district": "Nova Suíça",
+        "city": "Belo Horizonte",
+        "state": "MG",
+        "zipCode": "30421-056"
+      }
+    },
+    "recipient": {
+      "name": "Marina Albuquerque Teles",
+      "taxId": "418.603.927-50"
+    },
+    "items": [
+      {
+        "code": "000001",
+        "description": "GASOLINA COMUM",
+        "ncm": "27101259",
+        "cfop": "5656",
+        "quantity": 38.462,
+        "unit": "L",
+        "unitPrice": 5.99,
+        "totalPrice": 230.39,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 230.39,
+      "discount": 0.0,
+      "surcharge": 0.0,
+      "shipping": 0.0,
+      "total": 230.39
+    },
+    "taxes": {
+      "icms": 41.47,
+      "ipi": 0.0,
+      "iss": 0.0,
+      "pis": 1.5,
+      "cofins": 6.91,
+      "approximateTaxes": 72.0
+    },
+    "payments": [
+      {
+        "method": "PIX",
+        "amountPaid": 230.39,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 23039,
+      "receiptDate": "2026-03-11T08:15:42-03:00",
+      "cnpj": "46291735000112",
+      "category": "TRANSPORT",
+      "isValid": true,
+      "rejectionReasons": []
+    }
+  },
+  {
+    "id": "nf-003",
+    "type": "NFS-e",
+    "document": {
+      "number": "20417",
+      "series": "E",
+      "accessKey": null,
+      "verificationCode": "K7QM-4T2X",
+      "issuedAt": "2026-03-13T11:02:08-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Hotel Baía Azul Empreendimentos Hoteleiros S.A.",
+      "tradeName": "Hotel Baía Azul",
+      "cnpj": "53.028.417/0001-29",
+      "stateRegistration": null,
+      "municipalRegistration": "0482917-3",
+      "address": {
+        "street": "Av. Atlântica",
+        "number": "2964",
+        "district": "Copacabana",
+        "city": "Rio de Janeiro",
+        "state": "RJ",
+        "zipCode": "22070-000"
+      }
+    },
+    "recipient": {
+      "name": "Horizonte Tecnologia Ltda",
+      "taxId": "27.419.385/0001-82"
+    },
+    "items": [
+      {
+        "code": "9.01",
+        "description": "DIARIA APARTAMENTO STANDARD SINGLE - 10/03 A 13/03/2026",
+        "ncm": null,
+        "cfop": null,
+        "quantity": 3,
+        "unit": "DIARIA",
+        "unitPrice": 389.0,
+        "totalPrice": 1167.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "9.01",
+        "description": "TAXA DE SERVICO 10%",
+        "ncm": null,
+        "cfop": null,
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 116.7,
+        "totalPrice": 116.7,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 1283.7,
+      "discount": 0.0,
+      "surcharge": 0.0,
+      "shipping": 0.0,
+      "total": 1283.7
+    },
+    "taxes": {
+      "icms": 0.0,
+      "ipi": 0.0,
+      "iss": 64.18,
+      "pis": 8.34,
+      "cofins": 38.51,
+      "approximateTaxes": 211.17
+    },
+    "payments": [
+      {
+        "method": "CREDIT_CARD",
+        "amountPaid": 1283.7,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 128370,
+      "receiptDate": "2026-03-13T11:02:08-03:00",
+      "cnpj": "53028417000129",
+      "category": "LODGING",
+      "isValid": true,
+      "rejectionReasons": []
+    }
+  },
+  {
+    "id": "nf-004",
+    "type": "NF-e",
+    "document": {
+      "number": "000.123.456",
+      "series": "1",
+      "accessKey": "41260319573048000117550010001234561159082649",
+      "verificationCode": null,
+      "issuedAt": "2026-03-18T15:33:27-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Papelaria e Informática Central Comércio Ltda",
+      "tradeName": "Central Office",
+      "cnpj": "19.573.048/0001-17",
+      "stateRegistration": "9051827364",
+      "municipalRegistration": null,
+      "address": {
+        "street": "Rua XV de Novembro",
+        "number": "1299",
+        "district": "Centro",
+        "city": "Curitiba",
+        "state": "PR",
+        "zipCode": "80060-000"
+      }
+    },
+    "recipient": {
+      "name": "Horizonte Tecnologia Ltda",
+      "taxId": "27.419.385/0001-82"
+    },
+    "items": [
+      {
+        "code": "7891",
+        "description": "PAPEL SULFITE A4 75G RESMA 500 FLS",
+        "ncm": "48025610",
+        "cfop": "5102",
+        "quantity": 10,
+        "unit": "RM",
+        "unitPrice": 27.9,
+        "totalPrice": 279.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "3320",
+        "description": "TONER COMPATIVEL HP CF258A",
+        "ncm": "84439933",
+        "cfop": "5102",
+        "quantity": 2,
+        "unit": "UN",
+        "unitPrice": 189.5,
+        "totalPrice": 379.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "5104",
+        "description": "CANETA ESFEROGRAFICA AZUL CX 50",
+        "ncm": "96081000",
+        "cfop": "5102",
+        "quantity": 1,
+        "unit": "CX",
+        "unitPrice": 44.9,
+        "totalPrice": 44.9,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "6012",
+        "description": "MOUSE SEM FIO OPTICO USB",
+        "ncm": "84716053",
+        "cfop": "5102",
+        "quantity": 3,
+        "unit": "UN",
+        "unitPrice": 59.9,
+        "totalPrice": 179.7,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 882.6,
+      "discount": 42.53,
+      "surcharge": 0.0,
+      "shipping": 35.0,
+      "total": 875.07
+    },
+    "taxes": {
+      "icms": 151.21,
+      "ipi": 0.0,
+      "iss": 0.0,
+      "pis": 5.46,
+      "cofins": 25.2,
+      "approximateTaxes": 273.46
+    },
+    "payments": [
+      {
+        "method": "BOLETO",
+        "amountPaid": 875.07,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 87507,
+      "receiptDate": "2026-03-18T15:33:27-03:00",
+      "cnpj": "19573048000117",
+      "category": "SUPPLIES",
+      "isValid": true,
+      "rejectionReasons": []
+    }
+  },
+  {
+    "id": "nf-005",
+    "type": "NFS-e",
+    "document": {
+      "number": "88734",
+      "series": "A1",
+      "accessKey": null,
+      "verificationCode": "9F3B-HX61",
+      "issuedAt": "2026-03-20T19:41:55-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Estapar Sul Estacionamentos Ltda",
+      "tradeName": "ParkSul Aeroporto",
+      "cnpj": "60.713.829/0001-63",
+      "stateRegistration": null,
+      "municipalRegistration": "25840916",
+      "address": {
+        "street": "Av. Severo Dullius",
+        "number": "90010",
+        "district": "Anchieta",
+        "city": "Porto Alegre",
+        "state": "RS",
+        "zipCode": "90200-310"
+      }
+    },
+    "recipient": null,
+    "items": [
+      {
+        "code": "11.01",
+        "description": "ESTACIONAMENTO VEICULO - PERMANENCIA 2D 04H12M",
+        "ncm": null,
+        "cfop": null,
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 114.0,
+        "totalPrice": 114.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 114.0,
+      "discount": 0.0,
+      "surcharge": 0.0,
+      "shipping": 0.0,
+      "total": 114.0
+    },
+    "taxes": {
+      "icms": 0.0,
+      "ipi": 0.0,
+      "iss": 5.7,
+      "pis": 0.74,
+      "cofins": 3.42,
+      "approximateTaxes": 18.75
+    },
+    "payments": [
+      {
+        "method": "DEBIT_CARD",
+        "amountPaid": 114.0,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 11400,
+      "receiptDate": "2026-03-20T19:41:55-03:00",
+      "cnpj": "60713829000163",
+      "category": "TRANSPORT",
+      "isValid": true,
+      "rejectionReasons": []
+    }
+  },
+  {
+    "id": "nf-006",
+    "type": "NFC-e",
+    "document": {
+      "number": "000.007.302",
+      "series": "2",
+      "accessKey": "42260428465913000100650020000073021618402756",
+      "verificationCode": null,
+      "issuedAt": "2026-04-02T20:26:03-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Churrascaria Pampa Gaúcho Eireli",
+      "tradeName": "Pampa Grill",
+      "cnpj": "28.465.913/0001-00",
+      "stateRegistration": "256.108.447",
+      "municipalRegistration": null,
+      "address": {
+        "street": "Av. Beira-Mar Norte",
+        "number": "3180",
+        "district": "Centro",
+        "city": "Florianópolis",
+        "state": "SC",
+        "zipCode": "88015-200"
+      }
+    },
+    "recipient": {
+      "name": "Horizonte Tecnologia Ltda",
+      "taxId": "27.419.385/0001-82"
+    },
+    "items": [
+      {
+        "code": "101",
+        "description": "RODIZIO COMPLETO ADULTO",
+        "ncm": "21069090",
+        "cfop": "5102",
+        "quantity": 4,
+        "unit": "UN",
+        "unitPrice": 119.9,
+        "totalPrice": 479.6,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "220",
+        "description": "AGUA MINERAL S/ GAS 500ML",
+        "ncm": "22011000",
+        "cfop": "5405",
+        "quantity": 4,
+        "unit": "UN",
+        "unitPrice": 7.5,
+        "totalPrice": 30.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "231",
+        "description": "REFRIGERANTE LATA 350ML",
+        "ncm": "22021000",
+        "cfop": "5405",
+        "quantity": 3,
+        "unit": "UN",
+        "unitPrice": 8.9,
+        "totalPrice": 26.7,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "305",
+        "description": "SOBREMESA PUDIM",
+        "ncm": "21069090",
+        "cfop": "5102",
+        "quantity": 2,
+        "unit": "UN",
+        "unitPrice": 18.9,
+        "totalPrice": 37.8,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "412",
+        "description": "CERVEJA LONG NECK 355ML",
+        "ncm": "22030000",
+        "cfop": "5405",
+        "quantity": 2,
+        "unit": "UN",
+        "unitPrice": 14.9,
+        "totalPrice": 29.8,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": true
+      }
+    ],
+    "totals": {
+      "subtotal": 603.9,
+      "discount": 0.0,
+      "surcharge": 60.39,
+      "shipping": 0.0,
+      "total": 664.29
+    },
+    "taxes": {
+      "icms": 108.7,
+      "ipi": 0.0,
+      "iss": 0.0,
+      "pis": 3.93,
+      "cofins": 18.12,
+      "approximateTaxes": 207.59
+    },
+    "payments": [
+      {
+        "method": "CREDIT_CARD",
+        "amountPaid": 400.0,
+        "change": 0.0
+      },
+      {
+        "method": "PIX",
+        "amountPaid": 264.29,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 66429,
+      "receiptDate": "2026-04-02T20:26:03-03:00",
+      "cnpj": "28465913000100",
+      "category": "MEALS",
+      "isValid": true,
+      "rejectionReasons": []
+    }
+  },
+  {
+    "id": "nf-007",
+    "type": "NFC-e",
+    "document": {
+      "number": "000.336.580",
+      "series": "1",
+      "accessKey": "29260474190625000108650010003365801205739186",
+      "verificationCode": null,
+      "issuedAt": "2026-04-07T07:58:31-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Padaria e Confeitaria Pão Dourado Ltda ME",
+      "tradeName": "Pão Dourado",
+      "cnpj": "74.190.625/0001-08",
+      "stateRegistration": "068.493.215",
+      "municipalRegistration": null,
+      "address": {
+        "street": "Rua Chile",
+        "number": "27",
+        "district": "Centro",
+        "city": "Salvador",
+        "state": "BA",
+        "zipCode": "40020-000"
+      }
+    },
+    "recipient": null,
+    "items": [
+      {
+        "code": "15",
+        "description": "PAO DE QUEIJO",
+        "ncm": "19059090",
+        "cfop": "5102",
+        "quantity": 0.32,
+        "unit": "KG",
+        "unitPrice": 59.9,
+        "totalPrice": 19.17,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "42",
+        "description": "CAFE COM LEITE MEDIO",
+        "ncm": "09012100",
+        "cfop": "5102",
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 8.9,
+        "totalPrice": 8.9,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "63",
+        "description": "MISTO QUENTE",
+        "ncm": "19059090",
+        "cfop": "5102",
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 14.5,
+        "totalPrice": 14.5,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 42.57,
+      "discount": 0.0,
+      "surcharge": 0.0,
+      "shipping": 0.0,
+      "total": 42.57
+    },
+    "taxes": {
+      "icms": 7.66,
+      "ipi": 0.0,
+      "iss": 0.0,
+      "pis": 0.28,
+      "cofins": 1.28,
+      "approximateTaxes": 13.3
+    },
+    "payments": [
+      {
+        "method": "CASH",
+        "amountPaid": 50.0,
+        "change": 7.43
+      }
+    ],
+    "expected": {
+      "amountCents": 4257,
+      "receiptDate": "2026-04-07T07:58:31-03:00",
+      "cnpj": "74190625000108",
+      "category": "MEALS",
+      "isValid": true,
+      "rejectionReasons": []
+    }
+  },
+  {
+    "id": "nf-008",
+    "type": "NFS-e",
+    "document": {
+      "number": "5129",
+      "series": "U",
+      "accessKey": null,
+      "verificationCode": "B2LW-8D5N",
+      "issuedAt": "2026-04-15",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Planalto Eventos e Treinamentos Ltda",
+      "tradeName": "Planalto Academy",
+      "cnpj": "85.301.746/0001-98",
+      "stateRegistration": null,
+      "municipalRegistration": "07.519.283/001-44",
+      "address": {
+        "street": "SCS Quadra 6 Bloco A",
+        "number": "130",
+        "district": "Asa Sul",
+        "city": "Brasília",
+        "state": "DF",
+        "zipCode": "70306-000"
+      }
+    },
+    "recipient": {
+      "name": "Horizonte Tecnologia Ltda",
+      "taxId": "27.419.385/0001-82"
+    },
+    "items": [
+      {
+        "code": "8.02",
+        "description": "INSCRICAO WORKSHOP ARQUITETURA DE SOFTWARE - 16H",
+        "ncm": null,
+        "cfop": null,
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 1450.0,
+        "totalPrice": 1450.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 1450.0,
+      "discount": 145.0,
+      "surcharge": 0.0,
+      "shipping": 0.0,
+      "total": 1305.0
+    },
+    "taxes": {
+      "icms": 0.0,
+      "ipi": 0.0,
+      "iss": 65.25,
+      "pis": 8.48,
+      "cofins": 39.15,
+      "approximateTaxes": 214.67
+    },
+    "payments": [
+      {
+        "method": "PIX",
+        "amountPaid": 1305.0,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 130500,
+      "receiptDate": "2026-04-15",
+      "cnpj": "85301746000198",
+      "category": "OTHER",
+      "isValid": true,
+      "rejectionReasons": []
+    }
+  },
+  {
+    "id": "nf-009",
+    "type": "NF-e",
+    "document": {
+      "number": "000.045.901",
+      "series": "5",
+      "accessKey": "26260492638517000129550050000459011830261476",
+      "verificationCode": null,
+      "issuedAt": "2026-04-22T14:05:16-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Recife Digital Comércio de Eletrônicos Ltda",
+      "tradeName": "Recife Digital",
+      "cnpj": "92.638.517/0001-29",
+      "stateRegistration": "0318459-27",
+      "municipalRegistration": null,
+      "address": {
+        "street": "Av. Conselheiro Aguiar",
+        "number": "1472",
+        "district": "Boa Viagem",
+        "city": "Recife",
+        "state": "PE",
+        "zipCode": "51011-031"
+      }
+    },
+    "recipient": {
+      "name": "Rafael Monteiro Siqueira",
+      "taxId": "702.915.384-79"
+    },
+    "items": [
+      {
+        "code": "NB-HUB7",
+        "description": "HUB USB-C 7 EM 1 HDMI 4K",
+        "ncm": "84733049",
+        "cfop": "5102",
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 249.9,
+        "totalPrice": 249.9,
+        "discount": 25.0,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "CB-HDMI2",
+        "description": "CABO HDMI 2.1 2M",
+        "ncm": "85444200",
+        "cfop": "5102",
+        "quantity": 2,
+        "unit": "UN",
+        "unitPrice": 49.9,
+        "totalPrice": 99.8,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "SUP-NB",
+        "description": "SUPORTE ERGONOMICO NOTEBOOK ALUMINIO",
+        "ncm": "76169900",
+        "cfop": "5102",
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 159.0,
+        "totalPrice": 159.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 508.7,
+      "discount": 25.0,
+      "surcharge": 0.0,
+      "shipping": 22.9,
+      "total": 506.6
+    },
+    "taxes": {
+      "icms": 87.07,
+      "ipi": 0.0,
+      "iss": 0.0,
+      "pis": 3.14,
+      "cofins": 14.51,
+      "approximateTaxes": 158.31
+    },
+    "payments": [
+      {
+        "method": "CREDIT_CARD",
+        "amountPaid": 506.6,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 50660,
+      "receiptDate": "2026-04-22T14:05:16-03:00",
+      "cnpj": "92638517000129",
+      "category": "SUPPLIES",
+      "isValid": true,
+      "rejectionReasons": []
+    }
+  },
+  {
+    "id": "nf-010",
+    "type": "NFS-e",
+    "document": {
+      "number": "301476",
+      "series": "1",
+      "accessKey": null,
+      "verificationCode": "T6RC-2M9J",
+      "issuedAt": "2026-05-06T10:30:00-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Pousada Recanto das Araucárias Ltda",
+      "tradeName": "Recanto das Araucárias",
+      "cnpj": "38.952.064/0001-65",
+      "stateRegistration": null,
+      "municipalRegistration": "114.706-8",
+      "address": {
+        "street": "Rua Engenheiro Diogo de Carvalho",
+        "number": "255",
+        "district": "Capivari",
+        "city": "Campos do Jordão",
+        "state": "SP",
+        "zipCode": "12460-000"
+      }
+    },
+    "recipient": {
+      "name": "Marina Albuquerque Teles",
+      "taxId": "418.603.927-50"
+    },
+    "items": [
+      {
+        "code": "9.01",
+        "description": "HOSPEDAGEM CHALE CASAL - 04/05 A 06/05/2026",
+        "ncm": null,
+        "cfop": null,
+        "quantity": 2,
+        "unit": "DIARIA",
+        "unitPrice": 420.0,
+        "totalPrice": 840.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "9.01",
+        "description": "CAFE DA MANHA INCLUSO",
+        "ncm": null,
+        "cfop": null,
+        "quantity": 2,
+        "unit": "UN",
+        "unitPrice": 0.0,
+        "totalPrice": 0.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "9.01",
+        "description": "FRIGOBAR - CONSUMO",
+        "ncm": null,
+        "cfop": null,
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 38.5,
+        "totalPrice": 38.5,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 878.5,
+      "discount": 0.0,
+      "surcharge": 0.0,
+      "shipping": 0.0,
+      "total": 878.5
+    },
+    "taxes": {
+      "icms": 0.0,
+      "ipi": 0.0,
+      "iss": 26.36,
+      "pis": 5.71,
+      "cofins": 26.36,
+      "approximateTaxes": 144.51
+    },
+    "payments": [
+      {
+        "method": "DEBIT_CARD",
+        "amountPaid": 878.5,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 87850,
+      "receiptDate": "2026-05-06T10:30:00-03:00",
+      "cnpj": "38952064000165",
+      "category": "LODGING",
+      "isValid": true,
+      "rejectionReasons": []
+    }
+  },
+  {
+    "id": "neg-001",
+    "type": "NON_FISCAL",
+    "document": {
+      "number": "184",
+      "series": null,
+      "accessKey": null,
+      "verificationCode": null,
+      "issuedAt": "2026-05-12T13:22:40-03:00",
+      "remarks": "CONFERENCIA DE MESA - SEM VALOR FISCAL - NAO E DOCUMENTO FISCAL"
+    },
+    "issuer": {
+      "legalName": "Cantina Nonna Lucia Ltda",
+      "tradeName": "Cantina Nonna Lucia",
+      "cnpj": "57.391.028/0001-14",
+      "stateRegistration": null,
+      "municipalRegistration": null,
+      "address": {
+        "street": "Rua Treze de Maio",
+        "number": "1004",
+        "district": "Bela Vista",
+        "city": "São Paulo",
+        "state": "SP",
+        "zipCode": "01327-000"
+      }
+    },
+    "recipient": null,
+    "items": [
+      {
+        "code": "31",
+        "description": "LASANHA BOLONHESA",
+        "ncm": null,
+        "cfop": null,
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 54.9,
+        "totalPrice": 54.9,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "77",
+        "description": "AGUA COM GAS 500ML",
+        "ncm": null,
+        "cfop": null,
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 8.0,
+        "totalPrice": 8.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 62.9,
+      "discount": 0.0,
+      "surcharge": 6.29,
+      "shipping": 0.0,
+      "total": 69.19
+    },
+    "taxes": {
+      "icms": null,
+      "ipi": null,
+      "iss": null,
+      "pis": null,
+      "cofins": null,
+      "approximateTaxes": null
+    },
+    "payments": [],
+    "expected": {
+      "amountCents": 6919,
+      "receiptDate": "2026-05-12T13:22:40-03:00",
+      "cnpj": "57391028000114",
+      "category": "MEALS",
+      "isValid": false,
+      "rejectionReasons": ["NON_FISCAL_DOCUMENT"]
+    }
+  },
+  {
+    "id": "neg-002",
+    "type": "CARD_SLIP",
+    "document": {
+      "number": "774201",
+      "series": null,
+      "accessKey": null,
+      "verificationCode": null,
+      "issuedAt": "2026-05-14T21:07:55-03:00",
+      "remarks": "VIA CLIENTE - COMPROVANTE DE PAGAMENTO - CREDITO A VISTA - CARTAO **** 4417 - AUT 038126"
+    },
+    "issuer": {
+      "legalName": "Mobilidade Urbana Táxi e Transportes Ltda",
+      "tradeName": "Táxi Ponto Central",
+      "cnpj": "64.820.391/0001-73",
+      "stateRegistration": null,
+      "municipalRegistration": null,
+      "address": {
+        "street": "Rua da Assembleia",
+        "number": "10",
+        "district": "Centro",
+        "city": "Rio de Janeiro",
+        "state": "RJ",
+        "zipCode": "20011-000"
+      }
+    },
+    "recipient": null,
+    "items": [],
+    "totals": {
+      "subtotal": 47.5,
+      "discount": 0.0,
+      "surcharge": 0.0,
+      "shipping": 0.0,
+      "total": 47.5
+    },
+    "taxes": {
+      "icms": null,
+      "ipi": null,
+      "iss": null,
+      "pis": null,
+      "cofins": null,
+      "approximateTaxes": null
+    },
+    "payments": [
+      {
+        "method": "CREDIT_CARD",
+        "amountPaid": 47.5,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 4750,
+      "receiptDate": "2026-05-14T21:07:55-03:00",
+      "cnpj": "64820391000173",
+      "category": "TRANSPORT",
+      "isValid": false,
+      "rejectionReasons": ["PAYMENT_SLIP_ONLY"]
+    }
+  },
+  {
+    "id": "neg-003",
+    "type": "NFC-e",
+    "document": {
+      "number": "000.061.077",
+      "series": "1",
+      "accessKey": "31260570518246000165650010000610771502846131",
+      "verificationCode": null,
+      "issuedAt": "2026-05-19T12:10:03-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Lanchonete Bom Prato Ltda ME",
+      "tradeName": "Bom Prato Lanches",
+      "cnpj": "70.518.246/0001-65",
+      "stateRegistration": "082.647.139.0051",
+      "municipalRegistration": null,
+      "address": {
+        "street": "Av. Afonso Pena",
+        "number": "1500",
+        "district": "Centro",
+        "city": "Belo Horizonte",
+        "state": "MG",
+        "zipCode": "30130-005"
+      }
+    },
+    "recipient": null,
+    "items": [
+      {
+        "code": "8",
+        "description": "PRATO FEITO",
+        "ncm": "21069090",
+        "cfop": "5102",
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 28.9,
+        "totalPrice": 28.9,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "19",
+        "description": "REFRIGERANTE LATA 350ML",
+        "ncm": "22021000",
+        "cfop": "5405",
+        "quantity": 1,
+        "unit": "UN",
+        "unitPrice": 7.0,
+        "totalPrice": 7.0,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 35.9,
+      "discount": 0.0,
+      "surcharge": 0.0,
+      "shipping": 0.0,
+      "total": 35.9
+    },
+    "taxes": {
+      "icms": 6.46,
+      "ipi": 0.0,
+      "iss": 0.0,
+      "pis": 0.23,
+      "cofins": 1.08,
+      "approximateTaxes": 11.22
+    },
+    "payments": [
+      {
+        "method": "PIX",
+        "amountPaid": 35.9,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 3590,
+      "receiptDate": "2026-05-19T12:10:03-03:00",
+      "cnpj": "70518246000165",
+      "category": "MEALS",
+      "isValid": false,
+      "rejectionReasons": ["INVALID_CNPJ"]
+    }
+  },
+  {
+    "id": "neg-004",
+    "type": "NF-e",
+    "document": {
+      "number": "000.009.834",
+      "series": "1",
+      "accessKey": "41260581736425000165550010000098341369174209",
+      "verificationCode": null,
+      "issuedAt": "2026-05-21T16:48:29-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Mundo Office Suprimentos Ltda",
+      "tradeName": "Mundo Office",
+      "cnpj": "81.736.425/0001-65",
+      "stateRegistration": "90.418.275-36",
+      "municipalRegistration": null,
+      "address": {
+        "street": "Rua Marechal Deodoro",
+        "number": "630",
+        "district": "Centro",
+        "city": "Curitiba",
+        "state": "PR",
+        "zipCode": "80010-010"
+      }
+    },
+    "recipient": {
+      "name": "Horizonte Tecnologia Ltda",
+      "taxId": "27.419.385/0001-82"
+    },
+    "items": [
+      {
+        "code": "A210",
+        "description": "CADERNO UNIVERSITARIO 10 MATERIAS",
+        "ncm": "48202000",
+        "cfop": "5102",
+        "quantity": 5,
+        "unit": "UN",
+        "unitPrice": 32.9,
+        "totalPrice": 164.5,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      },
+      {
+        "code": "B004",
+        "description": "GRAMPEADOR DE MESA 26/6",
+        "ncm": "84729040",
+        "cfop": "5102",
+        "quantity": 2,
+        "unit": "UN",
+        "unitPrice": 45.9,
+        "totalPrice": 91.8,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 256.3,
+      "discount": 0.0,
+      "surcharge": 0.0,
+      "shipping": 18.0,
+      "total": 324.3
+    },
+    "taxes": {
+      "icms": 46.13,
+      "ipi": 0.0,
+      "iss": 0.0,
+      "pis": 1.67,
+      "cofins": 7.69,
+      "approximateTaxes": 85.72
+    },
+    "payments": [
+      {
+        "method": "BOLETO",
+        "amountPaid": 324.3,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 32430,
+      "receiptDate": "2026-05-21T16:48:29-03:00",
+      "cnpj": "81736425000165",
+      "category": "SUPPLIES",
+      "isValid": false,
+      "rejectionReasons": ["TOTAL_MISMATCH"]
+    }
+  },
+  {
+    "id": "neg-005",
+    "type": "NFC-e",
+    "document": {
+      "number": "000.220.915",
+      "series": "4",
+      "accessKey": "42260529467581000158650040002209151740183528",
+      "verificationCode": null,
+      "issuedAt": "2026-05-27T18:35:11-03:00",
+      "remarks": null
+    },
+    "issuer": {
+      "legalName": "Rede Combustíveis Litoral Ltda",
+      "tradeName": "Posto Litoral",
+      "cnpj": "29.467.581/0001-58",
+      "stateRegistration": "257.903.118",
+      "municipalRegistration": null,
+      "address": {
+        "street": "Rod. SC-401",
+        "number": "4756",
+        "district": "Saco Grande",
+        "city": "Florianópolis",
+        "state": "SC",
+        "zipCode": "88032-005"
+      }
+    },
+    "recipient": {
+      "name": "Horizonte Tecnologia Ltda",
+      "taxId": "27.419.385/0001-82"
+    },
+    "items": [
+      {
+        "code": "000002",
+        "description": "ETANOL HIDRATADO COMUM",
+        "ncm": "22071090",
+        "cfop": "5656",
+        "quantity": 41.28,
+        "unit": "L",
+        "unitPrice": 4.29,
+        "totalPrice": 177.09,
+        "discount": null,
+        "surcharge": null,
+        "isPotentiallyNonReimbursable": false
+      }
+    ],
+    "totals": {
+      "subtotal": 177.09,
+      "discount": 0.0,
+      "surcharge": 0.0,
+      "shipping": 0.0,
+      "total": 177.09
+    },
+    "taxes": {
+      "icms": 31.88,
+      "ipi": 0.0,
+      "iss": 0.0,
+      "pis": 1.15,
+      "cofins": 5.31,
+      "approximateTaxes": 55.34
+    },
+    "payments": [
+      {
+        "method": "DEBIT_CARD",
+        "amountPaid": 177.09,
+        "change": 0.0
+      }
+    ],
+    "expected": {
+      "amountCents": 17709,
+      "receiptDate": "2026-05-27T18:35:11-03:00",
+      "cnpj": "29467581000158",
+      "category": "TRANSPORT",
+      "isValid": false,
+      "rejectionReasons": ["INVALID_ACCESS_KEY"]
+    }
+  }
+]

@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { SignJWT, jwtVerify } from 'jose';
-import { Role } from '../generated/prisma/enums.js';
+import { Role } from '../prisma/generated/enums.js';
 
 const encoder = new TextEncoder();
 
@@ -10,7 +10,7 @@ export class TokenService {
   private readonly refreshKey = encoder.encode(process.env.JWT_REFRESH_SECRET);
 
   signAccess(userId: string, role: Role) {
-    return new SignJWT()
+    return new SignJWT({ role })
       .setProtectedHeader({ alg: 'HS256' })
       .setSubject(userId)
       .setIssuedAt()

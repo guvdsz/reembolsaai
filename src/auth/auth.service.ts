@@ -17,9 +17,14 @@ export class AuthService {
     private readonly passwordService: PasswordService,
   ) {}
 
-  async register(email: string, password: string): Promise<void> {
+  async register(
+    email: string,
+    password: string,
+    name: string,
+    companyId: string,
+  ): Promise<void> {
     const passwordHash = await this.passwordService.hash(password);
-    await this.createUser(email, passwordHash);
+    await this.createUser(name, email, passwordHash, companyId);
   }
 
   async login(email: string, password: string) {
@@ -69,9 +74,9 @@ export class AuthService {
 
     return {
       id: user.id,
-      nome: user.name,
+      name: user.name,
       email: user.email,
-      papel: user.role,
+      role: user.role,
     };
   }
 
@@ -106,10 +111,20 @@ export class AuthService {
     return Math.max(0, exp - Math.floor(Date.now() / 1000));
   }
 
-  private async createUser(email: string, passwordHash: string) {
+  private async createUser(
+    name: string,
+    email: string,
+    passwordHash: string,
+    companyId: string,
+  ) {
     try {
       return await this.prismaService.user.create({
-        data: { email, passwordHash },
+        data: {
+          name,
+          email,
+          passwordHash,
+          company: { connect: { id: companyId } },
+        },
       });
     } catch (error) {
       if (

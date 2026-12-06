@@ -4,6 +4,8 @@ info:
   version: 1.0.0
 servers:
   - url: http://localhost:3000
+security:
+  - bearerAuth: []
 paths:
   /auth/register:
     post:
@@ -11,6 +13,7 @@ paths:
       tags:
         - Auth
       security: []
+      summary: Cria uma conta de usuário.
       requestBody:
         required: true
         content:
@@ -18,8 +21,10 @@ paths:
             schema:
               $ref: '#/components/schemas/RegisterRequest'
             example:
+              name: Pessoa Exemplo
               email: pessoa@example.com
               password: senha-segura-123
+              companyId: 00000000-0000-4000-8000-000000000001
       responses:
         '201':
           description: Conta criada.
@@ -33,6 +38,7 @@ paths:
       tags:
         - Auth
       security: []
+      summary: Autentica o usuário e retorna um par de tokens.
       requestBody:
         required: true
         content:
@@ -59,6 +65,7 @@ paths:
       tags:
         - Auth
       security: []
+      summary: Renova o par de tokens usando um refresh token válido.
       requestBody:
         required: true
         content:
@@ -76,18 +83,63 @@ paths:
                 $ref: '#/components/schemas/TokenPair'
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /auth/me:
+    post:
+      operationId: getCurrentUser
+      tags:
+        - Auth
+      summary: Consulta o perfil do usuário autenticado.
+      responses:
+        '201':
+          description: Solicitação processada.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /auth/logout:
     post:
       operationId: logout
       tags:
         - Auth
-      security:
-        - bearerAuth: []
+      summary: Revoga os refresh tokens do usuário autenticado.
       responses:
         '204':
           description: Refresh tokens do usuário revogados.
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /reimbursements:
+    post:
+      operationId: createReimbursement
+      tags:
+        - Reimbursements
+      summary: Envia um comprovante para extração de dados.
+      description: Requer autenticação e o papel MANAGER. Aceita JPEG, PNG, WebP ou PDF até 5 MiB.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Arquivo do comprovante (JPEG, PNG, WebP ou PDF; máximo 5 MiB).
+      responses:
+        '201':
+          description: Dados extraídos do comprovante.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReceiptExtraction'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '413':
+          $ref: '#/components/responses/PayloadTooLarge'
 components:
   securitySchemes:
     bearerAuth:
@@ -114,9 +166,13 @@ components:
       type: object
       additionalProperties: false
       required:
+        - name
         - email
         - password
+        - companyId
       properties:
+        name:
+          type: string
         email:
           type: string
           format: email
@@ -125,8 +181,11 @@ components:
           minLength: 8
           maxLength: 128
           writeOnly: true
+        companyId:
+          type: string
     RefreshTokenRequest:
       type: object
+      additionalProperties: false
       required:
         - refreshToken
       properties:
@@ -137,12 +196,229 @@ components:
       type: object
       required:
         - accessToken
+        - accessTokenExpiresIn
         - refreshToken
+        - refreshTokenExpiresIn
       properties:
         accessToken:
           type: string
+          description: JWT de acesso, válido por até 15 minutos.
+        accessTokenExpiresIn:
+          type: integer
+          minimum: 0
+          maximum: 900
+          description: Tempo restante do token de acesso, em segundos.
         refreshToken:
           type: string
+          description: JWT de renovação, válido por até 7 dias.
+        refreshTokenExpiresIn:
+          type: integer
+          minimum: 0
+          maximum: 604800
+          description: Tempo restante do refresh token, em segundos.
+    ReceiptExtraction:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - document
+        - issuer
+        - recipient
+        - items
+        - totals
+        - taxes
+        - payments
+      properties:
+        type:
+          type: string
+          enum: [NFC-e, CF-e SAT, NF-e, NFS-e, NON_FISCAL, CARD_SLIP]
+        document:
+          type: object
+          additionalProperties: false
+          required: [number, series, accessKey, verificationCode, issuedAt, remarks]
+          properties:
+            number:
+              type: string
+              nullable: true
+            series:
+              type: string
+              nullable: true
+            accessKey:
+              type: string
+              nullable: true
+            verificationCode:
+              type: string
+              nullable: true
+            issuedAt:
+              type: string
+              nullable: true
+            remarks:
+              type: string
+              nullable: true
+        issuer:
+          type: object
+          additionalProperties: false
+          required:
+            - legalName
+            - tradeName
+            - cnpj
+            - stateRegistration
+            - municipalRegistration
+            - address
+          properties:
+            legalName:
+              type: string
+              nullable: true
+            tradeName:
+              type: string
+              nullable: true
+            cnpj:
+              type: string
+              nullable: true
+            stateRegistration:
+              type: string
+              nullable: true
+            municipalRegistration:
+              type: string
+              nullable: true
+            address:
+              type: object
+              additionalProperties: false
+              required: [street, number, district, city, state, zipCode]
+              properties:
+                street:
+                  type: string
+                  nullable: true
+                number:
+                  type: string
+                  nullable: true
+                district:
+                  type: string
+                  nullable: true
+                city:
+                  type: string
+                  nullable: true
+                state:
+                  type: string
+                  nullable: true
+                zipCode:
+                  type: string
+                  nullable: true
+        recipient:
+          type: object
+          nullable: true
+          additionalProperties: false
+          required: [name, taxId]
+          properties:
+            name:
+              type: string
+              nullable: true
+            taxId:
+              type: string
+              nullable: true
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - code
+              - description
+              - ncm
+              - cfop
+              - quantity
+              - unit
+              - unitPrice
+              - totalPrice
+              - discount
+              - surcharge
+              - isPotentiallyNonReimbursable
+            properties:
+              code:
+                type: string
+                nullable: true
+              description:
+                type: string
+              ncm:
+                type: string
+                nullable: true
+              cfop:
+                type: string
+                nullable: true
+              quantity:
+                type: number
+              unit:
+                type: string
+                nullable: true
+              unitPrice:
+                type: number
+              totalPrice:
+                type: number
+              discount:
+                type: number
+                nullable: true
+              surcharge:
+                type: number
+                nullable: true
+              isPotentiallyNonReimbursable:
+                type: boolean
+        totals:
+          type: object
+          additionalProperties: false
+          required: [subtotal, discount, surcharge, shipping, total]
+          properties:
+            subtotal:
+              type: number
+              nullable: true
+            discount:
+              type: number
+            surcharge:
+              type: number
+            shipping:
+              type: number
+            total:
+              type: number
+              nullable: true
+        taxes:
+          type: object
+          additionalProperties: false
+          required: [icms, ipi, iss, pis, cofins, approximateTaxes]
+          properties:
+            icms:
+              type: number
+              nullable: true
+            ipi:
+              type: number
+              nullable: true
+            iss:
+              type: number
+              nullable: true
+            pis:
+              type: number
+              nullable: true
+            cofins:
+              type: number
+              nullable: true
+            approximateTaxes:
+              type: number
+              nullable: true
+        payments:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [method, amountPaid, change]
+            properties:
+              method:
+                type: string
+                nullable: true
+                enum: [CREDIT_CARD, DEBIT_CARD, PIX, CASH, BOLETO, MEAL_VOUCHER, OTHER]
+              amountPaid:
+                type: number
+                nullable: true
+              change:
+                type: number
+                nullable: true
     ErrorResponse:
       type: object
       properties:
@@ -171,6 +447,18 @@ components:
             $ref: '#/components/schemas/ErrorResponse'
     Unauthorized:
       description: Credenciais ou token inválidos.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: O usuário autenticado não tem o papel necessário.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    PayloadTooLarge:
+      description: O arquivo excede o limite de 5 MiB.
       content:
         application/json:
           schema:
