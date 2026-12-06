@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, Post } from '@nestjs/common';
-import { Public } from '../decorators/public.decorator.js';
-import { CurrentUser } from '../decorators/current-user.decorator.js';
+import { Public } from '../common/decorators/public.decorator.js';
+import { CurrentUser } from '../common/decorators/current-user.decorator.js';
 import { AuthService } from './auth.service.js';
 import { loginDtoSchema, type LoginDto } from './dto/login.dto.js';
 import { registerDtoSchema, type RegisterDto } from './dto/register.dto.js';

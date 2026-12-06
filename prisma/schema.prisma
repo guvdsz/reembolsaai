@@ -14,8 +14,135 @@ enum Role {
 
 model User {
   id           String @id @default(uuid())
+  name         String
   email        String @unique
   passwordHash String
   tokenVersion Int    @default(0)
   role         Role   @default(EMPLOYEE)
+
+  companyId      String
+  company        Company         @relation(fields: [companyId], references: [id])
+  reimbursements Reimbursement[]
+  decisions      Decision[]
+}
+
+enum ReimbursementStatus {
+  SUBMITTED
+  PENDING_APPROVAL
+  PROCESSING_FAILED
+  APPROVED
+  REJECTED
+}
+
+enum Category {
+  MEALS
+  TRANSPORT
+  LODGING
+  SUPPLIES
+  OTHER
+}
+
+model Company {
+  id             String          @id @default(uuid())
+  name           String
+  email          String          @unique
+  users          User[]
+  reimbursements Reimbursement[]
+  llmCalls       LlmCall[]
+}
+
+enum Recommendation {
+  APPROVE
+  REJECT
+  REVIEW
+}
+
+enum DecisionType {
+  APPROVED
+  REJECTED
+}
+
+enum LlmCallType {
+  EXTRACTION
+  DECISION
+}
+
+model Reimbursement {
+  id         String              @id @default(uuid())
+  companyId  String
+  employeeId String
+  status     ReimbursementStatus @default(SUBMITTED)
+
+  filePath   String
+  fileMime   String
+  fileSha256 String
+
+  amountCents Int?
+  receiptDate DateTime?
+  cnpj        String?
+  category    Category?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company   Company      @relation(fields: [companyId], references: [id])
+  employee  User         @relation(fields: [employeeId], references: [id])
+  proposals AiProposal[]
+  decision  Decision?
+  llmCalls  LlmCall[]
+
+  @@unique([companyId, fileSha256])
+  @@index([companyId, status, createdAt(sort: Desc)])
+  @@index([employeeId, createdAt(sort: Desc)])
+  @@index([companyId, cnpj, receiptDate, amountCents])
+}
+
+model AiProposal {
+  id              String @id @default(uuid())
+  reimbursementId String
+
+  recommendation      Recommendation
+  modelRecommendation Recommendation
+  diverged            Boolean
+  reason              String
+  checkedRules        Json
+  model               String
+  promptVersion       String
+
+  createdAt DateTime @default(now())
+
+  reimbursement Reimbursement @relation(fields: [reimbursementId], references: [id])
+
+  @@index([reimbursementId, createdAt(sort: Desc)])
+}
+
+model Decision {
+  id              String       @id @default(uuid())
+  reimbursementId String       @unique
+  managerId       String
+  decision        DecisionType
+  comment         String?
+
+  createdAt DateTime @default(now())
+
+  reimbursement Reimbursement @relation(fields: [reimbursementId], references: [id])
+  manager       User          @relation(fields: [managerId], references: [id])
+}
+
+model LlmCall {
+  id              String      @id @default(uuid())
+  companyId       String
+  reimbursementId String
+  type            LlmCallType
+  inputTokens     Int?
+  outputTokens    Int?
+  durationMs      Int
+  success         Boolean
+
+  createdAt DateTime @default(now())
+
+  company       Company       @relation(fields: [companyId], references: [id])
+  reimbursement Reimbursement @relation(fields: [reimbursementId], references: [id])
+
+  @@index([companyId, type, createdAt])
 }

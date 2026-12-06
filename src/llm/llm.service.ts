@@ -1,4 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
 @Injectable()
-export class LlmService {}
+export class LlmService {
+  async extractReceipt() {}
+}

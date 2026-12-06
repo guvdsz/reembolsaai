@@ -15,3 +15,50 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const ReimbursementStatus = {
+  SUBMITTED: 'SUBMITTED',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  PROCESSING_FAILED: 'PROCESSING_FAILED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ReimbursementStatus = (typeof ReimbursementStatus)[keyof typeof ReimbursementStatus]
+
+
+export const Category = {
+  MEALS: 'MEALS',
+  TRANSPORT: 'TRANSPORT',
+  LODGING: 'LODGING',
+  SUPPLIES: 'SUPPLIES',
+  OTHER: 'OTHER'
+} as const
+
+export type Category = (typeof Category)[keyof typeof Category]
+
+
+export const Recommendation = {
+  APPROVE: 'APPROVE',
+  REJECT: 'REJECT',
+  REVIEW: 'REVIEW'
+} as const
+
+export type Recommendation = (typeof Recommendation)[keyof typeof Recommendation]
+
+
+export const DecisionType = {
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type DecisionType = (typeof DecisionType)[keyof typeof DecisionType]
+
+
+export const LlmCallType = {
+  EXTRACTION: 'EXTRACTION',
+  DECISION: 'DECISION'
+} as const
+
+export type LlmCallType = (typeof LlmCallType)[keyof typeof LlmCallType]

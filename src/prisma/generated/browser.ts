@@ -22,3 +22,28 @@ export * from './enums.js';
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Company
+ * 
+ */
+export type Company = Prisma.CompanyModel
+/**
+ * Model Reimbursement
+ * 
+ */
+export type Reimbursement = Prisma.ReimbursementModel
+/**
+ * Model AiProposal
+ * 
+ */
+export type AiProposal = Prisma.AiProposalModel
+/**
+ * Model Decision
+ * 
+ */
+export type Decision = Prisma.DecisionModel
+/**
+ * Model LlmCall
+ * 
+ */
+export type LlmCall = Prisma.LlmCallModel

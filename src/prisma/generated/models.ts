@@ -9,4 +9,9 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User.js'
+export type * from './models/Company.js'
+export type * from './models/Reimbursement.js'
+export type * from './models/AiProposal.js'
+export type * from './models/Decision.js'
+export type * from './models/LlmCall.js'
 export type * from './commonInputTypes.js'
