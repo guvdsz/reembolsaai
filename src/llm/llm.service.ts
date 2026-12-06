@@ -6,6 +6,7 @@ import {
   type LanguageModel,
   type LanguageModelUsage,
 } from 'ai';
+import { Problem } from '../common/filters/problem.filter.js';
 import { LlmCallType } from '../prisma/generated/enums.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import {
@@ -31,8 +32,8 @@ export class LlmService {
    * Reads a receipt file and returns the data printed on it.
    *
    * When the reimbursement is given, every attempt is stored as an `LlmCall`,
-   * successful or not. A failure of the model call is rethrown to the caller
-   * after it is recorded.
+   * successful or not. A failure of the model call is thrown to the caller
+   * as an `ai-failure` problem (502) after it is recorded.
    */
   async extractReceipt({
     file,
@@ -71,7 +72,12 @@ export class LlmService {
       if (NoObjectGeneratedError.isInstance(error)) {
         usage ??= error.usage;
       }
-      throw error;
+      this.logger.error('Receipt extraction failed', error);
+      throw new Problem(
+        'ai-failure',
+        'The AI could not process the expense.',
+        reimbursementId ? { expense_id: reimbursementId } : {},
+      );
     } finally {
       if (companyId && reimbursementId) {
         await this.recordLlmCall({

@@ -1,8 +1,5 @@
-import {
-  ConflictException,
-  Injectable,
-  UnauthorizedException,
-} from '@nestjs/common';
+import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { Problem } from '../common/filters/problem.filter.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { TokenService } from '../token/token.service.js';
 
@@ -131,7 +128,7 @@ export class AuthService {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === 'P2002'
       ) {
-        throw new ConflictException('Email is already registered');
+        throw new Problem('email-taken', 'Email is already registered');
       }
       throw error;
     }

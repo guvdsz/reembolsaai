@@ -140,6 +140,10 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '413':
           $ref: '#/components/responses/PayloadTooLarge'
+        '415':
+          $ref: '#/components/responses/UnsupportedMediaType'
+        '502':
+          $ref: '#/components/responses/AiFailure'
 components:
   securitySchemes:
     bearerAuth:
@@ -419,47 +423,91 @@ components:
               change:
                 type: number
                 nullable: true
-    ErrorResponse:
+    Problem:
+      description: Problem details (RFC 9457). `type` é `/errors/<código>`.
       type: object
+      required: [type, title, status, detail, instance]
       properties:
-        statusCode:
-          type: integer
-        message:
-          oneOf:
-            - type: string
-            - type: array
-              items:
-                type: string
-        error:
+        type:
           type: string
+          example: /errors/unauthenticated
+        title:
+          type: string
+          example: Unauthenticated
+        status:
+          type: integer
+          example: 401
+        detail:
+          type: string
+          example: Valid credentials are required.
+        instance:
+          type: string
+          description: Caminho da requisição.
+          example: /auth/me
+    ValidationProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          required: [fields]
+          properties:
+            fields:
+              type: array
+              items:
+                type: object
+                required: [field, message]
+                properties:
+                  field:
+                    type: string
+                  message:
+                    type: string
+    AiFailureProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          properties:
+            expense_id:
+              type: string
+              description: Despesa a reprocessar; ausente quando a despesa ainda não foi salva.
   responses:
     BadRequest:
-      description: Corpo inválido.
+      description: Requisição inválida (`validation`).
       content:
-        application/json:
+        application/problem+json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/ValidationProblem'
     Conflict:
-      description: E-mail já cadastrado.
+      description: E-mail já cadastrado (`email-taken`).
       content:
-        application/json:
+        application/problem+json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/Problem'
     Unauthorized:
-      description: Credenciais ou token inválidos.
+      description: Credenciais ou token inválidos (`unauthenticated`).
       content:
-        application/json:
+        application/problem+json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/Problem'
     Forbidden:
-      description: O usuário autenticado não tem o papel necessário.
+      description: O usuário autenticado não tem o papel necessário (`forbidden`).
       content:
-        application/json:
+        application/problem+json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/Problem'
     PayloadTooLarge:
-      description: O arquivo excede o limite de 5 MiB.
+      description: O arquivo excede o limite de 5 MiB (`file-too-large`).
       content:
-        application/json:
+        application/problem+json:
           schema:
-            $ref: '#/components/schemas/ErrorResponse'
+            $ref: '#/components/schemas/Problem'
+    UnsupportedMediaType:
+      description: O arquivo não é JPEG, PNG, WebP nem PDF (`unsupported-type`).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    AiFailure:
+      description: A IA não conseguiu processar o comprovante (`ai-failure`).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/AiFailureProblem'
