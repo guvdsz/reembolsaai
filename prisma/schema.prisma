@@ -103,13 +103,9 @@ model AiProposal {
   id              String @id @default(uuid())
   reimbursementId String
 
-  recommendation      Recommendation
-  modelRecommendation Recommendation
-  diverged            Boolean
-  reason              String
-  checkedRules        Json
-  model               String
-  promptVersion       String
+  recommendation Recommendation
+  reason         String
+  model          String
 
   createdAt DateTime @default(now())
 
