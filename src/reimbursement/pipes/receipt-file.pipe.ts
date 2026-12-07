@@ -13,7 +13,7 @@ export const receiptFilePipe = new ParseFilePipe({
       errorMessage: 'The receipt must be a JPEG, PNG, WebP or PDF file',
     }),
   ],
-  // The pipe reports a missing file and a wrong type through the same factory.
+
   exceptionFactory: (message) =>
     message === 'File is required'
       ? new Problem('validation', message, {
