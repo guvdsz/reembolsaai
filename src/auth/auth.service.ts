@@ -1,10 +1,10 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { Problem } from '../common/filters/problem.filter.js';
-import { PrismaService } from '../prisma/prisma.service.js';
-import { TokenService } from '../token/token.service.js';
+import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { Problem } from "../common/filters/problem.filter.js";
+import { PrismaService } from "../prisma/prisma.service.js";
+import { TokenService } from "../token/token.service.js";
 
-import { PasswordService } from './password.service.js';
-import { Prisma, Role } from '../prisma/generated/client.js';
+import { PasswordService } from "./password.service.js";
+import { Prisma, Role } from "../prisma/generated/client.js";
 
 @Injectable()
 export class AuthService {
@@ -90,8 +90,8 @@ export class AuthService {
     if (
       !accessPayload ||
       !refreshPayload ||
-      typeof accessPayload.exp !== 'number' ||
-      typeof refreshPayload.exp !== 'number'
+      typeof accessPayload.exp !== "number" ||
+      typeof refreshPayload.exp !== "number"
     ) {
       throw new UnauthorizedException();
     }
@@ -126,9 +126,9 @@ export class AuthService {
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2002'
+        error.code === "P2002"
       ) {
-        throw new Problem('email-taken', 'Email is already registered');
+        throw new Problem("email-taken", "Email is already registered");
       }
       throw error;
     }

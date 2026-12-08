@@ -7,9 +7,9 @@
  *
  * 🟢 You can import this file directly.
  */
-import type * as runtime from '@prisma/client/runtime/client';
-import type * as $Enums from '../enums.js';
-import type * as Prisma from '../internal/prismaNamespace.js';
+import type * as runtime from "@prisma/client/runtime/client";
+import type * as $Enums from "../enums.js";
+import type * as Prisma from "../internal/prismaNamespace.js";
 
 /**
  * Model LlmCall
@@ -191,7 +191,7 @@ export type LlmCallAggregateArgs<
 };
 
 export type GetLlmCallAggregateType<T extends LlmCallAggregateArgs> = {
-  [P in keyof T & keyof AggregateLlmCall]: P extends '_count' | 'count'
+  [P in keyof T & keyof AggregateLlmCall]: P extends "_count" | "count"
     ? T[P] extends true
       ? number
       : Prisma.GetScalarType<T[P], AggregateLlmCall[P]>
@@ -237,8 +237,8 @@ export type LlmCallGroupByOutputType = {
 export type GetLlmCallGroupByPayload<T extends LlmCallGroupByArgs> =
   Prisma.PrismaPromise<
     Array<
-      Prisma.PickEnumerable<LlmCallGroupByOutputType, T['by']> & {
-        [P in keyof T & keyof LlmCallGroupByOutputType]: P extends '_count'
+      Prisma.PickEnumerable<LlmCallGroupByOutputType, T["by"]> & {
+        [P in keyof T & keyof LlmCallGroupByOutputType]: P extends "_count"
           ? T[P] extends boolean
             ? number
             : Prisma.GetScalarType<T[P], LlmCallGroupByOutputType[P]>
@@ -251,15 +251,15 @@ export type LlmCallWhereInput = {
   AND?: Prisma.LlmCallWhereInput | Prisma.LlmCallWhereInput[];
   OR?: Prisma.LlmCallWhereInput[];
   NOT?: Prisma.LlmCallWhereInput | Prisma.LlmCallWhereInput[];
-  id?: Prisma.StringFilter<'LlmCall'> | string;
-  companyId?: Prisma.StringFilter<'LlmCall'> | string;
-  reimbursementId?: Prisma.StringFilter<'LlmCall'> | string;
-  type?: Prisma.EnumLlmCallTypeFilter<'LlmCall'> | $Enums.LlmCallType;
-  inputTokens?: Prisma.IntNullableFilter<'LlmCall'> | number | null;
-  outputTokens?: Prisma.IntNullableFilter<'LlmCall'> | number | null;
-  durationMs?: Prisma.IntFilter<'LlmCall'> | number;
-  success?: Prisma.BoolFilter<'LlmCall'> | boolean;
-  createdAt?: Prisma.DateTimeFilter<'LlmCall'> | Date | string;
+  id?: Prisma.StringFilter<"LlmCall"> | string;
+  companyId?: Prisma.StringFilter<"LlmCall"> | string;
+  reimbursementId?: Prisma.StringFilter<"LlmCall"> | string;
+  type?: Prisma.EnumLlmCallTypeFilter<"LlmCall"> | $Enums.LlmCallType;
+  inputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null;
+  outputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null;
+  durationMs?: Prisma.IntFilter<"LlmCall"> | number;
+  success?: Prisma.BoolFilter<"LlmCall"> | boolean;
+  createdAt?: Prisma.DateTimeFilter<"LlmCall"> | Date | string;
   company?: Prisma.XOR<
     Prisma.CompanyScalarRelationFilter,
     Prisma.CompanyWhereInput
@@ -290,14 +290,14 @@ export type LlmCallWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.LlmCallWhereInput | Prisma.LlmCallWhereInput[];
     OR?: Prisma.LlmCallWhereInput[];
     NOT?: Prisma.LlmCallWhereInput | Prisma.LlmCallWhereInput[];
-    companyId?: Prisma.StringFilter<'LlmCall'> | string;
-    reimbursementId?: Prisma.StringFilter<'LlmCall'> | string;
-    type?: Prisma.EnumLlmCallTypeFilter<'LlmCall'> | $Enums.LlmCallType;
-    inputTokens?: Prisma.IntNullableFilter<'LlmCall'> | number | null;
-    outputTokens?: Prisma.IntNullableFilter<'LlmCall'> | number | null;
-    durationMs?: Prisma.IntFilter<'LlmCall'> | number;
-    success?: Prisma.BoolFilter<'LlmCall'> | boolean;
-    createdAt?: Prisma.DateTimeFilter<'LlmCall'> | Date | string;
+    companyId?: Prisma.StringFilter<"LlmCall"> | string;
+    reimbursementId?: Prisma.StringFilter<"LlmCall"> | string;
+    type?: Prisma.EnumLlmCallTypeFilter<"LlmCall"> | $Enums.LlmCallType;
+    inputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null;
+    outputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null;
+    durationMs?: Prisma.IntFilter<"LlmCall"> | number;
+    success?: Prisma.BoolFilter<"LlmCall"> | boolean;
+    createdAt?: Prisma.DateTimeFilter<"LlmCall"> | Date | string;
     company?: Prisma.XOR<
       Prisma.CompanyScalarRelationFilter,
       Prisma.CompanyWhereInput
@@ -307,7 +307,7 @@ export type LlmCallWhereUniqueInput = Prisma.AtLeast<
       Prisma.ReimbursementWhereInput
     >;
   },
-  'id'
+  "id"
 >;
 
 export type LlmCallOrderByWithAggregationInput = {
@@ -335,18 +335,18 @@ export type LlmCallScalarWhereWithAggregatesInput = {
   NOT?:
     | Prisma.LlmCallScalarWhereWithAggregatesInput
     | Prisma.LlmCallScalarWhereWithAggregatesInput[];
-  id?: Prisma.StringWithAggregatesFilter<'LlmCall'> | string;
-  companyId?: Prisma.StringWithAggregatesFilter<'LlmCall'> | string;
-  reimbursementId?: Prisma.StringWithAggregatesFilter<'LlmCall'> | string;
+  id?: Prisma.StringWithAggregatesFilter<"LlmCall"> | string;
+  companyId?: Prisma.StringWithAggregatesFilter<"LlmCall"> | string;
+  reimbursementId?: Prisma.StringWithAggregatesFilter<"LlmCall"> | string;
   type?:
-    Prisma.EnumLlmCallTypeWithAggregatesFilter<'LlmCall'> | $Enums.LlmCallType;
+    Prisma.EnumLlmCallTypeWithAggregatesFilter<"LlmCall"> | $Enums.LlmCallType;
   inputTokens?:
-    Prisma.IntNullableWithAggregatesFilter<'LlmCall'> | number | null;
+    Prisma.IntNullableWithAggregatesFilter<"LlmCall"> | number | null;
   outputTokens?:
-    Prisma.IntNullableWithAggregatesFilter<'LlmCall'> | number | null;
-  durationMs?: Prisma.IntWithAggregatesFilter<'LlmCall'> | number;
-  success?: Prisma.BoolWithAggregatesFilter<'LlmCall'> | boolean;
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<'LlmCall'> | Date | string;
+    Prisma.IntNullableWithAggregatesFilter<"LlmCall"> | number | null;
+  durationMs?: Prisma.IntWithAggregatesFilter<"LlmCall"> | number;
+  success?: Prisma.BoolWithAggregatesFilter<"LlmCall"> | boolean;
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"LlmCall"> | Date | string;
 };
 
 export type LlmCallCreateInput = {
@@ -673,6 +673,10 @@ export type EnumLlmCallTypeFieldUpdateOperationsInput = {
   set?: $Enums.LlmCallType;
 };
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean;
+};
+
 export type LlmCallCreateWithoutCompanyInput = {
   id?: string;
   type: $Enums.LlmCallType;
@@ -742,15 +746,15 @@ export type LlmCallScalarWhereInput = {
   AND?: Prisma.LlmCallScalarWhereInput | Prisma.LlmCallScalarWhereInput[];
   OR?: Prisma.LlmCallScalarWhereInput[];
   NOT?: Prisma.LlmCallScalarWhereInput | Prisma.LlmCallScalarWhereInput[];
-  id?: Prisma.StringFilter<'LlmCall'> | string;
-  companyId?: Prisma.StringFilter<'LlmCall'> | string;
-  reimbursementId?: Prisma.StringFilter<'LlmCall'> | string;
-  type?: Prisma.EnumLlmCallTypeFilter<'LlmCall'> | $Enums.LlmCallType;
-  inputTokens?: Prisma.IntNullableFilter<'LlmCall'> | number | null;
-  outputTokens?: Prisma.IntNullableFilter<'LlmCall'> | number | null;
-  durationMs?: Prisma.IntFilter<'LlmCall'> | number;
-  success?: Prisma.BoolFilter<'LlmCall'> | boolean;
-  createdAt?: Prisma.DateTimeFilter<'LlmCall'> | Date | string;
+  id?: Prisma.StringFilter<"LlmCall"> | string;
+  companyId?: Prisma.StringFilter<"LlmCall"> | string;
+  reimbursementId?: Prisma.StringFilter<"LlmCall"> | string;
+  type?: Prisma.EnumLlmCallTypeFilter<"LlmCall"> | $Enums.LlmCallType;
+  inputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null;
+  outputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null;
+  durationMs?: Prisma.IntFilter<"LlmCall"> | number;
+  success?: Prisma.BoolFilter<"LlmCall"> | boolean;
+  createdAt?: Prisma.DateTimeFilter<"LlmCall"> | Date | string;
 };
 
 export type LlmCallCreateWithoutReimbursementInput = {
@@ -923,7 +927,7 @@ export type LlmCallSelect<
     company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
     reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['llmCall']
+  ExtArgs["result"]["llmCall"]
 >;
 
 export type LlmCallSelectCreateManyAndReturn<
@@ -943,7 +947,7 @@ export type LlmCallSelectCreateManyAndReturn<
     company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
     reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['llmCall']
+  ExtArgs["result"]["llmCall"]
 >;
 
 export type LlmCallSelectUpdateManyAndReturn<
@@ -963,7 +967,7 @@ export type LlmCallSelectUpdateManyAndReturn<
     company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
     reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['llmCall']
+  ExtArgs["result"]["llmCall"]
 >;
 
 export type LlmCallSelectScalar = {
@@ -982,16 +986,16 @@ export type LlmCallOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
-  | 'id'
-  | 'companyId'
-  | 'reimbursementId'
-  | 'type'
-  | 'inputTokens'
-  | 'outputTokens'
-  | 'durationMs'
-  | 'success'
-  | 'createdAt',
-  ExtArgs['result']['llmCall']
+  | "id"
+  | "companyId"
+  | "reimbursementId"
+  | "type"
+  | "inputTokens"
+  | "outputTokens"
+  | "durationMs"
+  | "success"
+  | "createdAt",
+  ExtArgs["result"]["llmCall"]
 >;
 export type LlmCallInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
@@ -1019,7 +1023,7 @@ export type $LlmCallPayload<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  name: 'LlmCall';
+  name: "LlmCall";
   objects: {
     company: Prisma.$CompanyPayload<ExtArgs>;
     reimbursement: Prisma.$ReimbursementPayload<ExtArgs>;
@@ -1036,7 +1040,7 @@ export type $LlmCallPayload<
       success: boolean;
       createdAt: Date;
     },
-    ExtArgs['result']['llmCall']
+    ExtArgs["result"]["llmCall"]
   >;
   composites: {};
 };
@@ -1048,7 +1052,7 @@ export type LlmCallGetPayload<
 export type LlmCallCountArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
-> = Omit<LlmCallFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+> = Omit<LlmCallFindManyArgs, "select" | "include" | "distinct" | "omit"> & {
   select?: LlmCallCountAggregateInputType | true;
 };
 
@@ -1058,8 +1062,8 @@ export interface LlmCallDelegate<
   GlobalOmitOptions = {},
 > {
   [K: symbol]: {
-    types: Prisma.TypeMap<ExtArgs>['model']['LlmCall'];
-    meta: { name: 'LlmCall' };
+    types: Prisma.TypeMap<ExtArgs>["model"]["LlmCall"];
+    meta: { name: "LlmCall" };
   };
   /**
    * Find zero or one LlmCall that matches the filter.
@@ -1078,7 +1082,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'findUnique',
+      "findUnique",
       GlobalOmitOptions
     > | null,
     null,
@@ -1104,7 +1108,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'findUniqueOrThrow',
+      "findUniqueOrThrow",
       GlobalOmitOptions
     >,
     never,
@@ -1131,7 +1135,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'findFirst',
+      "findFirst",
       GlobalOmitOptions
     > | null,
     null,
@@ -1159,7 +1163,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'findFirstOrThrow',
+      "findFirstOrThrow",
       GlobalOmitOptions
     >,
     never,
@@ -1189,7 +1193,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'findMany',
+      "findMany",
       GlobalOmitOptions
     >
   >;
@@ -1212,7 +1216,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'create',
+      "create",
       GlobalOmitOptions
     >,
     never,
@@ -1264,7 +1268,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'createManyAndReturn',
+      "createManyAndReturn",
       GlobalOmitOptions
     >
   >;
@@ -1287,7 +1291,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'delete',
+      "delete",
       GlobalOmitOptions
     >,
     never,
@@ -1316,7 +1320,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'update',
+      "update",
       GlobalOmitOptions
     >,
     never,
@@ -1395,7 +1399,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'updateManyAndReturn',
+      "updateManyAndReturn",
       GlobalOmitOptions
     >
   >;
@@ -1423,7 +1427,7 @@ export interface LlmCallDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$LlmCallPayload<ExtArgs>,
       T,
-      'upsert',
+      "upsert",
       GlobalOmitOptions
     >,
     never,
@@ -1447,10 +1451,10 @@ export interface LlmCallDelegate<
   count<T extends LlmCallCountArgs>(
     args?: Prisma.Subset<T, LlmCallCountArgs>,
   ): Prisma.PrismaPromise<
-    T extends runtime.Types.Utils.Record<'select', any>
-      ? T['select'] extends true
+    T extends runtime.Types.Utils.Record<"select", any>
+      ? T["select"] extends true
         ? number
-        : Prisma.GetScalarType<T['select'], LlmCallCountAggregateOutputType>
+        : Prisma.GetScalarType<T["select"], LlmCallCountAggregateOutputType>
       : number
   >;
 
@@ -1503,20 +1507,20 @@ export interface LlmCallDelegate<
   groupBy<
     T extends LlmCallGroupByArgs,
     HasSelectOrTake extends Prisma.Or<
-      Prisma.Extends<'skip', Prisma.Keys<T>>,
-      Prisma.Extends<'take', Prisma.Keys<T>>
+      Prisma.Extends<"skip", Prisma.Keys<T>>,
+      Prisma.Extends<"take", Prisma.Keys<T>>
     >,
     OrderByArg extends (Prisma.True extends HasSelectOrTake
-      ? { orderBy: LlmCallGroupByArgs['orderBy'] }
-      : { orderBy?: LlmCallGroupByArgs['orderBy'] }),
+      ? { orderBy: LlmCallGroupByArgs["orderBy"] }
+      : { orderBy?: LlmCallGroupByArgs["orderBy"] }),
     OrderFields extends Prisma.ExcludeUnderscoreKeys<
-      Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>
+      Prisma.Keys<Prisma.MaybeTupleToUnion<T["orderBy"]>>
     >,
-    ByFields extends Prisma.MaybeTupleToUnion<T['by']>,
+    ByFields extends Prisma.MaybeTupleToUnion<T["by"]>,
     ByValid extends Prisma.Has<ByFields, OrderFields>,
-    HavingFields extends Prisma.GetHavingFields<T['having']>,
+    HavingFields extends Prisma.GetHavingFields<T["having"]>,
     HavingValid extends Prisma.Has<ByFields, HavingFields>,
-    ByEmpty extends (T['by'] extends never[] ? Prisma.True : Prisma.False),
+    ByEmpty extends (T["by"] extends never[] ? Prisma.True : Prisma.False),
     InputErrors extends (ByEmpty extends Prisma.True
       ? `Error: "by" must not be empty.`
       : HavingValid extends Prisma.False
@@ -1527,13 +1531,13 @@ export interface LlmCallDelegate<
                 ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
                 : [
                     Error,
-                    'Field ',
+                    "Field ",
                     P,
                     ` in "having" needs to be provided in "by"`,
                   ];
           }[HavingFields]
-        : 'take' extends Prisma.Keys<T>
-          ? 'orderBy' extends Prisma.Keys<T>
+        : "take" extends Prisma.Keys<T>
+          ? "orderBy" extends Prisma.Keys<T>
             ? ByValid extends Prisma.True
               ? {}
               : {
@@ -1542,8 +1546,8 @@ export interface LlmCallDelegate<
                     : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`;
                 }[OrderFields]
             : 'Error: If you provide "take", you also need to provide "orderBy"'
-          : 'skip' extends Prisma.Keys<T>
-            ? 'orderBy' extends Prisma.Keys<T>
+          : "skip" extends Prisma.Keys<T>
+            ? "orderBy" extends Prisma.Keys<T>
               ? ByValid extends Prisma.True
                 ? {}
                 : {
@@ -1584,14 +1588,14 @@ export interface Prisma__LlmCallClient<
     runtime.Types.Extensions.DefaultArgs,
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
-  readonly [Symbol.toStringTag]: 'PrismaPromise';
+  readonly [Symbol.toStringTag]: "PrismaPromise";
   company<T extends Prisma.CompanyDefaultArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.CompanyDefaultArgs<ExtArgs>>,
   ): Prisma.Prisma__CompanyClient<
     | runtime.Types.Result.GetResult<
         Prisma.$CompanyPayload<ExtArgs>,
         T,
-        'findUniqueOrThrow',
+        "findUniqueOrThrow",
         GlobalOmitOptions
       >
     | Null,
@@ -1605,7 +1609,7 @@ export interface Prisma__LlmCallClient<
     | runtime.Types.Result.GetResult<
         Prisma.$ReimbursementPayload<ExtArgs>,
         T,
-        'findUniqueOrThrow',
+        "findUniqueOrThrow",
         GlobalOmitOptions
       >
     | Null,
@@ -1649,15 +1653,15 @@ export interface Prisma__LlmCallClient<
  * Fields of the LlmCall model
  */
 export interface LlmCallFieldRefs {
-  readonly id: Prisma.FieldRef<'LlmCall', 'String'>;
-  readonly companyId: Prisma.FieldRef<'LlmCall', 'String'>;
-  readonly reimbursementId: Prisma.FieldRef<'LlmCall', 'String'>;
-  readonly type: Prisma.FieldRef<'LlmCall', 'LlmCallType'>;
-  readonly inputTokens: Prisma.FieldRef<'LlmCall', 'Int'>;
-  readonly outputTokens: Prisma.FieldRef<'LlmCall', 'Int'>;
-  readonly durationMs: Prisma.FieldRef<'LlmCall', 'Int'>;
-  readonly success: Prisma.FieldRef<'LlmCall', 'Boolean'>;
-  readonly createdAt: Prisma.FieldRef<'LlmCall', 'DateTime'>;
+  readonly id: Prisma.FieldRef<"LlmCall", "String">;
+  readonly companyId: Prisma.FieldRef<"LlmCall", "String">;
+  readonly reimbursementId: Prisma.FieldRef<"LlmCall", "String">;
+  readonly type: Prisma.FieldRef<"LlmCall", "LlmCallType">;
+  readonly inputTokens: Prisma.FieldRef<"LlmCall", "Int">;
+  readonly outputTokens: Prisma.FieldRef<"LlmCall", "Int">;
+  readonly durationMs: Prisma.FieldRef<"LlmCall", "Int">;
+  readonly success: Prisma.FieldRef<"LlmCall", "Boolean">;
+  readonly createdAt: Prisma.FieldRef<"LlmCall", "DateTime">;
 }
 
 // Custom InputTypes

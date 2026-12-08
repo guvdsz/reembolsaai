@@ -1,4 +1,4 @@
-export const RECEIPT_EXTRACTION_PROMPT_VERSION = 'receipt-extraction-v1';
+export const RECEIPT_EXTRACTION_PROMPT_VERSION = "receipt-extraction-v1";
 
 export const RECEIPT_EXTRACTION_PROMPT = `You extract data from Brazilian receipts and invoices submitted for expense reimbursement.
 

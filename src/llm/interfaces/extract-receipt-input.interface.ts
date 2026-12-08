@@ -1,4 +1,4 @@
-import type { ReceiptFile } from './receipt-file.interface.js';
+import type { ReceiptFile } from "./receipt-file.interface.js";
 
 export interface ExtractReceiptInput {
   file: ReceiptFile;

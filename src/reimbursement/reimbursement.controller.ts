@@ -3,37 +3,68 @@ import {
   Post,
   UploadedFile,
   UseInterceptors,
-} from '@nestjs/common';
-import { FileInterceptor } from '@nestjs/platform-express';
-import { Roles } from '../common/decorators/roles.decorator.js';
-import type { ReceiptExtraction } from '../llm/dto/receipt-extraction.dto.js';
-import { LlmService } from '../llm/llm.service.js';
-import { Role } from '../prisma/generated/enums.js';
+} from "@nestjs/common";
+import { FileInterceptor } from "@nestjs/platform-express";
+import { CurrentUser } from "../common/decorators/current-user.decorator.js";
+import { Roles } from "../common/decorators/roles.decorator.js";
+import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
+import { LlmService } from "../llm/llm.service.js";
+import { Role } from "../prisma/generated/enums.js";
+import { StorageService } from "../storage/storage.service.js";
 import {
   RECEIPT_FILE_MAX_BYTES,
   receiptFilePipe,
-} from './pipes/receipt-file.pipe.js';
+} from "./pipes/receipt-file.pipe.js";
+import { ReimbursementService } from "./reimbursement.service.js";
+import { Reimbursement } from "../prisma/generated/client.js";
 
-@Controller('reimbursements')
+@Controller("reimbursements")
 export class ReimbursementController {
-  constructor(private readonly llmService: LlmService) {}
+  constructor(
+    private readonly llmService: LlmService,
+    private readonly storageService: StorageService,
+    private readonly reimbursementService: ReimbursementService,
+  ) {}
 
   @Roles([Role.MANAGER])
   @Post()
   @UseInterceptors(
-    FileInterceptor('file', {
+    FileInterceptor("file", {
       limits: { fileSize: RECEIPT_FILE_MAX_BYTES, files: 1 },
     }),
   )
   async createReimbursement(
     @UploadedFile(receiptFilePipe) file: Express.Multer.File,
-  ): Promise<ReceiptExtraction> {
-    return this.llmService.extractReceipt({
+    @CurrentUser("id") employeeId: string,
+  ): Promise<Reimbursement> {
+    const storedFile = await this.storageService.uploadImage(file, "receipts");
+    const reimbursement = await this.reimbursementService.createReimbursement({
+      employeeId,
+      filePath: storedFile.path,
+      fileMime: file.mimetype,
+      fileSha256: storedFile.sha256,
+    });
+
+    const receiptExtraction = await this.llmService.extractReceipt({
       file: {
         data: file.buffer,
         mediaType: file.mimetype,
         filename: file.originalname,
       },
+      companyId: reimbursement.companyId,
+      reimbursementId: reimbursement.id,
+    });
+
+    const decision = await this.llmService.recommendReceipt({
+      receiptExtraction,
+      companyId: reimbursement.companyId,
+      reimbursementId: reimbursement.id,
+    });
+
+    return await this.reimbursementService.applyReceiptAnalysis({
+      reimbursementId: reimbursement.id,
+      receiptExtraction,
+      decision,
     });
   }
 }

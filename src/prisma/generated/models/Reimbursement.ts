@@ -7,9 +7,9 @@
  *
  * 🟢 You can import this file directly.
  */
-import type * as runtime from '@prisma/client/runtime/client';
-import type * as $Enums from '../enums.js';
-import type * as Prisma from '../internal/prismaNamespace.js';
+import type * as runtime from "@prisma/client/runtime/client";
+import type * as $Enums from "../enums.js";
+import type * as Prisma from "../internal/prismaNamespace.js";
 
 /**
  * Model Reimbursement
@@ -209,7 +209,7 @@ export type ReimbursementAggregateArgs<
 export type GetReimbursementAggregateType<
   T extends ReimbursementAggregateArgs,
 > = {
-  [P in keyof T & keyof AggregateReimbursement]: P extends '_count' | 'count'
+  [P in keyof T & keyof AggregateReimbursement]: P extends "_count" | "count"
     ? T[P] extends true
       ? number
       : Prisma.GetScalarType<T[P], AggregateReimbursement[P]>
@@ -260,10 +260,10 @@ export type ReimbursementGroupByOutputType = {
 export type GetReimbursementGroupByPayload<T extends ReimbursementGroupByArgs> =
   Prisma.PrismaPromise<
     Array<
-      Prisma.PickEnumerable<ReimbursementGroupByOutputType, T['by']> & {
+      Prisma.PickEnumerable<ReimbursementGroupByOutputType, T["by"]> & {
         [
           P in keyof T & keyof ReimbursementGroupByOutputType
-        ]: P extends '_count'
+        ]: P extends "_count"
           ? T[P] extends boolean
             ? number
             : Prisma.GetScalarType<T[P], ReimbursementGroupByOutputType[P]>
@@ -276,23 +276,23 @@ export type ReimbursementWhereInput = {
   AND?: Prisma.ReimbursementWhereInput | Prisma.ReimbursementWhereInput[];
   OR?: Prisma.ReimbursementWhereInput[];
   NOT?: Prisma.ReimbursementWhereInput | Prisma.ReimbursementWhereInput[];
-  id?: Prisma.StringFilter<'Reimbursement'> | string;
-  companyId?: Prisma.StringFilter<'Reimbursement'> | string;
-  employeeId?: Prisma.StringFilter<'Reimbursement'> | string;
+  id?: Prisma.StringFilter<"Reimbursement"> | string;
+  companyId?: Prisma.StringFilter<"Reimbursement"> | string;
+  employeeId?: Prisma.StringFilter<"Reimbursement"> | string;
   status?:
-    | Prisma.EnumReimbursementStatusFilter<'Reimbursement'>
+    | Prisma.EnumReimbursementStatusFilter<"Reimbursement">
     | $Enums.ReimbursementStatus;
-  filePath?: Prisma.StringFilter<'Reimbursement'> | string;
-  fileMime?: Prisma.StringFilter<'Reimbursement'> | string;
-  fileSha256?: Prisma.StringFilter<'Reimbursement'> | string;
-  amountCents?: Prisma.IntNullableFilter<'Reimbursement'> | number | null;
+  filePath?: Prisma.StringFilter<"Reimbursement"> | string;
+  fileMime?: Prisma.StringFilter<"Reimbursement"> | string;
+  fileSha256?: Prisma.StringFilter<"Reimbursement"> | string;
+  amountCents?: Prisma.IntNullableFilter<"Reimbursement"> | number | null;
   receiptDate?:
-    Prisma.DateTimeNullableFilter<'Reimbursement'> | Date | string | null;
-  cnpj?: Prisma.StringNullableFilter<'Reimbursement'> | string | null;
+    Prisma.DateTimeNullableFilter<"Reimbursement"> | Date | string | null;
+  cnpj?: Prisma.StringNullableFilter<"Reimbursement"> | string | null;
   category?:
-    Prisma.EnumCategoryNullableFilter<'Reimbursement'> | $Enums.Category | null;
-  createdAt?: Prisma.DateTimeFilter<'Reimbursement'> | Date | string;
-  updatedAt?: Prisma.DateTimeFilter<'Reimbursement'> | Date | string;
+    Prisma.EnumCategoryNullableFilter<"Reimbursement"> | $Enums.Category | null;
+  createdAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
+  updatedAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
   company?: Prisma.XOR<
     Prisma.CompanyScalarRelationFilter,
     Prisma.CompanyWhereInput
@@ -334,24 +334,24 @@ export type ReimbursementWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.ReimbursementWhereInput | Prisma.ReimbursementWhereInput[];
     OR?: Prisma.ReimbursementWhereInput[];
     NOT?: Prisma.ReimbursementWhereInput | Prisma.ReimbursementWhereInput[];
-    companyId?: Prisma.StringFilter<'Reimbursement'> | string;
-    employeeId?: Prisma.StringFilter<'Reimbursement'> | string;
+    companyId?: Prisma.StringFilter<"Reimbursement"> | string;
+    employeeId?: Prisma.StringFilter<"Reimbursement"> | string;
     status?:
-      | Prisma.EnumReimbursementStatusFilter<'Reimbursement'>
+      | Prisma.EnumReimbursementStatusFilter<"Reimbursement">
       | $Enums.ReimbursementStatus;
-    filePath?: Prisma.StringFilter<'Reimbursement'> | string;
-    fileMime?: Prisma.StringFilter<'Reimbursement'> | string;
-    fileSha256?: Prisma.StringFilter<'Reimbursement'> | string;
-    amountCents?: Prisma.IntNullableFilter<'Reimbursement'> | number | null;
+    filePath?: Prisma.StringFilter<"Reimbursement"> | string;
+    fileMime?: Prisma.StringFilter<"Reimbursement"> | string;
+    fileSha256?: Prisma.StringFilter<"Reimbursement"> | string;
+    amountCents?: Prisma.IntNullableFilter<"Reimbursement"> | number | null;
     receiptDate?:
-      Prisma.DateTimeNullableFilter<'Reimbursement'> | Date | string | null;
-    cnpj?: Prisma.StringNullableFilter<'Reimbursement'> | string | null;
+      Prisma.DateTimeNullableFilter<"Reimbursement"> | Date | string | null;
+    cnpj?: Prisma.StringNullableFilter<"Reimbursement"> | string | null;
     category?:
-      | Prisma.EnumCategoryNullableFilter<'Reimbursement'>
+      | Prisma.EnumCategoryNullableFilter<"Reimbursement">
       | $Enums.Category
       | null;
-    createdAt?: Prisma.DateTimeFilter<'Reimbursement'> | Date | string;
-    updatedAt?: Prisma.DateTimeFilter<'Reimbursement'> | Date | string;
+    createdAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
+    updatedAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
     company?: Prisma.XOR<
       Prisma.CompanyScalarRelationFilter,
       Prisma.CompanyWhereInput
@@ -367,7 +367,7 @@ export type ReimbursementWhereUniqueInput = Prisma.AtLeast<
     > | null;
     llmCalls?: Prisma.LlmCallListRelationFilter;
   },
-  'id' | 'companyId_fileSha256'
+  "id" | "companyId_fileSha256"
 >;
 
 export type ReimbursementOrderByWithAggregationInput = {
@@ -399,32 +399,32 @@ export type ReimbursementScalarWhereWithAggregatesInput = {
   NOT?:
     | Prisma.ReimbursementScalarWhereWithAggregatesInput
     | Prisma.ReimbursementScalarWhereWithAggregatesInput[];
-  id?: Prisma.StringWithAggregatesFilter<'Reimbursement'> | string;
-  companyId?: Prisma.StringWithAggregatesFilter<'Reimbursement'> | string;
-  employeeId?: Prisma.StringWithAggregatesFilter<'Reimbursement'> | string;
+  id?: Prisma.StringWithAggregatesFilter<"Reimbursement"> | string;
+  companyId?: Prisma.StringWithAggregatesFilter<"Reimbursement"> | string;
+  employeeId?: Prisma.StringWithAggregatesFilter<"Reimbursement"> | string;
   status?:
-    | Prisma.EnumReimbursementStatusWithAggregatesFilter<'Reimbursement'>
+    | Prisma.EnumReimbursementStatusWithAggregatesFilter<"Reimbursement">
     | $Enums.ReimbursementStatus;
-  filePath?: Prisma.StringWithAggregatesFilter<'Reimbursement'> | string;
-  fileMime?: Prisma.StringWithAggregatesFilter<'Reimbursement'> | string;
-  fileSha256?: Prisma.StringWithAggregatesFilter<'Reimbursement'> | string;
+  filePath?: Prisma.StringWithAggregatesFilter<"Reimbursement"> | string;
+  fileMime?: Prisma.StringWithAggregatesFilter<"Reimbursement"> | string;
+  fileSha256?: Prisma.StringWithAggregatesFilter<"Reimbursement"> | string;
   amountCents?:
-    Prisma.IntNullableWithAggregatesFilter<'Reimbursement'> | number | null;
+    Prisma.IntNullableWithAggregatesFilter<"Reimbursement"> | number | null;
   receiptDate?:
-    | Prisma.DateTimeNullableWithAggregatesFilter<'Reimbursement'>
+    | Prisma.DateTimeNullableWithAggregatesFilter<"Reimbursement">
     | Date
     | string
     | null;
   cnpj?:
-    Prisma.StringNullableWithAggregatesFilter<'Reimbursement'> | string | null;
+    Prisma.StringNullableWithAggregatesFilter<"Reimbursement"> | string | null;
   category?:
-    | Prisma.EnumCategoryNullableWithAggregatesFilter<'Reimbursement'>
+    | Prisma.EnumCategoryNullableWithAggregatesFilter<"Reimbursement">
     | $Enums.Category
     | null;
   createdAt?:
-    Prisma.DateTimeWithAggregatesFilter<'Reimbursement'> | Date | string;
+    Prisma.DateTimeWithAggregatesFilter<"Reimbursement"> | Date | string;
   updatedAt?:
-    Prisma.DateTimeWithAggregatesFilter<'Reimbursement'> | Date | string;
+    Prisma.DateTimeWithAggregatesFilter<"Reimbursement"> | Date | string;
 };
 
 export type ReimbursementCreateInput = {
@@ -1062,23 +1062,23 @@ export type ReimbursementScalarWhereInput = {
   NOT?:
     | Prisma.ReimbursementScalarWhereInput
     | Prisma.ReimbursementScalarWhereInput[];
-  id?: Prisma.StringFilter<'Reimbursement'> | string;
-  companyId?: Prisma.StringFilter<'Reimbursement'> | string;
-  employeeId?: Prisma.StringFilter<'Reimbursement'> | string;
+  id?: Prisma.StringFilter<"Reimbursement"> | string;
+  companyId?: Prisma.StringFilter<"Reimbursement"> | string;
+  employeeId?: Prisma.StringFilter<"Reimbursement"> | string;
   status?:
-    | Prisma.EnumReimbursementStatusFilter<'Reimbursement'>
+    | Prisma.EnumReimbursementStatusFilter<"Reimbursement">
     | $Enums.ReimbursementStatus;
-  filePath?: Prisma.StringFilter<'Reimbursement'> | string;
-  fileMime?: Prisma.StringFilter<'Reimbursement'> | string;
-  fileSha256?: Prisma.StringFilter<'Reimbursement'> | string;
-  amountCents?: Prisma.IntNullableFilter<'Reimbursement'> | number | null;
+  filePath?: Prisma.StringFilter<"Reimbursement"> | string;
+  fileMime?: Prisma.StringFilter<"Reimbursement"> | string;
+  fileSha256?: Prisma.StringFilter<"Reimbursement"> | string;
+  amountCents?: Prisma.IntNullableFilter<"Reimbursement"> | number | null;
   receiptDate?:
-    Prisma.DateTimeNullableFilter<'Reimbursement'> | Date | string | null;
-  cnpj?: Prisma.StringNullableFilter<'Reimbursement'> | string | null;
+    Prisma.DateTimeNullableFilter<"Reimbursement"> | Date | string | null;
+  cnpj?: Prisma.StringNullableFilter<"Reimbursement"> | string | null;
   category?:
-    Prisma.EnumCategoryNullableFilter<'Reimbursement'> | $Enums.Category | null;
-  createdAt?: Prisma.DateTimeFilter<'Reimbursement'> | Date | string;
-  updatedAt?: Prisma.DateTimeFilter<'Reimbursement'> | Date | string;
+    Prisma.EnumCategoryNullableFilter<"Reimbursement"> | $Enums.Category | null;
+  createdAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
+  updatedAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
 };
 
 export type ReimbursementCreateWithoutCompanyInput = {
@@ -1739,7 +1739,7 @@ export type ReimbursementSelect<
     llmCalls?: boolean | Prisma.Reimbursement$llmCallsArgs<ExtArgs>;
     _count?: boolean | Prisma.ReimbursementCountOutputTypeDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['reimbursement']
+  ExtArgs["result"]["reimbursement"]
 >;
 
 export type ReimbursementSelectCreateManyAndReturn<
@@ -1763,7 +1763,7 @@ export type ReimbursementSelectCreateManyAndReturn<
     company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
     employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['reimbursement']
+  ExtArgs["result"]["reimbursement"]
 >;
 
 export type ReimbursementSelectUpdateManyAndReturn<
@@ -1787,7 +1787,7 @@ export type ReimbursementSelectUpdateManyAndReturn<
     company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
     employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['reimbursement']
+  ExtArgs["result"]["reimbursement"]
 >;
 
 export type ReimbursementSelectScalar = {
@@ -1810,20 +1810,20 @@ export type ReimbursementOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
-  | 'id'
-  | 'companyId'
-  | 'employeeId'
-  | 'status'
-  | 'filePath'
-  | 'fileMime'
-  | 'fileSha256'
-  | 'amountCents'
-  | 'receiptDate'
-  | 'cnpj'
-  | 'category'
-  | 'createdAt'
-  | 'updatedAt',
-  ExtArgs['result']['reimbursement']
+  | "id"
+  | "companyId"
+  | "employeeId"
+  | "status"
+  | "filePath"
+  | "fileMime"
+  | "fileSha256"
+  | "amountCents"
+  | "receiptDate"
+  | "cnpj"
+  | "category"
+  | "createdAt"
+  | "updatedAt",
+  ExtArgs["result"]["reimbursement"]
 >;
 export type ReimbursementInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
@@ -1855,7 +1855,7 @@ export type $ReimbursementPayload<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  name: 'Reimbursement';
+  name: "Reimbursement";
   objects: {
     company: Prisma.$CompanyPayload<ExtArgs>;
     employee: Prisma.$UserPayload<ExtArgs>;
@@ -1879,7 +1879,7 @@ export type $ReimbursementPayload<
       createdAt: Date;
       updatedAt: Date;
     },
-    ExtArgs['result']['reimbursement']
+    ExtArgs["result"]["reimbursement"]
   >;
   composites: {};
 };
@@ -1893,7 +1893,7 @@ export type ReimbursementCountArgs<
     runtime.Types.Extensions.DefaultArgs,
 > = Omit<
   ReimbursementFindManyArgs,
-  'select' | 'include' | 'distinct' | 'omit'
+  "select" | "include" | "distinct" | "omit"
 > & {
   select?: ReimbursementCountAggregateInputType | true;
 };
@@ -1904,8 +1904,8 @@ export interface ReimbursementDelegate<
   GlobalOmitOptions = {},
 > {
   [K: symbol]: {
-    types: Prisma.TypeMap<ExtArgs>['model']['Reimbursement'];
-    meta: { name: 'Reimbursement' };
+    types: Prisma.TypeMap<ExtArgs>["model"]["Reimbursement"];
+    meta: { name: "Reimbursement" };
   };
   /**
    * Find zero or one Reimbursement that matches the filter.
@@ -1924,7 +1924,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'findUnique',
+      "findUnique",
       GlobalOmitOptions
     > | null,
     null,
@@ -1950,7 +1950,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'findUniqueOrThrow',
+      "findUniqueOrThrow",
       GlobalOmitOptions
     >,
     never,
@@ -1977,7 +1977,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'findFirst',
+      "findFirst",
       GlobalOmitOptions
     > | null,
     null,
@@ -2005,7 +2005,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'findFirstOrThrow',
+      "findFirstOrThrow",
       GlobalOmitOptions
     >,
     never,
@@ -2035,7 +2035,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'findMany',
+      "findMany",
       GlobalOmitOptions
     >
   >;
@@ -2058,7 +2058,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'create',
+      "create",
       GlobalOmitOptions
     >,
     never,
@@ -2113,7 +2113,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'createManyAndReturn',
+      "createManyAndReturn",
       GlobalOmitOptions
     >
   >;
@@ -2136,7 +2136,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'delete',
+      "delete",
       GlobalOmitOptions
     >,
     never,
@@ -2165,7 +2165,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'update',
+      "update",
       GlobalOmitOptions
     >,
     never,
@@ -2244,7 +2244,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'updateManyAndReturn',
+      "updateManyAndReturn",
       GlobalOmitOptions
     >
   >;
@@ -2272,7 +2272,7 @@ export interface ReimbursementDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$ReimbursementPayload<ExtArgs>,
       T,
-      'upsert',
+      "upsert",
       GlobalOmitOptions
     >,
     never,
@@ -2296,11 +2296,11 @@ export interface ReimbursementDelegate<
   count<T extends ReimbursementCountArgs>(
     args?: Prisma.Subset<T, ReimbursementCountArgs>,
   ): Prisma.PrismaPromise<
-    T extends runtime.Types.Utils.Record<'select', any>
-      ? T['select'] extends true
+    T extends runtime.Types.Utils.Record<"select", any>
+      ? T["select"] extends true
         ? number
         : Prisma.GetScalarType<
-            T['select'],
+            T["select"],
             ReimbursementCountAggregateOutputType
           >
       : number
@@ -2355,20 +2355,20 @@ export interface ReimbursementDelegate<
   groupBy<
     T extends ReimbursementGroupByArgs,
     HasSelectOrTake extends Prisma.Or<
-      Prisma.Extends<'skip', Prisma.Keys<T>>,
-      Prisma.Extends<'take', Prisma.Keys<T>>
+      Prisma.Extends<"skip", Prisma.Keys<T>>,
+      Prisma.Extends<"take", Prisma.Keys<T>>
     >,
     OrderByArg extends (Prisma.True extends HasSelectOrTake
-      ? { orderBy: ReimbursementGroupByArgs['orderBy'] }
-      : { orderBy?: ReimbursementGroupByArgs['orderBy'] }),
+      ? { orderBy: ReimbursementGroupByArgs["orderBy"] }
+      : { orderBy?: ReimbursementGroupByArgs["orderBy"] }),
     OrderFields extends Prisma.ExcludeUnderscoreKeys<
-      Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>
+      Prisma.Keys<Prisma.MaybeTupleToUnion<T["orderBy"]>>
     >,
-    ByFields extends Prisma.MaybeTupleToUnion<T['by']>,
+    ByFields extends Prisma.MaybeTupleToUnion<T["by"]>,
     ByValid extends Prisma.Has<ByFields, OrderFields>,
-    HavingFields extends Prisma.GetHavingFields<T['having']>,
+    HavingFields extends Prisma.GetHavingFields<T["having"]>,
     HavingValid extends Prisma.Has<ByFields, HavingFields>,
-    ByEmpty extends (T['by'] extends never[] ? Prisma.True : Prisma.False),
+    ByEmpty extends (T["by"] extends never[] ? Prisma.True : Prisma.False),
     InputErrors extends (ByEmpty extends Prisma.True
       ? `Error: "by" must not be empty.`
       : HavingValid extends Prisma.False
@@ -2379,13 +2379,13 @@ export interface ReimbursementDelegate<
                 ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
                 : [
                     Error,
-                    'Field ',
+                    "Field ",
                     P,
                     ` in "having" needs to be provided in "by"`,
                   ];
           }[HavingFields]
-        : 'take' extends Prisma.Keys<T>
-          ? 'orderBy' extends Prisma.Keys<T>
+        : "take" extends Prisma.Keys<T>
+          ? "orderBy" extends Prisma.Keys<T>
             ? ByValid extends Prisma.True
               ? {}
               : {
@@ -2394,8 +2394,8 @@ export interface ReimbursementDelegate<
                     : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`;
                 }[OrderFields]
             : 'Error: If you provide "take", you also need to provide "orderBy"'
-          : 'skip' extends Prisma.Keys<T>
-            ? 'orderBy' extends Prisma.Keys<T>
+          : "skip" extends Prisma.Keys<T>
+            ? "orderBy" extends Prisma.Keys<T>
               ? ByValid extends Prisma.True
                 ? {}
                 : {
@@ -2436,14 +2436,14 @@ export interface Prisma__ReimbursementClient<
     runtime.Types.Extensions.DefaultArgs,
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
-  readonly [Symbol.toStringTag]: 'PrismaPromise';
+  readonly [Symbol.toStringTag]: "PrismaPromise";
   company<T extends Prisma.CompanyDefaultArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.CompanyDefaultArgs<ExtArgs>>,
   ): Prisma.Prisma__CompanyClient<
     | runtime.Types.Result.GetResult<
         Prisma.$CompanyPayload<ExtArgs>,
         T,
-        'findUniqueOrThrow',
+        "findUniqueOrThrow",
         GlobalOmitOptions
       >
     | Null,
@@ -2457,7 +2457,7 @@ export interface Prisma__ReimbursementClient<
     | runtime.Types.Result.GetResult<
         Prisma.$UserPayload<ExtArgs>,
         T,
-        'findUniqueOrThrow',
+        "findUniqueOrThrow",
         GlobalOmitOptions
       >
     | Null,
@@ -2471,7 +2471,7 @@ export interface Prisma__ReimbursementClient<
     | runtime.Types.Result.GetResult<
         Prisma.$AiProposalPayload<ExtArgs>,
         T,
-        'findMany',
+        "findMany",
         GlobalOmitOptions
       >
     | Null
@@ -2482,7 +2482,7 @@ export interface Prisma__ReimbursementClient<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'findUniqueOrThrow',
+      "findUniqueOrThrow",
       GlobalOmitOptions
     > | null,
     null,
@@ -2495,7 +2495,7 @@ export interface Prisma__ReimbursementClient<
     | runtime.Types.Result.GetResult<
         Prisma.$LlmCallPayload<ExtArgs>,
         T,
-        'findMany',
+        "findMany",
         GlobalOmitOptions
       >
     | Null
@@ -2536,19 +2536,19 @@ export interface Prisma__ReimbursementClient<
  * Fields of the Reimbursement model
  */
 export interface ReimbursementFieldRefs {
-  readonly id: Prisma.FieldRef<'Reimbursement', 'String'>;
-  readonly companyId: Prisma.FieldRef<'Reimbursement', 'String'>;
-  readonly employeeId: Prisma.FieldRef<'Reimbursement', 'String'>;
-  readonly status: Prisma.FieldRef<'Reimbursement', 'ReimbursementStatus'>;
-  readonly filePath: Prisma.FieldRef<'Reimbursement', 'String'>;
-  readonly fileMime: Prisma.FieldRef<'Reimbursement', 'String'>;
-  readonly fileSha256: Prisma.FieldRef<'Reimbursement', 'String'>;
-  readonly amountCents: Prisma.FieldRef<'Reimbursement', 'Int'>;
-  readonly receiptDate: Prisma.FieldRef<'Reimbursement', 'DateTime'>;
-  readonly cnpj: Prisma.FieldRef<'Reimbursement', 'String'>;
-  readonly category: Prisma.FieldRef<'Reimbursement', 'Category'>;
-  readonly createdAt: Prisma.FieldRef<'Reimbursement', 'DateTime'>;
-  readonly updatedAt: Prisma.FieldRef<'Reimbursement', 'DateTime'>;
+  readonly id: Prisma.FieldRef<"Reimbursement", "String">;
+  readonly companyId: Prisma.FieldRef<"Reimbursement", "String">;
+  readonly employeeId: Prisma.FieldRef<"Reimbursement", "String">;
+  readonly status: Prisma.FieldRef<"Reimbursement", "ReimbursementStatus">;
+  readonly filePath: Prisma.FieldRef<"Reimbursement", "String">;
+  readonly fileMime: Prisma.FieldRef<"Reimbursement", "String">;
+  readonly fileSha256: Prisma.FieldRef<"Reimbursement", "String">;
+  readonly amountCents: Prisma.FieldRef<"Reimbursement", "Int">;
+  readonly receiptDate: Prisma.FieldRef<"Reimbursement", "DateTime">;
+  readonly cnpj: Prisma.FieldRef<"Reimbursement", "String">;
+  readonly category: Prisma.FieldRef<"Reimbursement", "Category">;
+  readonly createdAt: Prisma.FieldRef<"Reimbursement", "DateTime">;
+  readonly updatedAt: Prisma.FieldRef<"Reimbursement", "DateTime">;
 }
 
 // Custom InputTypes

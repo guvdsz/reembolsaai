@@ -7,9 +7,9 @@
  *
  * 🟢 You can import this file directly.
  */
-import type * as runtime from '@prisma/client/runtime/client';
-import type * as $Enums from '../enums.js';
-import type * as Prisma from '../internal/prismaNamespace.js';
+import type * as runtime from "@prisma/client/runtime/client";
+import type * as $Enums from "../enums.js";
+import type * as Prisma from "../internal/prismaNamespace.js";
 
 /**
  * Model User
@@ -170,7 +170,7 @@ export type UserAggregateArgs<
 };
 
 export type GetUserAggregateType<T extends UserAggregateArgs> = {
-  [P in keyof T & keyof AggregateUser]: P extends '_count' | 'count'
+  [P in keyof T & keyof AggregateUser]: P extends "_count" | "count"
     ? T[P] extends true
       ? number
       : Prisma.GetScalarType<T[P], AggregateUser[P]>
@@ -214,8 +214,8 @@ export type UserGroupByOutputType = {
 export type GetUserGroupByPayload<T extends UserGroupByArgs> =
   Prisma.PrismaPromise<
     Array<
-      Prisma.PickEnumerable<UserGroupByOutputType, T['by']> & {
-        [P in keyof T & keyof UserGroupByOutputType]: P extends '_count'
+      Prisma.PickEnumerable<UserGroupByOutputType, T["by"]> & {
+        [P in keyof T & keyof UserGroupByOutputType]: P extends "_count"
           ? T[P] extends boolean
             ? number
             : Prisma.GetScalarType<T[P], UserGroupByOutputType[P]>
@@ -228,13 +228,13 @@ export type UserWhereInput = {
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
   OR?: Prisma.UserWhereInput[];
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
-  id?: Prisma.StringFilter<'User'> | string;
-  name?: Prisma.StringFilter<'User'> | string;
-  email?: Prisma.StringFilter<'User'> | string;
-  passwordHash?: Prisma.StringFilter<'User'> | string;
-  tokenVersion?: Prisma.IntFilter<'User'> | number;
-  role?: Prisma.EnumRoleFilter<'User'> | $Enums.Role;
-  companyId?: Prisma.StringFilter<'User'> | string;
+  id?: Prisma.StringFilter<"User"> | string;
+  name?: Prisma.StringFilter<"User"> | string;
+  email?: Prisma.StringFilter<"User"> | string;
+  passwordHash?: Prisma.StringFilter<"User"> | string;
+  tokenVersion?: Prisma.IntFilter<"User"> | number;
+  role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role;
+  companyId?: Prisma.StringFilter<"User"> | string;
   company?: Prisma.XOR<
     Prisma.CompanyScalarRelationFilter,
     Prisma.CompanyWhereInput
@@ -263,11 +263,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
     OR?: Prisma.UserWhereInput[];
     NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[];
-    name?: Prisma.StringFilter<'User'> | string;
-    passwordHash?: Prisma.StringFilter<'User'> | string;
-    tokenVersion?: Prisma.IntFilter<'User'> | number;
-    role?: Prisma.EnumRoleFilter<'User'> | $Enums.Role;
-    companyId?: Prisma.StringFilter<'User'> | string;
+    name?: Prisma.StringFilter<"User"> | string;
+    passwordHash?: Prisma.StringFilter<"User"> | string;
+    tokenVersion?: Prisma.IntFilter<"User"> | number;
+    role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role;
+    companyId?: Prisma.StringFilter<"User"> | string;
     company?: Prisma.XOR<
       Prisma.CompanyScalarRelationFilter,
       Prisma.CompanyWhereInput
@@ -275,7 +275,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<
     reimbursements?: Prisma.ReimbursementListRelationFilter;
     decisions?: Prisma.DecisionListRelationFilter;
   },
-  'id' | 'email'
+  "id" | "email"
 >;
 
 export type UserOrderByWithAggregationInput = {
@@ -301,13 +301,13 @@ export type UserScalarWhereWithAggregatesInput = {
   NOT?:
     | Prisma.UserScalarWhereWithAggregatesInput
     | Prisma.UserScalarWhereWithAggregatesInput[];
-  id?: Prisma.StringWithAggregatesFilter<'User'> | string;
-  name?: Prisma.StringWithAggregatesFilter<'User'> | string;
-  email?: Prisma.StringWithAggregatesFilter<'User'> | string;
-  passwordHash?: Prisma.StringWithAggregatesFilter<'User'> | string;
-  tokenVersion?: Prisma.IntWithAggregatesFilter<'User'> | number;
-  role?: Prisma.EnumRoleWithAggregatesFilter<'User'> | $Enums.Role;
-  companyId?: Prisma.StringWithAggregatesFilter<'User'> | string;
+  id?: Prisma.StringWithAggregatesFilter<"User"> | string;
+  name?: Prisma.StringWithAggregatesFilter<"User"> | string;
+  email?: Prisma.StringWithAggregatesFilter<"User"> | string;
+  passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string;
+  tokenVersion?: Prisma.IntWithAggregatesFilter<"User"> | number;
+  role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role;
+  companyId?: Prisma.StringWithAggregatesFilter<"User"> | string;
 };
 
 export type UserCreateInput = {
@@ -661,13 +661,13 @@ export type UserScalarWhereInput = {
   AND?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[];
   OR?: Prisma.UserScalarWhereInput[];
   NOT?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[];
-  id?: Prisma.StringFilter<'User'> | string;
-  name?: Prisma.StringFilter<'User'> | string;
-  email?: Prisma.StringFilter<'User'> | string;
-  passwordHash?: Prisma.StringFilter<'User'> | string;
-  tokenVersion?: Prisma.IntFilter<'User'> | number;
-  role?: Prisma.EnumRoleFilter<'User'> | $Enums.Role;
-  companyId?: Prisma.StringFilter<'User'> | string;
+  id?: Prisma.StringFilter<"User"> | string;
+  name?: Prisma.StringFilter<"User"> | string;
+  email?: Prisma.StringFilter<"User"> | string;
+  passwordHash?: Prisma.StringFilter<"User"> | string;
+  tokenVersion?: Prisma.IntFilter<"User"> | number;
+  role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role;
+  companyId?: Prisma.StringFilter<"User"> | string;
 };
 
 export type UserCreateWithoutReimbursementsInput = {
@@ -921,7 +921,7 @@ export type UserSelect<
     decisions?: boolean | Prisma.User$decisionsArgs<ExtArgs>;
     _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['user']
+  ExtArgs["result"]["user"]
 >;
 
 export type UserSelectCreateManyAndReturn<
@@ -938,7 +938,7 @@ export type UserSelectCreateManyAndReturn<
     companyId?: boolean;
     company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['user']
+  ExtArgs["result"]["user"]
 >;
 
 export type UserSelectUpdateManyAndReturn<
@@ -955,7 +955,7 @@ export type UserSelectUpdateManyAndReturn<
     companyId?: boolean;
     company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['user']
+  ExtArgs["result"]["user"]
 >;
 
 export type UserSelectScalar = {
@@ -972,14 +972,14 @@ export type UserOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
-  | 'id'
-  | 'name'
-  | 'email'
-  | 'passwordHash'
-  | 'tokenVersion'
-  | 'role'
-  | 'companyId',
-  ExtArgs['result']['user']
+  | "id"
+  | "name"
+  | "email"
+  | "passwordHash"
+  | "tokenVersion"
+  | "role"
+  | "companyId",
+  ExtArgs["result"]["user"]
 >;
 export type UserInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
@@ -1007,7 +1007,7 @@ export type $UserPayload<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  name: 'User';
+  name: "User";
   objects: {
     company: Prisma.$CompanyPayload<ExtArgs>;
     reimbursements: Prisma.$ReimbursementPayload<ExtArgs>[];
@@ -1023,7 +1023,7 @@ export type $UserPayload<
       role: $Enums.Role;
       companyId: string;
     },
-    ExtArgs['result']['user']
+    ExtArgs["result"]["user"]
   >;
   composites: {};
 };
@@ -1035,7 +1035,7 @@ export type UserGetPayload<
 export type UserCountArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
-> = Omit<UserFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+> = Omit<UserFindManyArgs, "select" | "include" | "distinct" | "omit"> & {
   select?: UserCountAggregateInputType | true;
 };
 
@@ -1045,8 +1045,8 @@ export interface UserDelegate<
   GlobalOmitOptions = {},
 > {
   [K: symbol]: {
-    types: Prisma.TypeMap<ExtArgs>['model']['User'];
-    meta: { name: 'User' };
+    types: Prisma.TypeMap<ExtArgs>["model"]["User"];
+    meta: { name: "User" };
   };
   /**
    * Find zero or one User that matches the filter.
@@ -1065,7 +1065,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'findUnique',
+      "findUnique",
       GlobalOmitOptions
     > | null,
     null,
@@ -1091,7 +1091,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'findUniqueOrThrow',
+      "findUniqueOrThrow",
       GlobalOmitOptions
     >,
     never,
@@ -1118,7 +1118,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'findFirst',
+      "findFirst",
       GlobalOmitOptions
     > | null,
     null,
@@ -1146,7 +1146,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'findFirstOrThrow',
+      "findFirstOrThrow",
       GlobalOmitOptions
     >,
     never,
@@ -1176,7 +1176,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'findMany',
+      "findMany",
       GlobalOmitOptions
     >
   >;
@@ -1199,7 +1199,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'create',
+      "create",
       GlobalOmitOptions
     >,
     never,
@@ -1251,7 +1251,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'createManyAndReturn',
+      "createManyAndReturn",
       GlobalOmitOptions
     >
   >;
@@ -1274,7 +1274,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'delete',
+      "delete",
       GlobalOmitOptions
     >,
     never,
@@ -1303,7 +1303,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'update',
+      "update",
       GlobalOmitOptions
     >,
     never,
@@ -1382,7 +1382,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'updateManyAndReturn',
+      "updateManyAndReturn",
       GlobalOmitOptions
     >
   >;
@@ -1410,7 +1410,7 @@ export interface UserDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$UserPayload<ExtArgs>,
       T,
-      'upsert',
+      "upsert",
       GlobalOmitOptions
     >,
     never,
@@ -1434,10 +1434,10 @@ export interface UserDelegate<
   count<T extends UserCountArgs>(
     args?: Prisma.Subset<T, UserCountArgs>,
   ): Prisma.PrismaPromise<
-    T extends runtime.Types.Utils.Record<'select', any>
-      ? T['select'] extends true
+    T extends runtime.Types.Utils.Record<"select", any>
+      ? T["select"] extends true
         ? number
-        : Prisma.GetScalarType<T['select'], UserCountAggregateOutputType>
+        : Prisma.GetScalarType<T["select"], UserCountAggregateOutputType>
       : number
   >;
 
@@ -1490,20 +1490,20 @@ export interface UserDelegate<
   groupBy<
     T extends UserGroupByArgs,
     HasSelectOrTake extends Prisma.Or<
-      Prisma.Extends<'skip', Prisma.Keys<T>>,
-      Prisma.Extends<'take', Prisma.Keys<T>>
+      Prisma.Extends<"skip", Prisma.Keys<T>>,
+      Prisma.Extends<"take", Prisma.Keys<T>>
     >,
     OrderByArg extends (Prisma.True extends HasSelectOrTake
-      ? { orderBy: UserGroupByArgs['orderBy'] }
-      : { orderBy?: UserGroupByArgs['orderBy'] }),
+      ? { orderBy: UserGroupByArgs["orderBy"] }
+      : { orderBy?: UserGroupByArgs["orderBy"] }),
     OrderFields extends Prisma.ExcludeUnderscoreKeys<
-      Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>
+      Prisma.Keys<Prisma.MaybeTupleToUnion<T["orderBy"]>>
     >,
-    ByFields extends Prisma.MaybeTupleToUnion<T['by']>,
+    ByFields extends Prisma.MaybeTupleToUnion<T["by"]>,
     ByValid extends Prisma.Has<ByFields, OrderFields>,
-    HavingFields extends Prisma.GetHavingFields<T['having']>,
+    HavingFields extends Prisma.GetHavingFields<T["having"]>,
     HavingValid extends Prisma.Has<ByFields, HavingFields>,
-    ByEmpty extends (T['by'] extends never[] ? Prisma.True : Prisma.False),
+    ByEmpty extends (T["by"] extends never[] ? Prisma.True : Prisma.False),
     InputErrors extends (ByEmpty extends Prisma.True
       ? `Error: "by" must not be empty.`
       : HavingValid extends Prisma.False
@@ -1514,13 +1514,13 @@ export interface UserDelegate<
                 ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
                 : [
                     Error,
-                    'Field ',
+                    "Field ",
                     P,
                     ` in "having" needs to be provided in "by"`,
                   ];
           }[HavingFields]
-        : 'take' extends Prisma.Keys<T>
-          ? 'orderBy' extends Prisma.Keys<T>
+        : "take" extends Prisma.Keys<T>
+          ? "orderBy" extends Prisma.Keys<T>
             ? ByValid extends Prisma.True
               ? {}
               : {
@@ -1529,8 +1529,8 @@ export interface UserDelegate<
                     : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`;
                 }[OrderFields]
             : 'Error: If you provide "take", you also need to provide "orderBy"'
-          : 'skip' extends Prisma.Keys<T>
-            ? 'orderBy' extends Prisma.Keys<T>
+          : "skip" extends Prisma.Keys<T>
+            ? "orderBy" extends Prisma.Keys<T>
               ? ByValid extends Prisma.True
                 ? {}
                 : {
@@ -1571,14 +1571,14 @@ export interface Prisma__UserClient<
     runtime.Types.Extensions.DefaultArgs,
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
-  readonly [Symbol.toStringTag]: 'PrismaPromise';
+  readonly [Symbol.toStringTag]: "PrismaPromise";
   company<T extends Prisma.CompanyDefaultArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.CompanyDefaultArgs<ExtArgs>>,
   ): Prisma.Prisma__CompanyClient<
     | runtime.Types.Result.GetResult<
         Prisma.$CompanyPayload<ExtArgs>,
         T,
-        'findUniqueOrThrow',
+        "findUniqueOrThrow",
         GlobalOmitOptions
       >
     | Null,
@@ -1592,7 +1592,7 @@ export interface Prisma__UserClient<
     | runtime.Types.Result.GetResult<
         Prisma.$ReimbursementPayload<ExtArgs>,
         T,
-        'findMany',
+        "findMany",
         GlobalOmitOptions
       >
     | Null
@@ -1603,7 +1603,7 @@ export interface Prisma__UserClient<
     | runtime.Types.Result.GetResult<
         Prisma.$DecisionPayload<ExtArgs>,
         T,
-        'findMany',
+        "findMany",
         GlobalOmitOptions
       >
     | Null
@@ -1644,13 +1644,13 @@ export interface Prisma__UserClient<
  * Fields of the User model
  */
 export interface UserFieldRefs {
-  readonly id: Prisma.FieldRef<'User', 'String'>;
-  readonly name: Prisma.FieldRef<'User', 'String'>;
-  readonly email: Prisma.FieldRef<'User', 'String'>;
-  readonly passwordHash: Prisma.FieldRef<'User', 'String'>;
-  readonly tokenVersion: Prisma.FieldRef<'User', 'Int'>;
-  readonly role: Prisma.FieldRef<'User', 'Role'>;
-  readonly companyId: Prisma.FieldRef<'User', 'String'>;
+  readonly id: Prisma.FieldRef<"User", "String">;
+  readonly name: Prisma.FieldRef<"User", "String">;
+  readonly email: Prisma.FieldRef<"User", "String">;
+  readonly passwordHash: Prisma.FieldRef<"User", "String">;
+  readonly tokenVersion: Prisma.FieldRef<"User", "Int">;
+  readonly role: Prisma.FieldRef<"User", "Role">;
+  readonly companyId: Prisma.FieldRef<"User", "String">;
 }
 
 // Custom InputTypes

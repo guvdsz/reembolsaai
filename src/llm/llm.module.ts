@@ -1,11 +1,11 @@
-import { openai } from '@ai-sdk/openai';
-import { Module } from '@nestjs/common';
-import { PrismaModule } from '../prisma/prsima.module.js';
+import { openai } from "@ai-sdk/openai";
+import { Module } from "@nestjs/common";
+import { PrismaModule } from "../prisma/prsima.module.js";
 import {
   RECEIPT_EXTRACTION_MODEL,
   RECEIPT_EXTRACTION_MODEL_ID,
-} from './llm.constants.js';
-import { LlmService } from './llm.service.js';
+} from "./llm.constants.js";
+import { LlmService } from "./llm.service.js";
 
 @Module({
   imports: [PrismaModule],

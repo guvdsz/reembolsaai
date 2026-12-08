@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from "zod";
 
 export const registerDtoSchema = z.strictObject({
   email: z.string().trim().toLowerCase().pipe(z.email()),

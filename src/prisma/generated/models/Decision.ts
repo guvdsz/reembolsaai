@@ -7,9 +7,9 @@
  *
  * 🟢 You can import this file directly.
  */
-import type * as runtime from '@prisma/client/runtime/client';
-import type * as $Enums from '../enums.js';
-import type * as Prisma from '../internal/prismaNamespace.js';
+import type * as runtime from "@prisma/client/runtime/client";
+import type * as $Enums from "../enums.js";
+import type * as Prisma from "../internal/prismaNamespace.js";
 
 /**
  * Model Decision
@@ -135,7 +135,7 @@ export type DecisionAggregateArgs<
 };
 
 export type GetDecisionAggregateType<T extends DecisionAggregateArgs> = {
-  [P in keyof T & keyof AggregateDecision]: P extends '_count' | 'count'
+  [P in keyof T & keyof AggregateDecision]: P extends "_count" | "count"
     ? T[P] extends true
       ? number
       : Prisma.GetScalarType<T[P], AggregateDecision[P]>
@@ -174,8 +174,8 @@ export type DecisionGroupByOutputType = {
 export type GetDecisionGroupByPayload<T extends DecisionGroupByArgs> =
   Prisma.PrismaPromise<
     Array<
-      Prisma.PickEnumerable<DecisionGroupByOutputType, T['by']> & {
-        [P in keyof T & keyof DecisionGroupByOutputType]: P extends '_count'
+      Prisma.PickEnumerable<DecisionGroupByOutputType, T["by"]> & {
+        [P in keyof T & keyof DecisionGroupByOutputType]: P extends "_count"
           ? T[P] extends boolean
             ? number
             : Prisma.GetScalarType<T[P], DecisionGroupByOutputType[P]>
@@ -188,12 +188,12 @@ export type DecisionWhereInput = {
   AND?: Prisma.DecisionWhereInput | Prisma.DecisionWhereInput[];
   OR?: Prisma.DecisionWhereInput[];
   NOT?: Prisma.DecisionWhereInput | Prisma.DecisionWhereInput[];
-  id?: Prisma.StringFilter<'Decision'> | string;
-  reimbursementId?: Prisma.StringFilter<'Decision'> | string;
-  managerId?: Prisma.StringFilter<'Decision'> | string;
-  decision?: Prisma.EnumDecisionTypeFilter<'Decision'> | $Enums.DecisionType;
-  comment?: Prisma.StringNullableFilter<'Decision'> | string | null;
-  createdAt?: Prisma.DateTimeFilter<'Decision'> | Date | string;
+  id?: Prisma.StringFilter<"Decision"> | string;
+  reimbursementId?: Prisma.StringFilter<"Decision"> | string;
+  managerId?: Prisma.StringFilter<"Decision"> | string;
+  decision?: Prisma.EnumDecisionTypeFilter<"Decision"> | $Enums.DecisionType;
+  comment?: Prisma.StringNullableFilter<"Decision"> | string | null;
+  createdAt?: Prisma.DateTimeFilter<"Decision"> | Date | string;
   reimbursement?: Prisma.XOR<
     Prisma.ReimbursementScalarRelationFilter,
     Prisma.ReimbursementWhereInput
@@ -219,10 +219,10 @@ export type DecisionWhereUniqueInput = Prisma.AtLeast<
     AND?: Prisma.DecisionWhereInput | Prisma.DecisionWhereInput[];
     OR?: Prisma.DecisionWhereInput[];
     NOT?: Prisma.DecisionWhereInput | Prisma.DecisionWhereInput[];
-    managerId?: Prisma.StringFilter<'Decision'> | string;
-    decision?: Prisma.EnumDecisionTypeFilter<'Decision'> | $Enums.DecisionType;
-    comment?: Prisma.StringNullableFilter<'Decision'> | string | null;
-    createdAt?: Prisma.DateTimeFilter<'Decision'> | Date | string;
+    managerId?: Prisma.StringFilter<"Decision"> | string;
+    decision?: Prisma.EnumDecisionTypeFilter<"Decision"> | $Enums.DecisionType;
+    comment?: Prisma.StringNullableFilter<"Decision"> | string | null;
+    createdAt?: Prisma.DateTimeFilter<"Decision"> | Date | string;
     reimbursement?: Prisma.XOR<
       Prisma.ReimbursementScalarRelationFilter,
       Prisma.ReimbursementWhereInput
@@ -232,7 +232,7 @@ export type DecisionWhereUniqueInput = Prisma.AtLeast<
       Prisma.UserWhereInput
     >;
   },
-  'id' | 'reimbursementId'
+  "id" | "reimbursementId"
 >;
 
 export type DecisionOrderByWithAggregationInput = {
@@ -255,15 +255,15 @@ export type DecisionScalarWhereWithAggregatesInput = {
   NOT?:
     | Prisma.DecisionScalarWhereWithAggregatesInput
     | Prisma.DecisionScalarWhereWithAggregatesInput[];
-  id?: Prisma.StringWithAggregatesFilter<'Decision'> | string;
-  reimbursementId?: Prisma.StringWithAggregatesFilter<'Decision'> | string;
-  managerId?: Prisma.StringWithAggregatesFilter<'Decision'> | string;
+  id?: Prisma.StringWithAggregatesFilter<"Decision"> | string;
+  reimbursementId?: Prisma.StringWithAggregatesFilter<"Decision"> | string;
+  managerId?: Prisma.StringWithAggregatesFilter<"Decision"> | string;
   decision?:
-    | Prisma.EnumDecisionTypeWithAggregatesFilter<'Decision'>
+    | Prisma.EnumDecisionTypeWithAggregatesFilter<"Decision">
     | $Enums.DecisionType;
   comment?:
-    Prisma.StringNullableWithAggregatesFilter<'Decision'> | string | null;
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<'Decision'> | Date | string;
+    Prisma.StringNullableWithAggregatesFilter<"Decision"> | string | null;
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Decision"> | Date | string;
 };
 
 export type DecisionCreateInput = {
@@ -586,12 +586,12 @@ export type DecisionScalarWhereInput = {
   AND?: Prisma.DecisionScalarWhereInput | Prisma.DecisionScalarWhereInput[];
   OR?: Prisma.DecisionScalarWhereInput[];
   NOT?: Prisma.DecisionScalarWhereInput | Prisma.DecisionScalarWhereInput[];
-  id?: Prisma.StringFilter<'Decision'> | string;
-  reimbursementId?: Prisma.StringFilter<'Decision'> | string;
-  managerId?: Prisma.StringFilter<'Decision'> | string;
-  decision?: Prisma.EnumDecisionTypeFilter<'Decision'> | $Enums.DecisionType;
-  comment?: Prisma.StringNullableFilter<'Decision'> | string | null;
-  createdAt?: Prisma.DateTimeFilter<'Decision'> | Date | string;
+  id?: Prisma.StringFilter<"Decision"> | string;
+  reimbursementId?: Prisma.StringFilter<"Decision"> | string;
+  managerId?: Prisma.StringFilter<"Decision"> | string;
+  decision?: Prisma.EnumDecisionTypeFilter<"Decision"> | $Enums.DecisionType;
+  comment?: Prisma.StringNullableFilter<"Decision"> | string | null;
+  createdAt?: Prisma.DateTimeFilter<"Decision"> | Date | string;
 };
 
 export type DecisionCreateWithoutReimbursementInput = {
@@ -705,7 +705,7 @@ export type DecisionSelect<
     reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>;
     manager?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['decision']
+  ExtArgs["result"]["decision"]
 >;
 
 export type DecisionSelectCreateManyAndReturn<
@@ -722,7 +722,7 @@ export type DecisionSelectCreateManyAndReturn<
     reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>;
     manager?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['decision']
+  ExtArgs["result"]["decision"]
 >;
 
 export type DecisionSelectUpdateManyAndReturn<
@@ -739,7 +739,7 @@ export type DecisionSelectUpdateManyAndReturn<
     reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>;
     manager?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
   },
-  ExtArgs['result']['decision']
+  ExtArgs["result"]["decision"]
 >;
 
 export type DecisionSelectScalar = {
@@ -755,8 +755,8 @@ export type DecisionOmit<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = runtime.Types.Extensions.GetOmit<
-  'id' | 'reimbursementId' | 'managerId' | 'decision' | 'comment' | 'createdAt',
-  ExtArgs['result']['decision']
+  "id" | "reimbursementId" | "managerId" | "decision" | "comment" | "createdAt",
+  ExtArgs["result"]["decision"]
 >;
 export type DecisionInclude<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
@@ -784,7 +784,7 @@ export type $DecisionPayload<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
 > = {
-  name: 'Decision';
+  name: "Decision";
   objects: {
     reimbursement: Prisma.$ReimbursementPayload<ExtArgs>;
     manager: Prisma.$UserPayload<ExtArgs>;
@@ -798,7 +798,7 @@ export type $DecisionPayload<
       comment: string | null;
       createdAt: Date;
     },
-    ExtArgs['result']['decision']
+    ExtArgs["result"]["decision"]
   >;
   composites: {};
 };
@@ -810,7 +810,7 @@ export type DecisionGetPayload<
 export type DecisionCountArgs<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
-> = Omit<DecisionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+> = Omit<DecisionFindManyArgs, "select" | "include" | "distinct" | "omit"> & {
   select?: DecisionCountAggregateInputType | true;
 };
 
@@ -820,8 +820,8 @@ export interface DecisionDelegate<
   GlobalOmitOptions = {},
 > {
   [K: symbol]: {
-    types: Prisma.TypeMap<ExtArgs>['model']['Decision'];
-    meta: { name: 'Decision' };
+    types: Prisma.TypeMap<ExtArgs>["model"]["Decision"];
+    meta: { name: "Decision" };
   };
   /**
    * Find zero or one Decision that matches the filter.
@@ -840,7 +840,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'findUnique',
+      "findUnique",
       GlobalOmitOptions
     > | null,
     null,
@@ -866,7 +866,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'findUniqueOrThrow',
+      "findUniqueOrThrow",
       GlobalOmitOptions
     >,
     never,
@@ -893,7 +893,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'findFirst',
+      "findFirst",
       GlobalOmitOptions
     > | null,
     null,
@@ -921,7 +921,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'findFirstOrThrow',
+      "findFirstOrThrow",
       GlobalOmitOptions
     >,
     never,
@@ -951,7 +951,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'findMany',
+      "findMany",
       GlobalOmitOptions
     >
   >;
@@ -974,7 +974,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'create',
+      "create",
       GlobalOmitOptions
     >,
     never,
@@ -1026,7 +1026,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'createManyAndReturn',
+      "createManyAndReturn",
       GlobalOmitOptions
     >
   >;
@@ -1049,7 +1049,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'delete',
+      "delete",
       GlobalOmitOptions
     >,
     never,
@@ -1078,7 +1078,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'update',
+      "update",
       GlobalOmitOptions
     >,
     never,
@@ -1157,7 +1157,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'updateManyAndReturn',
+      "updateManyAndReturn",
       GlobalOmitOptions
     >
   >;
@@ -1185,7 +1185,7 @@ export interface DecisionDelegate<
     runtime.Types.Result.GetResult<
       Prisma.$DecisionPayload<ExtArgs>,
       T,
-      'upsert',
+      "upsert",
       GlobalOmitOptions
     >,
     never,
@@ -1209,10 +1209,10 @@ export interface DecisionDelegate<
   count<T extends DecisionCountArgs>(
     args?: Prisma.Subset<T, DecisionCountArgs>,
   ): Prisma.PrismaPromise<
-    T extends runtime.Types.Utils.Record<'select', any>
-      ? T['select'] extends true
+    T extends runtime.Types.Utils.Record<"select", any>
+      ? T["select"] extends true
         ? number
-        : Prisma.GetScalarType<T['select'], DecisionCountAggregateOutputType>
+        : Prisma.GetScalarType<T["select"], DecisionCountAggregateOutputType>
       : number
   >;
 
@@ -1265,20 +1265,20 @@ export interface DecisionDelegate<
   groupBy<
     T extends DecisionGroupByArgs,
     HasSelectOrTake extends Prisma.Or<
-      Prisma.Extends<'skip', Prisma.Keys<T>>,
-      Prisma.Extends<'take', Prisma.Keys<T>>
+      Prisma.Extends<"skip", Prisma.Keys<T>>,
+      Prisma.Extends<"take", Prisma.Keys<T>>
     >,
     OrderByArg extends (Prisma.True extends HasSelectOrTake
-      ? { orderBy: DecisionGroupByArgs['orderBy'] }
-      : { orderBy?: DecisionGroupByArgs['orderBy'] }),
+      ? { orderBy: DecisionGroupByArgs["orderBy"] }
+      : { orderBy?: DecisionGroupByArgs["orderBy"] }),
     OrderFields extends Prisma.ExcludeUnderscoreKeys<
-      Prisma.Keys<Prisma.MaybeTupleToUnion<T['orderBy']>>
+      Prisma.Keys<Prisma.MaybeTupleToUnion<T["orderBy"]>>
     >,
-    ByFields extends Prisma.MaybeTupleToUnion<T['by']>,
+    ByFields extends Prisma.MaybeTupleToUnion<T["by"]>,
     ByValid extends Prisma.Has<ByFields, OrderFields>,
-    HavingFields extends Prisma.GetHavingFields<T['having']>,
+    HavingFields extends Prisma.GetHavingFields<T["having"]>,
     HavingValid extends Prisma.Has<ByFields, HavingFields>,
-    ByEmpty extends (T['by'] extends never[] ? Prisma.True : Prisma.False),
+    ByEmpty extends (T["by"] extends never[] ? Prisma.True : Prisma.False),
     InputErrors extends (ByEmpty extends Prisma.True
       ? `Error: "by" must not be empty.`
       : HavingValid extends Prisma.False
@@ -1289,13 +1289,13 @@ export interface DecisionDelegate<
                 ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
                 : [
                     Error,
-                    'Field ',
+                    "Field ",
                     P,
                     ` in "having" needs to be provided in "by"`,
                   ];
           }[HavingFields]
-        : 'take' extends Prisma.Keys<T>
-          ? 'orderBy' extends Prisma.Keys<T>
+        : "take" extends Prisma.Keys<T>
+          ? "orderBy" extends Prisma.Keys<T>
             ? ByValid extends Prisma.True
               ? {}
               : {
@@ -1304,8 +1304,8 @@ export interface DecisionDelegate<
                     : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`;
                 }[OrderFields]
             : 'Error: If you provide "take", you also need to provide "orderBy"'
-          : 'skip' extends Prisma.Keys<T>
-            ? 'orderBy' extends Prisma.Keys<T>
+          : "skip" extends Prisma.Keys<T>
+            ? "orderBy" extends Prisma.Keys<T>
               ? ByValid extends Prisma.True
                 ? {}
                 : {
@@ -1346,14 +1346,14 @@ export interface Prisma__DecisionClient<
     runtime.Types.Extensions.DefaultArgs,
   GlobalOmitOptions = {},
 > extends Prisma.PrismaPromise<T> {
-  readonly [Symbol.toStringTag]: 'PrismaPromise';
+  readonly [Symbol.toStringTag]: "PrismaPromise";
   reimbursement<T extends Prisma.ReimbursementDefaultArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.ReimbursementDefaultArgs<ExtArgs>>,
   ): Prisma.Prisma__ReimbursementClient<
     | runtime.Types.Result.GetResult<
         Prisma.$ReimbursementPayload<ExtArgs>,
         T,
-        'findUniqueOrThrow',
+        "findUniqueOrThrow",
         GlobalOmitOptions
       >
     | Null,
@@ -1367,7 +1367,7 @@ export interface Prisma__DecisionClient<
     | runtime.Types.Result.GetResult<
         Prisma.$UserPayload<ExtArgs>,
         T,
-        'findUniqueOrThrow',
+        "findUniqueOrThrow",
         GlobalOmitOptions
       >
     | Null,
@@ -1411,12 +1411,12 @@ export interface Prisma__DecisionClient<
  * Fields of the Decision model
  */
 export interface DecisionFieldRefs {
-  readonly id: Prisma.FieldRef<'Decision', 'String'>;
-  readonly reimbursementId: Prisma.FieldRef<'Decision', 'String'>;
-  readonly managerId: Prisma.FieldRef<'Decision', 'String'>;
-  readonly decision: Prisma.FieldRef<'Decision', 'DecisionType'>;
-  readonly comment: Prisma.FieldRef<'Decision', 'String'>;
-  readonly createdAt: Prisma.FieldRef<'Decision', 'DateTime'>;
+  readonly id: Prisma.FieldRef<"Decision", "String">;
+  readonly reimbursementId: Prisma.FieldRef<"Decision", "String">;
+  readonly managerId: Prisma.FieldRef<"Decision", "String">;
+  readonly decision: Prisma.FieldRef<"Decision", "DecisionType">;
+  readonly comment: Prisma.FieldRef<"Decision", "String">;
+  readonly createdAt: Prisma.FieldRef<"Decision", "DateTime">;
 }
 
 // Custom InputTypes

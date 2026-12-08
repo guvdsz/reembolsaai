@@ -1,4 +1,4 @@
-import type { LlmCallType } from '../../prisma/generated/enums.js';
+import type { LlmCallType } from "../../prisma/generated/enums.js";
 
 export interface RecordLlmCallInput {
   companyId: string;

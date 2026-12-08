@@ -1,11 +1,12 @@
-import { Module, StandardSchemaValidationPipe } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
-import { APP_FILTER, APP_PIPE } from '@nestjs/core';
-import { z } from 'zod';
-import { AuthModule } from './auth/auth.module.js';
-import { ReimbursementModule } from './reimbursement/reimbursement.module.js';
-import { LlmModule } from './llm/llm.module.js';
-import { Problem, ProblemFilter } from './common/filters/problem.filter.js';
+import { Module, StandardSchemaValidationPipe } from "@nestjs/common";
+import { ConfigModule } from "@nestjs/config";
+import { APP_FILTER, APP_PIPE } from "@nestjs/core";
+import { z } from "zod";
+import { AuthModule } from "./auth/auth.module.js";
+import { ReimbursementModule } from "./reimbursement/reimbursement.module.js";
+import { LlmModule } from "./llm/llm.module.js";
+import { Problem, ProblemFilter } from "./common/filters/problem.filter.js";
+import { StorageModule } from "./storage/storage.module.js";
 
 @Module({
   imports: [
@@ -13,14 +14,15 @@ import { Problem, ProblemFilter } from './common/filters/problem.filter.js';
       isGlobal: true,
       validationSchema: z.object({
         NODE_ENV: z
-          .enum(['development', 'production', 'test'])
-          .default('development'),
+          .enum(["development", "production", "test"])
+          .default("development"),
         DATABASE_URL: z.string(),
       }),
     }),
     AuthModule,
     ReimbursementModule,
     LlmModule,
+    StorageModule,
   ],
   controllers: [],
   providers: [
@@ -29,11 +31,11 @@ import { Problem, ProblemFilter } from './common/filters/problem.filter.js';
       provide: APP_PIPE,
       useValue: new StandardSchemaValidationPipe({
         exceptionFactory: (issues) =>
-          new Problem('validation', 'The request is not valid.', {
+          new Problem("validation", "The request is not valid.", {
             fields: issues.map((issue) => ({
               field: (issue.path ?? [])
-                .map((s) => String(typeof s === 'object' ? s.key : s))
-                .join('.'),
+                .map((s) => String(typeof s === "object" ? s.key : s))
+                .join("."),
               message: issue.message,
             })),
           }),

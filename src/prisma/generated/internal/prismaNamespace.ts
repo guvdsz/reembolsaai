@@ -14,11 +14,11 @@
  * model files in the `model` directory!
  */
 
-import * as runtime from '@prisma/client/runtime/client';
-import type * as Prisma from '../models.js';
-import { type PrismaClient } from './class.js';
+import * as runtime from "@prisma/client/runtime/client";
+import type * as Prisma from "../models.js";
+import { type PrismaClient } from "./class.js";
 
-export type * from '../models.js';
+export type * from "../models.js";
 
 export type DMMF = typeof runtime.DMMF;
 
@@ -97,8 +97,8 @@ export type PrismaVersion = {
  * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
  */
 export const prismaVersion: PrismaVersion = {
-  client: '7.10.1',
-  engine: 'd1b3f377ca835d73fd50954a5e22128b9ebdd6b8',
+  client: "7.10.1",
+  engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
 };
 
 /**
@@ -196,9 +196,9 @@ export type PrismaClientConstructorArgs<Options extends PrismaClientOptions> = [
 export type SelectSubset<T, U> = {
   [key in keyof T]: key extends keyof U ? T[key] : never;
 } & (T extends SelectAndInclude
-  ? 'Please either choose `select` or `include`.'
+  ? "Please either choose `select` or `include`."
   : T extends SelectAndOmit
-    ? 'Please either choose `select` or `omit`.'
+    ? "Please either choose `select` or `omit`."
     : {});
 
 /**
@@ -377,13 +377,13 @@ export type GetScalarType<T, O> = O extends object
     }
   : never;
 
-type FieldPaths<T, U = Omit<T, '_avg' | '_sum' | '_count' | '_min' | '_max'>> =
+type FieldPaths<T, U = Omit<T, "_avg" | "_sum" | "_count" | "_min" | "_max">> =
   IsObject<T> extends True ? U : T;
 
 export type GetHavingFields<T> = {
   [K in keyof T]: Or<
-    Or<Extends<'OR', K>, Extends<'AND', K>>,
-    Extends<'NOT', K>
+    Or<Extends<"OR", K>, Extends<"AND", K>>,
+    Extends<"NOT", K>
   > extends True
     ? // infer is only needed to not hit TS limit
       // based on the brilliant idea of Pierre-Antoine Mills
@@ -427,12 +427,12 @@ type FieldRefInputType<Model, FieldType> = Model extends never
   : FieldRef<Model, FieldType>;
 
 export const ModelName = {
-  User: 'User',
-  Company: 'Company',
-  Reimbursement: 'Reimbursement',
-  AiProposal: 'AiProposal',
-  Decision: 'Decision',
-  LlmCall: 'LlmCall',
+  User: "User",
+  Company: "Company",
+  Reimbursement: "Reimbursement",
+  AiProposal: "AiProposal",
+  Decision: "Decision",
+  LlmCall: "LlmCall",
 } as const;
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName];
@@ -442,7 +442,7 @@ export interface TypeMapCb<GlobalOmitOptions = {}> extends runtime.Types.Utils
   { extArgs: runtime.Types.Extensions.InternalArgs },
   runtime.Types.Utils.Record<string, any>
 > {
-  returns: TypeMap<this['params']['extArgs'], GlobalOmitOptions>;
+  returns: TypeMap<this["params"]["extArgs"], GlobalOmitOptions>;
 }
 
 export type TypeMap<
@@ -455,12 +455,12 @@ export type TypeMap<
   };
   meta: {
     modelProps:
-      | 'user'
-      | 'company'
-      | 'reimbursement'
-      | 'aiProposal'
-      | 'decision'
-      | 'llmCall';
+      | "user"
+      | "company"
+      | "reimbursement"
+      | "aiProposal"
+      | "decision"
+      | "llmCall";
     txIsolationLevel: TransactionIsolationLevel;
   };
   model: {
@@ -950,135 +950,115 @@ export type TypeMap<
  */
 
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
-  ReadUncommitted: 'ReadUncommitted',
-  ReadCommitted: 'ReadCommitted',
-  RepeatableRead: 'RepeatableRead',
-  Serializable: 'Serializable',
+  ReadUncommitted: "ReadUncommitted",
+  ReadCommitted: "ReadCommitted",
+  RepeatableRead: "RepeatableRead",
+  Serializable: "Serializable",
 } as const);
 
 export type TransactionIsolationLevel =
   (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel];
 
 export const UserScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  email: 'email',
-  passwordHash: 'passwordHash',
-  tokenVersion: 'tokenVersion',
-  role: 'role',
-  companyId: 'companyId',
+  id: "id",
+  name: "name",
+  email: "email",
+  passwordHash: "passwordHash",
+  tokenVersion: "tokenVersion",
+  role: "role",
+  companyId: "companyId",
 } as const;
 
 export type UserScalarFieldEnum =
   (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum];
 
 export const CompanyScalarFieldEnum = {
-  id: 'id',
-  name: 'name',
-  email: 'email',
+  id: "id",
+  name: "name",
+  email: "email",
 } as const;
 
 export type CompanyScalarFieldEnum =
   (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum];
 
 export const ReimbursementScalarFieldEnum = {
-  id: 'id',
-  companyId: 'companyId',
-  employeeId: 'employeeId',
-  status: 'status',
-  filePath: 'filePath',
-  fileMime: 'fileMime',
-  fileSha256: 'fileSha256',
-  amountCents: 'amountCents',
-  receiptDate: 'receiptDate',
-  cnpj: 'cnpj',
-  category: 'category',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt',
+  id: "id",
+  companyId: "companyId",
+  employeeId: "employeeId",
+  status: "status",
+  filePath: "filePath",
+  fileMime: "fileMime",
+  fileSha256: "fileSha256",
+  amountCents: "amountCents",
+  receiptDate: "receiptDate",
+  cnpj: "cnpj",
+  category: "category",
+  createdAt: "createdAt",
+  updatedAt: "updatedAt",
 } as const;
 
 export type ReimbursementScalarFieldEnum =
   (typeof ReimbursementScalarFieldEnum)[keyof typeof ReimbursementScalarFieldEnum];
 
 export const AiProposalScalarFieldEnum = {
-  id: 'id',
-  reimbursementId: 'reimbursementId',
-  recommendation: 'recommendation',
-  modelRecommendation: 'modelRecommendation',
-  diverged: 'diverged',
-  reason: 'reason',
-  checkedRules: 'checkedRules',
-  model: 'model',
-  promptVersion: 'promptVersion',
-  createdAt: 'createdAt',
+  id: "id",
+  reimbursementId: "reimbursementId",
+  recommendation: "recommendation",
+  reason: "reason",
+  model: "model",
+  createdAt: "createdAt",
 } as const;
 
 export type AiProposalScalarFieldEnum =
   (typeof AiProposalScalarFieldEnum)[keyof typeof AiProposalScalarFieldEnum];
 
 export const DecisionScalarFieldEnum = {
-  id: 'id',
-  reimbursementId: 'reimbursementId',
-  managerId: 'managerId',
-  decision: 'decision',
-  comment: 'comment',
-  createdAt: 'createdAt',
+  id: "id",
+  reimbursementId: "reimbursementId",
+  managerId: "managerId",
+  decision: "decision",
+  comment: "comment",
+  createdAt: "createdAt",
 } as const;
 
 export type DecisionScalarFieldEnum =
   (typeof DecisionScalarFieldEnum)[keyof typeof DecisionScalarFieldEnum];
 
 export const LlmCallScalarFieldEnum = {
-  id: 'id',
-  companyId: 'companyId',
-  reimbursementId: 'reimbursementId',
-  type: 'type',
-  inputTokens: 'inputTokens',
-  outputTokens: 'outputTokens',
-  durationMs: 'durationMs',
-  success: 'success',
-  createdAt: 'createdAt',
+  id: "id",
+  companyId: "companyId",
+  reimbursementId: "reimbursementId",
+  type: "type",
+  inputTokens: "inputTokens",
+  outputTokens: "outputTokens",
+  durationMs: "durationMs",
+  success: "success",
+  createdAt: "createdAt",
 } as const;
 
 export type LlmCallScalarFieldEnum =
   (typeof LlmCallScalarFieldEnum)[keyof typeof LlmCallScalarFieldEnum];
 
 export const SortOrder = {
-  asc: 'asc',
-  desc: 'desc',
+  asc: "asc",
+  desc: "desc",
 } as const;
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder];
 
-export const JsonNullValueInput = {
-  JsonNull: JsonNull,
-} as const;
-
-export type JsonNullValueInput =
-  (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput];
-
 export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive',
+  default: "default",
+  insensitive: "insensitive",
 } as const;
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode];
 
 export const NullsOrder = {
-  first: 'first',
-  last: 'last',
+  first: "first",
+  last: "last",
 } as const;
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder];
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull,
-} as const;
-
-export type JsonNullValueFilter =
-  (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter];
 
 /**
  * Field references
@@ -1089,7 +1069,7 @@ export type JsonNullValueFilter =
  */
 export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'String'
+  "String"
 >;
 
 /**
@@ -1097,7 +1077,7 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'String[]'
+  "String[]"
 >;
 
 /**
@@ -1105,7 +1085,7 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'Int'
+  "Int"
 >;
 
 /**
@@ -1113,7 +1093,7 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'Int[]'
+  "Int[]"
 >;
 
 /**
@@ -1121,7 +1101,7 @@ export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'Role'
+  "Role"
 >;
 
 /**
@@ -1129,27 +1109,27 @@ export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'Role[]'
+  "Role[]"
 >;
 
 /**
  * Reference to a field of type 'ReimbursementStatus'
  */
 export type EnumReimbursementStatusFieldRefInput<$PrismaModel> =
-  FieldRefInputType<$PrismaModel, 'ReimbursementStatus'>;
+  FieldRefInputType<$PrismaModel, "ReimbursementStatus">;
 
 /**
  * Reference to a field of type 'ReimbursementStatus[]'
  */
 export type ListEnumReimbursementStatusFieldRefInput<$PrismaModel> =
-  FieldRefInputType<$PrismaModel, 'ReimbursementStatus[]'>;
+  FieldRefInputType<$PrismaModel, "ReimbursementStatus[]">;
 
 /**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'DateTime'
+  "DateTime"
 >;
 
 /**
@@ -1157,7 +1137,7 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'DateTime[]'
+  "DateTime[]"
 >;
 
 /**
@@ -1165,7 +1145,7 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type EnumCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'Category'
+  "Category"
 >;
 
 /**
@@ -1173,7 +1153,7 @@ export type EnumCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type ListEnumCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'Category[]'
+  "Category[]"
 >;
 
 /**
@@ -1181,45 +1161,21 @@ export type ListEnumCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type EnumRecommendationFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'Recommendation'
+  "Recommendation"
 >;
 
 /**
  * Reference to a field of type 'Recommendation[]'
  */
 export type ListEnumRecommendationFieldRefInput<$PrismaModel> =
-  FieldRefInputType<$PrismaModel, 'Recommendation[]'>;
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  'Boolean'
->;
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  'Json'
->;
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  'QueryMode'
->;
+  FieldRefInputType<$PrismaModel, "Recommendation[]">;
 
 /**
  * Reference to a field of type 'DecisionType'
  */
 export type EnumDecisionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'DecisionType'
+  "DecisionType"
 >;
 
 /**
@@ -1227,7 +1183,7 @@ export type EnumDecisionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type ListEnumDecisionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'DecisionType[]'
+  "DecisionType[]"
 >;
 
 /**
@@ -1235,7 +1191,7 @@ export type ListEnumDecisionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type EnumLlmCallTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'LlmCallType'
+  "LlmCallType"
 >;
 
 /**
@@ -1243,7 +1199,15 @@ export type EnumLlmCallTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type ListEnumLlmCallTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'LlmCallType[]'
+  "LlmCallType[]"
+>;
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  "Boolean"
 >;
 
 /**
@@ -1251,7 +1215,7 @@ export type ListEnumLlmCallTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'Float'
+  "Float"
 >;
 
 /**
@@ -1259,7 +1223,7 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
-  'Float[]'
+  "Float[]"
 >;
 
 /**
@@ -1271,12 +1235,12 @@ export type BatchPayload = {
 
 export const defineExtension = runtime.Extensions
   .defineExtension as unknown as runtime.Types.Extensions.ExtendsHook<
-  'define',
+  "define",
   TypeMapCb,
   runtime.Types.Extensions.DefaultArgs
 >;
 export type DefaultPrismaClient = PrismaClient;
-export type ErrorFormat = 'pretty' | 'colorless' | 'minimal';
+export type ErrorFormat = "pretty" | "colorless" | "minimal";
 /**
  * Options common to all variants of `PrismaClientOptions`, regardless of whether you connect to your database through a driver adapter or through Prisma Accelerate.
  */
@@ -1428,16 +1392,16 @@ export type GlobalOmitConfig = {
 };
 
 /* Types for Logging */
-export type LogLevel = 'info' | 'query' | 'warn' | 'error';
+export type LogLevel = "info" | "query" | "warn" | "error";
 export type LogDefinition = {
   level: LogLevel;
-  emit: 'stdout' | 'event';
+  emit: "stdout" | "event";
 };
 
 export type CheckIsLogLevel<T> = T extends LogLevel ? T : never;
 
 export type GetLogType<T> = CheckIsLogLevel<
-  T extends LogDefinition ? T['level'] : T
+  T extends LogDefinition ? T["level"] : T
 >;
 
 export type GetEvents<T extends any[]> =
@@ -1459,27 +1423,27 @@ export type LogEvent = {
 /* End Types for Logging */
 
 export type PrismaAction =
-  | 'findUnique'
-  | 'findUniqueOrThrow'
-  | 'findMany'
-  | 'findFirst'
-  | 'findFirstOrThrow'
-  | 'create'
-  | 'createMany'
-  | 'createManyAndReturn'
-  | 'update'
-  | 'updateMany'
-  | 'updateManyAndReturn'
-  | 'upsert'
-  | 'delete'
-  | 'deleteMany'
-  | 'executeRaw'
-  | 'queryRaw'
-  | 'aggregate'
-  | 'count'
-  | 'runCommandRaw'
-  | 'findRaw'
-  | 'groupBy';
+  | "findUnique"
+  | "findUniqueOrThrow"
+  | "findMany"
+  | "findFirst"
+  | "findFirstOrThrow"
+  | "create"
+  | "createMany"
+  | "createManyAndReturn"
+  | "update"
+  | "updateMany"
+  | "updateManyAndReturn"
+  | "upsert"
+  | "delete"
+  | "deleteMany"
+  | "executeRaw"
+  | "queryRaw"
+  | "aggregate"
+  | "count"
+  | "runCommandRaw"
+  | "findRaw"
+  | "groupBy";
 
 /**
  * `PrismaClient` proxy available in interactive transactions.

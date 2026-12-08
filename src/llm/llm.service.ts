@@ -1,22 +1,30 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger } from "@nestjs/common";
 import {
   generateText,
   NoObjectGeneratedError,
   Output,
   type LanguageModel,
   type LanguageModelUsage,
-} from 'ai';
-import { Problem } from '../common/filters/problem.filter.js';
-import { LlmCallType } from '../prisma/generated/enums.js';
-import { PrismaService } from '../prisma/prisma.service.js';
+} from "ai";
+import { Problem } from "../common/filters/problem.filter.js";
+import { LlmCallType } from "../prisma/generated/enums.js";
+import { PrismaService } from "../prisma/prisma.service.js";
+import {
+  receiptRecommendationSchema,
+  type ReceiptRecommendation,
+} from "./dto/receipt-recommendation.dto.js";
 import {
   receiptExtractionSchema,
   type ReceiptExtraction,
-} from './dto/receipt-extraction.dto.js';
-import type { ExtractReceiptInput } from './interfaces/extract-receipt-input.interface.js';
-import type { RecordLlmCallInput } from './interfaces/record-llm-call-input.interface.js';
-import { RECEIPT_EXTRACTION_MODEL } from './llm.constants.js';
-import { RECEIPT_EXTRACTION_PROMPT } from './prompts/receipt-extraction.prompt.js';
+} from "./dto/receipt-extraction.dto.js";
+import type { ExtractReceiptInput } from "./interfaces/extract-receipt-input.interface.js";
+import type { RecordLlmCallInput } from "./interfaces/record-llm-call-input.interface.js";
+import {
+  RECEIPT_EXTRACTION_MODEL,
+  RECEIPT_EXTRACTION_MODEL_ID,
+} from "./llm.constants.js";
+import { RECEIPT_EXTRACTION_PROMPT } from "./prompts/receipt-extraction.prompt.js";
+import { RECEIPT_RECOMMENDATION_PROMPT } from "./prompts/receipt-recommendation.prompt.js";
 
 @Injectable()
 export class LlmService {
@@ -50,12 +58,12 @@ export class LlmService {
         output: Output.object({ schema: receiptExtractionSchema }),
         allowSystemInMessages: true,
         messages: [
-          { role: 'system', content: RECEIPT_EXTRACTION_PROMPT },
+          { role: "system", content: RECEIPT_EXTRACTION_PROMPT },
           {
-            role: 'user',
+            role: "user",
             content: [
               {
-                type: 'file',
+                type: "file",
                 data: file.data,
                 mediaType: file.mediaType,
                 filename: file.filename,
@@ -72,10 +80,10 @@ export class LlmService {
       if (NoObjectGeneratedError.isInstance(error)) {
         usage ??= error.usage;
       }
-      this.logger.error('Receipt extraction failed', error);
+      this.logger.error("Receipt extraction failed", error);
       throw new Problem(
-        'ai-failure',
-        'The AI could not process the expense.',
+        "ai-failure",
+        "The AI could not process the expense.",
         reimbursementId ? { expense_id: reimbursementId } : {},
       );
     } finally {
@@ -90,6 +98,61 @@ export class LlmService {
           outputTokens: usage?.outputTokens,
         });
       }
+    }
+  }
+
+  async recommendReceipt({
+    receiptExtraction,
+    companyId,
+    reimbursementId,
+  }: {
+    receiptExtraction: ReceiptExtraction;
+    companyId: string;
+    reimbursementId: string;
+  }): Promise<ReceiptRecommendation> {
+    const startedAt = performance.now();
+    let usage: LanguageModelUsage | undefined;
+    let success = false;
+
+    try {
+      const result = await generateText({
+        model: this.extractionModel,
+        output: Output.object({ schema: receiptRecommendationSchema }),
+        allowSystemInMessages: true,
+        messages: [
+          { role: "system", content: RECEIPT_RECOMMENDATION_PROMPT },
+          {
+            role: "user",
+            content: JSON.stringify(receiptExtraction),
+          },
+        ],
+      });
+      usage = result.usage;
+      success = true;
+      return {
+        ...result.output,
+        model: RECEIPT_EXTRACTION_MODEL_ID,
+      };
+    } catch (error) {
+      if (NoObjectGeneratedError.isInstance(error)) {
+        usage ??= error.usage;
+      }
+      this.logger.error("Receipt recommendation failed", error);
+      throw new Problem(
+        "ai-failure",
+        "The AI could not recommend a decision for the expense.",
+        { expense_id: reimbursementId },
+      );
+    } finally {
+      await this.recordLlmCall({
+        companyId,
+        reimbursementId,
+        type: LlmCallType.DECISION,
+        durationMs: Math.round(performance.now() - startedAt),
+        success,
+        inputTokens: usage?.inputTokens,
+        outputTokens: usage?.outputTokens,
+      });
     }
   }
 

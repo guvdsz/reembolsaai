@@ -1,41 +1,41 @@
-import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
-import { Public } from '../common/decorators/public.decorator.js';
-import { CurrentUser } from '../common/decorators/current-user.decorator.js';
-import { AuthService } from './auth.service.js';
-import { loginDtoSchema, type LoginDto } from './dto/login.dto.js';
-import { registerDtoSchema, type RegisterDto } from './dto/register.dto.js';
+import { Body, Controller, Get, HttpCode, Post } from "@nestjs/common";
+import { Public } from "../common/decorators/public.decorator.js";
+import { CurrentUser } from "../common/decorators/current-user.decorator.js";
+import { AuthService } from "./auth.service.js";
+import { loginDtoSchema, type LoginDto } from "./dto/login.dto.js";
+import { registerDtoSchema, type RegisterDto } from "./dto/register.dto.js";
 
-@Controller('auth')
+@Controller("auth")
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
   @Public()
-  @Post('login')
+  @Post("login")
   @HttpCode(200)
   login(@Body({ schema: loginDtoSchema }) dto: LoginDto) {
     return this.auth.login(dto.email, dto.password);
   }
 
   @Public()
-  @Post('register')
+  @Post("register")
   register(@Body({ schema: registerDtoSchema }) dto: RegisterDto) {
     return this.auth.register(dto.email, dto.password, dto.name, dto.companyId);
   }
 
   @Public()
-  @Post('refresh')
-  refresh(@Body('refreshToken') refreshToken: string) {
+  @Post("refresh")
+  refresh(@Body("refreshToken") refreshToken: string) {
     return this.auth.refresh(refreshToken);
   }
 
-  @Post('logout')
+  @Post("logout")
   @HttpCode(204)
-  async logout(@CurrentUser('id') userId: string) {
+  async logout(@CurrentUser("id") userId: string) {
     await this.auth.revokeAll(userId);
   }
 
-  @Get('me')
-  async me(@CurrentUser('id') userId: string) {
+  @Get("me")
+  async me(@CurrentUser("id") userId: string) {
     return this.auth.me(userId);
   }
 }

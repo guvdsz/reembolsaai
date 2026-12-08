@@ -1,4 +1,4 @@
-describe('TokenService', () => {
+describe("TokenService", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
   });
