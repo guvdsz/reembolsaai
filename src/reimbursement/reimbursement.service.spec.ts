@@ -9,9 +9,14 @@ describe("ReimbursementService", () => {
   const transaction = {
     reimbursement: {
       findUnique: vi.fn(),
+      findUniqueOrThrow: vi.fn(),
       update: vi.fn(),
+      updateMany: vi.fn(),
     },
     aiProposal: {
+      create: vi.fn(),
+    },
+    decision: {
       create: vi.fn(),
     },
   };
@@ -29,7 +34,10 @@ describe("ReimbursementService", () => {
       receiptDate: null,
       cnpj: null,
       category: null,
+      status: ReimbursementStatus.PENDING_APPROVAL,
     });
+    transaction.reimbursement.findUniqueOrThrow.mockResolvedValue({});
+    transaction.reimbursement.updateMany.mockResolvedValue({ count: 1 });
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -66,4 +74,35 @@ describe("ReimbursementService", () => {
       }),
     });
   });
+
+  it.each([
+    ["APPROVED", ReimbursementStatus.APPROVED],
+    ["REJECTED", ReimbursementStatus.REJECTED],
+  ] as const)(
+    "saves the manager's %s decision and updates the reimbursement status",
+    async (decision, status) => {
+      await service.createDecision({
+        reimbursementId: "reimbursement-id",
+        managerId: "manager-id",
+        decision,
+        comment: "Not eligible",
+      });
+
+      expect(transaction.reimbursement.updateMany).toHaveBeenCalledWith({
+        where: {
+          id: "reimbursement-id",
+          status: ReimbursementStatus.PENDING_APPROVAL,
+        },
+        data: { status },
+      });
+      expect(transaction.decision.create).toHaveBeenCalledWith({
+        data: {
+          reimbursementId: "reimbursement-id",
+          managerId: "manager-id",
+          decision,
+          comment: "Not eligible",
+        },
+      });
+    },
+  );
 });

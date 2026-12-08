@@ -1,5 +1,7 @@
 import {
+  Body,
   Controller,
+  Param,
   Post,
   UploadedFile,
   UseInterceptors,
@@ -10,6 +12,10 @@ import { Roles } from "../common/decorators/roles.decorator.js";
 import { LlmService } from "../llm/llm.service.js";
 import { Role } from "../prisma/generated/enums.js";
 import { StorageService } from "../storage/storage.service.js";
+import {
+  createDecisionDtoSchema,
+  type CreateDecisionDto,
+} from "./dto/create-decision.dto.js";
 import {
   RECEIPT_FILE_MAX_BYTES,
   receiptFilePipe,
@@ -64,6 +70,20 @@ export class ReimbursementController {
       reimbursementId: reimbursement.id,
       receiptExtraction,
       decision,
+    });
+  }
+
+  @Roles([Role.MANAGER])
+  @Post(":reimbursementId/decision")
+  createDecision(
+    @Param("reimbursementId") reimbursementId: string,
+    @Body({ schema: createDecisionDtoSchema }) input: CreateDecisionDto,
+    @CurrentUser("id") managerId: string,
+  ) {
+    return this.reimbursementService.createDecision({
+      reimbursementId,
+      managerId,
+      ...input,
     });
   }
 }

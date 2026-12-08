@@ -1,7 +1,10 @@
 import { Injectable } from "@nestjs/common";
 import { Problem } from "../common/filters/problem.filter.js";
 import { Prisma } from "../prisma/generated/client.js";
-import { ReimbursementStatus } from "../prisma/generated/enums.js";
+import {
+  DecisionType,
+  ReimbursementStatus,
+} from "../prisma/generated/enums.js";
 import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
 import type { ReceiptRecommendation } from "../llm/dto/receipt-recommendation.dto.js";
 import { PrismaService } from "../prisma/prisma.service.js";
@@ -113,6 +116,63 @@ export class ReimbursementService {
       });
 
       return updatedReimbursement;
+    });
+  }
+
+  async createDecision(input: {
+    reimbursementId: string;
+    managerId: string;
+    decision: DecisionType;
+    comment?: string;
+  }) {
+    return this.prisma.$transaction(async (transaction) => {
+      const reimbursement = await transaction.reimbursement.findUnique({
+        where: { id: input.reimbursementId },
+        select: { status: true },
+      });
+
+      if (!reimbursement) {
+        throw new Problem("not-found", "Reimbursement not found");
+      }
+
+      if (reimbursement.status !== ReimbursementStatus.PENDING_APPROVAL) {
+        throw new Problem(
+          "invalid-state",
+          "Reimbursement is not pending approval",
+        );
+      }
+
+      const status =
+        input.decision === DecisionType.APPROVED
+          ? ReimbursementStatus.APPROVED
+          : ReimbursementStatus.REJECTED;
+      const updated = await transaction.reimbursement.updateMany({
+        where: {
+          id: input.reimbursementId,
+          status: ReimbursementStatus.PENDING_APPROVAL,
+        },
+        data: { status },
+      });
+
+      if (updated.count === 0) {
+        throw new Problem(
+          "invalid-state",
+          "Reimbursement is not pending approval",
+        );
+      }
+
+      await transaction.decision.create({
+        data: {
+          reimbursementId: input.reimbursementId,
+          managerId: input.managerId,
+          decision: input.decision,
+          comment: input.comment,
+        },
+      });
+
+      return transaction.reimbursement.findUniqueOrThrow({
+        where: { id: input.reimbursementId },
+      });
     });
   }
 }
