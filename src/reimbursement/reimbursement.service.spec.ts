@@ -10,6 +10,9 @@ describe("ReimbursementService", () => {
     user: {
       findUnique: vi.fn(),
     },
+    reimbursementCategory: {
+      findUnique: vi.fn(),
+    },
     reimbursement: {
       findUnique: vi.fn(),
       findUniqueOrThrow: vi.fn(),
@@ -29,6 +32,7 @@ describe("ReimbursementService", () => {
     },
     reimbursement: {
       findMany: vi.fn(),
+      findFirst: vi.fn(),
       count: vi.fn(),
     },
     $transaction: vi.fn(
@@ -44,14 +48,18 @@ describe("ReimbursementService", () => {
       companyId: "company-id",
     });
     prisma.reimbursement.findMany.mockResolvedValue([]);
+    prisma.reimbursement.findFirst.mockResolvedValue(null);
     prisma.reimbursement.count.mockResolvedValue(0);
     transaction.reimbursement.findUnique.mockResolvedValue({
       amountCents: null,
       receiptDate: null,
       cnpj: null,
-      category: null,
+      categoryId: null,
       status: ReimbursementStatus.PENDING_APPROVAL,
       companyId: "company-id",
+    });
+    transaction.reimbursementCategory.findUnique.mockResolvedValue({
+      id: "category-id",
     });
     transaction.user.findUnique.mockResolvedValue({
       companyId: "company-id",
@@ -91,8 +99,36 @@ describe("ReimbursementService", () => {
         processed: true,
         processedAt: expect.any(Date),
         status: ReimbursementStatus.PENDING_APPROVAL,
+        category: { connect: { id: "category-id" } },
       }),
     });
+    expect(transaction.reimbursementCategory.findUnique).toHaveBeenCalledWith({
+      where: { code: "MEALS" },
+      select: { id: true },
+    });
+  });
+
+  it("allows a receipt when its hash is not already used by the user's company", async () => {
+    prisma.user.findUnique.mockResolvedValue({ companyId: "company-id" });
+    prisma.reimbursement.findFirst.mockResolvedValue(null);
+
+    await expect(
+      service.ensureReceiptIsNotDuplicate("file-hash", "employee-id"),
+    ).resolves.toBeUndefined();
+
+    expect(prisma.reimbursement.findFirst).toHaveBeenCalledWith({
+      where: { companyId: "company-id", fileSha256: "file-hash" },
+      select: { id: true },
+    });
+  });
+
+  it("returns a duplicate-file problem when the hash already exists in the company", async () => {
+    prisma.user.findUnique.mockResolvedValue({ companyId: "company-id" });
+    prisma.reimbursement.findFirst.mockResolvedValue({ id: "existing-id" });
+
+    await expect(
+      service.ensureReceiptIsNotDuplicate("file-hash", "employee-id"),
+    ).rejects.toMatchObject({ code: "duplicate-file" });
   });
 
   it.each([

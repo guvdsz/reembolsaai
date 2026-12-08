@@ -56,6 +56,8 @@ export const AnyNull = runtime.AnyNull;
 export const ModelName = {
   User: "User",
   Company: "Company",
+  ReimbursementCategory: "ReimbursementCategory",
+  Budget: "Budget",
   Reimbursement: "Reimbursement",
   AiProposal: "AiProposal",
   Decision: "Decision",
@@ -100,6 +102,26 @@ export const CompanyScalarFieldEnum = {
 export type CompanyScalarFieldEnum =
   (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum];
 
+export const ReimbursementCategoryScalarFieldEnum = {
+  id: "id",
+  code: "code",
+  name: "name",
+} as const;
+
+export type ReimbursementCategoryScalarFieldEnum =
+  (typeof ReimbursementCategoryScalarFieldEnum)[keyof typeof ReimbursementCategoryScalarFieldEnum];
+
+export const BudgetScalarFieldEnum = {
+  id: "id",
+  companyId: "companyId",
+  categoryId: "categoryId",
+  maxAmountCents: "maxAmountCents",
+  allowExceed: "allowExceed",
+} as const;
+
+export type BudgetScalarFieldEnum =
+  (typeof BudgetScalarFieldEnum)[keyof typeof BudgetScalarFieldEnum];
+
 export const ReimbursementScalarFieldEnum = {
   id: "id",
   companyId: "companyId",
@@ -113,7 +135,7 @@ export const ReimbursementScalarFieldEnum = {
   amountCents: "amountCents",
   receiptDate: "receiptDate",
   cnpj: "cnpj",
-  category: "category",
+  categoryId: "categoryId",
   createdAt: "createdAt",
   updatedAt: "updatedAt",
 } as const;

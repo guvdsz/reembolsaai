@@ -105,6 +105,32 @@ export class ReimbursementService {
     }
   }
 
+  async ensureReceiptIsNotDuplicate(fileSha256: string, userId: string) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { companyId: true },
+    });
+
+    if (!user) {
+      throw new Problem("not-found", "Employee not found");
+    }
+
+    const existingReimbursement = await this.prisma.reimbursement.findFirst({
+      where: {
+        companyId: user.companyId,
+        fileSha256,
+      },
+      select: { id: true },
+    });
+
+    if (existingReimbursement) {
+      throw new Problem(
+        "duplicate-file",
+        "This receipt has already been submitted for this company",
+      );
+    }
+  }
+
   async applyReceiptAnalysis(input: {
     reimbursementId: string;
     receiptExtraction: ReceiptExtraction;
@@ -117,7 +143,7 @@ export class ReimbursementService {
           amountCents: true,
           receiptDate: true,
           cnpj: true,
-          category: true,
+          categoryId: true,
         },
       });
 
@@ -150,8 +176,17 @@ export class ReimbursementService {
         updateData.cnpj = issuerCnpj;
       }
 
-      if (reimbursement.category === null) {
-        updateData.category = input.decision.category;
+      if (reimbursement.categoryId === null) {
+        const category = await transaction.reimbursementCategory.findUnique({
+          where: { code: input.decision.category },
+          select: { id: true },
+        });
+
+        if (!category) {
+          throw new Problem("not-found", "Reimbursement category not found");
+        }
+
+        updateData.category = { connect: { id: category.id } };
       }
 
       const updatedReimbursement = await transaction.reimbursement.update({

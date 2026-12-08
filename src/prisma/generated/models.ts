@@ -9,6 +9,8 @@
  */
 export type * from "./models/User.js";
 export type * from "./models/Company.js";
+export type * from "./models/ReimbursementCategory.js";
+export type * from "./models/Budget.js";
 export type * from "./models/Reimbursement.js";
 export type * from "./models/AiProposal.js";
 export type * from "./models/Decision.js";

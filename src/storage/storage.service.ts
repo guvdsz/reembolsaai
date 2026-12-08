@@ -5,7 +5,7 @@ import {
 } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { SupabaseClient } from "@supabase/supabase-js";
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { SUPABASE_CLIENT } from "./providers/supabase.provider.js";
 
 const EXT_BY_MIME: Record<string, string> = {
@@ -30,8 +30,6 @@ export class StorageService {
     const ext = EXT_BY_MIME[file.mimetype] ?? "bin";
     const path = `${folder}/${randomUUID()}.${ext}`;
 
-    const sha256 = createHash("sha256").update(file.buffer).digest("hex");
-
     const { error } = await this.supabase.storage
       .from(this.bucket)
       .upload(path, file.buffer, {
@@ -44,7 +42,7 @@ export class StorageService {
         `Falha no upload: ${error.message}`,
       );
     }
-    return { path, sha256 };
+    return { path };
   }
 
   getPublicUrl(path: string, width?: number, height?: number) {

@@ -429,6 +429,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never
 export const ModelName = {
   User: "User",
   Company: "Company",
+  ReimbursementCategory: "ReimbursementCategory",
+  Budget: "Budget",
   Reimbursement: "Reimbursement",
   AiProposal: "AiProposal",
   Decision: "Decision",
@@ -457,6 +459,8 @@ export type TypeMap<
     modelProps:
       | "user"
       | "company"
+      | "reimbursementCategory"
+      | "budget"
       | "reimbursement"
       | "aiProposal"
       | "decision"
@@ -612,6 +616,158 @@ export type TypeMap<
           args: Prisma.CompanyCountArgs<ExtArgs>;
           result:
             | runtime.Types.Utils.Optional<Prisma.CompanyCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    ReimbursementCategory: {
+      payload: Prisma.$ReimbursementCategoryPayload<ExtArgs>;
+      fields: Prisma.ReimbursementCategoryFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.ReimbursementCategoryFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.ReimbursementCategoryFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload>;
+        };
+        findFirst: {
+          args: Prisma.ReimbursementCategoryFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.ReimbursementCategoryFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload>;
+        };
+        findMany: {
+          args: Prisma.ReimbursementCategoryFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload>[];
+        };
+        create: {
+          args: Prisma.ReimbursementCategoryCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload>;
+        };
+        createMany: {
+          args: Prisma.ReimbursementCategoryCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.ReimbursementCategoryCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload>[];
+        };
+        delete: {
+          args: Prisma.ReimbursementCategoryDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload>;
+        };
+        update: {
+          args: Prisma.ReimbursementCategoryUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload>;
+        };
+        deleteMany: {
+          args: Prisma.ReimbursementCategoryDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.ReimbursementCategoryUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.ReimbursementCategoryUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload>[];
+        };
+        upsert: {
+          args: Prisma.ReimbursementCategoryUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ReimbursementCategoryPayload>;
+        };
+        aggregate: {
+          args: Prisma.ReimbursementCategoryAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateReimbursementCategory>;
+        };
+        groupBy: {
+          args: Prisma.ReimbursementCategoryGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.ReimbursementCategoryGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.ReimbursementCategoryCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.ReimbursementCategoryCountAggregateOutputType>
+            | number;
+        };
+      };
+    };
+    Budget: {
+      payload: Prisma.$BudgetPayload<ExtArgs>;
+      fields: Prisma.BudgetFieldRefs;
+      operations: {
+        findUnique: {
+          args: Prisma.BudgetFindUniqueArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload> | null;
+        };
+        findUniqueOrThrow: {
+          args: Prisma.BudgetFindUniqueOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload>;
+        };
+        findFirst: {
+          args: Prisma.BudgetFindFirstArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload> | null;
+        };
+        findFirstOrThrow: {
+          args: Prisma.BudgetFindFirstOrThrowArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload>;
+        };
+        findMany: {
+          args: Prisma.BudgetFindManyArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload>[];
+        };
+        create: {
+          args: Prisma.BudgetCreateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload>;
+        };
+        createMany: {
+          args: Prisma.BudgetCreateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        createManyAndReturn: {
+          args: Prisma.BudgetCreateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload>[];
+        };
+        delete: {
+          args: Prisma.BudgetDeleteArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload>;
+        };
+        update: {
+          args: Prisma.BudgetUpdateArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload>;
+        };
+        deleteMany: {
+          args: Prisma.BudgetDeleteManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateMany: {
+          args: Prisma.BudgetUpdateManyArgs<ExtArgs>;
+          result: BatchPayload;
+        };
+        updateManyAndReturn: {
+          args: Prisma.BudgetUpdateManyAndReturnArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload>[];
+        };
+        upsert: {
+          args: Prisma.BudgetUpsertArgs<ExtArgs>;
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BudgetPayload>;
+        };
+        aggregate: {
+          args: Prisma.BudgetAggregateArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBudget>;
+        };
+        groupBy: {
+          args: Prisma.BudgetGroupByArgs<ExtArgs>;
+          result: runtime.Types.Utils.Optional<Prisma.BudgetGroupByOutputType>[];
+        };
+        count: {
+          args: Prisma.BudgetCountArgs<ExtArgs>;
+          result:
+            | runtime.Types.Utils.Optional<Prisma.BudgetCountAggregateOutputType>
             | number;
         };
       };
@@ -981,6 +1137,26 @@ export const CompanyScalarFieldEnum = {
 export type CompanyScalarFieldEnum =
   (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum];
 
+export const ReimbursementCategoryScalarFieldEnum = {
+  id: "id",
+  code: "code",
+  name: "name",
+} as const;
+
+export type ReimbursementCategoryScalarFieldEnum =
+  (typeof ReimbursementCategoryScalarFieldEnum)[keyof typeof ReimbursementCategoryScalarFieldEnum];
+
+export const BudgetScalarFieldEnum = {
+  id: "id",
+  companyId: "companyId",
+  categoryId: "categoryId",
+  maxAmountCents: "maxAmountCents",
+  allowExceed: "allowExceed",
+} as const;
+
+export type BudgetScalarFieldEnum =
+  (typeof BudgetScalarFieldEnum)[keyof typeof BudgetScalarFieldEnum];
+
 export const ReimbursementScalarFieldEnum = {
   id: "id",
   companyId: "companyId",
@@ -994,7 +1170,7 @@ export const ReimbursementScalarFieldEnum = {
   amountCents: "amountCents",
   receiptDate: "receiptDate",
   cnpj: "cnpj",
-  category: "category",
+  categoryId: "categoryId",
   createdAt: "createdAt",
   updatedAt: "updatedAt",
 } as const;
@@ -1115,6 +1291,14 @@ export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<
 >;
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  "Boolean"
+>;
+
+/**
  * Reference to a field of type 'ReimbursementStatus'
  */
 export type EnumReimbursementStatusFieldRefInput<$PrismaModel> =
@@ -1125,14 +1309,6 @@ export type EnumReimbursementStatusFieldRefInput<$PrismaModel> =
  */
 export type ListEnumReimbursementStatusFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, "ReimbursementStatus[]">;
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  "Boolean"
->;
 
 /**
  * Reference to a field of type 'DateTime'
@@ -1148,22 +1324,6 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
   "DateTime[]"
->;
-
-/**
- * Reference to a field of type 'Category'
- */
-export type EnumCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  "Category"
->;
-
-/**
- * Reference to a field of type 'Category[]'
- */
-export type ListEnumCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  "Category[]"
 >;
 
 /**
@@ -1387,6 +1547,8 @@ export type PrismaClientOptions =
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit;
   company?: Prisma.CompanyOmit;
+  reimbursementCategory?: Prisma.ReimbursementCategoryOmit;
+  budget?: Prisma.BudgetOmit;
   reimbursement?: Prisma.ReimbursementOmit;
   aiProposal?: Prisma.AiProposalOmit;
   decision?: Prisma.DecisionOmit;

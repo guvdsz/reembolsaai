@@ -25,16 +25,6 @@ export const ReimbursementStatus = {
 export type ReimbursementStatus =
   (typeof ReimbursementStatus)[keyof typeof ReimbursementStatus];
 
-export const Category = {
-  MEALS: "MEALS",
-  TRANSPORT: "TRANSPORT",
-  LODGING: "LODGING",
-  SUPPLIES: "SUPPLIES",
-  OTHER: "OTHER",
-} as const;
-
-export type Category = (typeof Category)[keyof typeof Category];
-
 export const Recommendation = {
   APPROVE: "APPROVE",
   REJECT: "REJECT",

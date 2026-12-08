@@ -34,14 +34,6 @@ enum ReimbursementStatus {
   REJECTED
 }
 
-enum Category {
-  MEALS
-  TRANSPORT
-  LODGING
-  SUPPLIES
-  OTHER
-}
-
 model Company {
   id    String @id @default(uuid())
   name  String
@@ -50,6 +42,29 @@ model Company {
   users          User[]
   reimbursements Reimbursement[]
   llmCalls       LlmCall[]
+  budgets        Budget[]
+}
+
+model ReimbursementCategory {
+  id   String @id @default(uuid())
+  code String @unique
+  name String
+
+  reimbursements Reimbursement[]
+  budgets        Budget[]
+}
+
+model Budget {
+  id             String  @id @default(uuid())
+  companyId      String
+  categoryId     String
+  maxAmountCents Int
+  allowExceed    Boolean @default(false)
+
+  company  Company               @relation(fields: [companyId], references: [id])
+  category ReimbursementCategory @relation(fields: [categoryId], references: [id])
+
+  @@unique([companyId, categoryId])
 }
 
 enum Recommendation {
@@ -83,13 +98,14 @@ model Reimbursement {
   amountCents Int?
   receiptDate DateTime?
   cnpj        String?
-  category    Category?
+  categoryId  String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  company   Company      @relation(fields: [companyId], references: [id])
-  employee  User         @relation(fields: [employeeId], references: [id])
+  company   Company                @relation(fields: [companyId], references: [id])
+  employee  User                   @relation(fields: [employeeId], references: [id])
+  category  ReimbursementCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
   proposals AiProposal[]
   decision  Decision?
   llmCalls  LlmCall[]

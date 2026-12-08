@@ -27,6 +27,16 @@ export type User = Prisma.UserModel;
  */
 export type Company = Prisma.CompanyModel;
 /**
+ * Model ReimbursementCategory
+ *
+ */
+export type ReimbursementCategory = Prisma.ReimbursementCategoryModel;
+/**
+ * Model Budget
+ *
+ */
+export type Budget = Prisma.BudgetModel;
+/**
  * Model Reimbursement
  *
  */

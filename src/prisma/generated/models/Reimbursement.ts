@@ -47,7 +47,7 @@ export type ReimbursementMinAggregateOutputType = {
   amountCents: number | null;
   receiptDate: Date | null;
   cnpj: string | null;
-  category: $Enums.Category | null;
+  categoryId: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -65,7 +65,7 @@ export type ReimbursementMaxAggregateOutputType = {
   amountCents: number | null;
   receiptDate: Date | null;
   cnpj: string | null;
-  category: $Enums.Category | null;
+  categoryId: string | null;
   createdAt: Date | null;
   updatedAt: Date | null;
 };
@@ -83,7 +83,7 @@ export type ReimbursementCountAggregateOutputType = {
   amountCents: number;
   receiptDate: number;
   cnpj: number;
-  category: number;
+  categoryId: number;
   createdAt: number;
   updatedAt: number;
   _all: number;
@@ -110,7 +110,7 @@ export type ReimbursementMinAggregateInputType = {
   amountCents?: true;
   receiptDate?: true;
   cnpj?: true;
-  category?: true;
+  categoryId?: true;
   createdAt?: true;
   updatedAt?: true;
 };
@@ -128,7 +128,7 @@ export type ReimbursementMaxAggregateInputType = {
   amountCents?: true;
   receiptDate?: true;
   cnpj?: true;
-  category?: true;
+  categoryId?: true;
   createdAt?: true;
   updatedAt?: true;
 };
@@ -146,7 +146,7 @@ export type ReimbursementCountAggregateInputType = {
   amountCents?: true;
   receiptDate?: true;
   cnpj?: true;
-  category?: true;
+  categoryId?: true;
   createdAt?: true;
   updatedAt?: true;
   _all?: true;
@@ -261,7 +261,7 @@ export type ReimbursementGroupByOutputType = {
   amountCents: number | null;
   receiptDate: Date | null;
   cnpj: string | null;
-  category: $Enums.Category | null;
+  categoryId: string | null;
   createdAt: Date;
   updatedAt: Date;
   _count: ReimbursementCountAggregateOutputType | null;
@@ -306,8 +306,7 @@ export type ReimbursementWhereInput = {
   receiptDate?:
     Prisma.DateTimeNullableFilter<"Reimbursement"> | Date | string | null;
   cnpj?: Prisma.StringNullableFilter<"Reimbursement"> | string | null;
-  category?:
-    Prisma.EnumCategoryNullableFilter<"Reimbursement"> | $Enums.Category | null;
+  categoryId?: Prisma.StringNullableFilter<"Reimbursement"> | string | null;
   createdAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
   company?: Prisma.XOR<
@@ -315,6 +314,10 @@ export type ReimbursementWhereInput = {
     Prisma.CompanyWhereInput
   >;
   employee?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>;
+  category?: Prisma.XOR<
+    Prisma.ReimbursementCategoryNullableScalarRelationFilter,
+    Prisma.ReimbursementCategoryWhereInput
+  > | null;
   proposals?: Prisma.AiProposalListRelationFilter;
   decision?: Prisma.XOR<
     Prisma.DecisionNullableScalarRelationFilter,
@@ -336,11 +339,12 @@ export type ReimbursementOrderByWithRelationInput = {
   amountCents?: Prisma.SortOrderInput | Prisma.SortOrder;
   receiptDate?: Prisma.SortOrderInput | Prisma.SortOrder;
   cnpj?: Prisma.SortOrderInput | Prisma.SortOrder;
-  category?: Prisma.SortOrderInput | Prisma.SortOrder;
+  categoryId?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   company?: Prisma.CompanyOrderByWithRelationInput;
   employee?: Prisma.UserOrderByWithRelationInput;
+  category?: Prisma.ReimbursementCategoryOrderByWithRelationInput;
   proposals?: Prisma.AiProposalOrderByRelationAggregateInput;
   decision?: Prisma.DecisionOrderByWithRelationInput;
   llmCalls?: Prisma.LlmCallOrderByRelationAggregateInput;
@@ -368,10 +372,7 @@ export type ReimbursementWhereUniqueInput = Prisma.AtLeast<
     receiptDate?:
       Prisma.DateTimeNullableFilter<"Reimbursement"> | Date | string | null;
     cnpj?: Prisma.StringNullableFilter<"Reimbursement"> | string | null;
-    category?:
-      | Prisma.EnumCategoryNullableFilter<"Reimbursement">
-      | $Enums.Category
-      | null;
+    categoryId?: Prisma.StringNullableFilter<"Reimbursement"> | string | null;
     createdAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
     updatedAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
     company?: Prisma.XOR<
@@ -382,6 +383,10 @@ export type ReimbursementWhereUniqueInput = Prisma.AtLeast<
       Prisma.UserScalarRelationFilter,
       Prisma.UserWhereInput
     >;
+    category?: Prisma.XOR<
+      Prisma.ReimbursementCategoryNullableScalarRelationFilter,
+      Prisma.ReimbursementCategoryWhereInput
+    > | null;
     proposals?: Prisma.AiProposalListRelationFilter;
     decision?: Prisma.XOR<
       Prisma.DecisionNullableScalarRelationFilter,
@@ -405,7 +410,7 @@ export type ReimbursementOrderByWithAggregationInput = {
   amountCents?: Prisma.SortOrderInput | Prisma.SortOrder;
   receiptDate?: Prisma.SortOrderInput | Prisma.SortOrder;
   cnpj?: Prisma.SortOrderInput | Prisma.SortOrder;
-  category?: Prisma.SortOrderInput | Prisma.SortOrder;
+  categoryId?: Prisma.SortOrderInput | Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
   _count?: Prisma.ReimbursementCountOrderByAggregateInput;
@@ -447,10 +452,8 @@ export type ReimbursementScalarWhereWithAggregatesInput = {
     | null;
   cnpj?:
     Prisma.StringNullableWithAggregatesFilter<"Reimbursement"> | string | null;
-  category?:
-    | Prisma.EnumCategoryNullableWithAggregatesFilter<"Reimbursement">
-    | $Enums.Category
-    | null;
+  categoryId?:
+    Prisma.StringNullableWithAggregatesFilter<"Reimbursement"> | string | null;
   createdAt?:
     Prisma.DateTimeWithAggregatesFilter<"Reimbursement"> | Date | string;
   updatedAt?:
@@ -468,11 +471,11 @@ export type ReimbursementCreateInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   company: Prisma.CompanyCreateNestedOneWithoutReimbursementsInput;
   employee: Prisma.UserCreateNestedOneWithoutReimbursementsInput;
+  category?: Prisma.ReimbursementCategoryCreateNestedOneWithoutReimbursementsInput;
   proposals?: Prisma.AiProposalCreateNestedManyWithoutReimbursementInput;
   decision?: Prisma.DecisionCreateNestedOneWithoutReimbursementInput;
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutReimbursementInput;
@@ -491,7 +494,7 @@ export type ReimbursementUncheckedCreateInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
+  categoryId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   proposals?: Prisma.AiProposalUncheckedCreateNestedManyWithoutReimbursementInput;
@@ -514,14 +517,11 @@ export type ReimbursementUpdateInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   company?: Prisma.CompanyUpdateOneRequiredWithoutReimbursementsNestedInput;
   employee?: Prisma.UserUpdateOneRequiredWithoutReimbursementsNestedInput;
+  category?: Prisma.ReimbursementCategoryUpdateOneWithoutReimbursementsNestedInput;
   proposals?: Prisma.AiProposalUpdateManyWithoutReimbursementNestedInput;
   decision?: Prisma.DecisionUpdateOneWithoutReimbursementNestedInput;
   llmCalls?: Prisma.LlmCallUpdateManyWithoutReimbursementNestedInput;
@@ -544,10 +544,7 @@ export type ReimbursementUncheckedUpdateInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   proposals?: Prisma.AiProposalUncheckedUpdateManyWithoutReimbursementNestedInput;
@@ -568,7 +565,7 @@ export type ReimbursementCreateManyInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
+  categoryId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -588,10 +585,6 @@ export type ReimbursementUpdateManyMutationInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -613,10 +606,7 @@ export type ReimbursementUncheckedUpdateManyInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -649,7 +639,7 @@ export type ReimbursementCountOrderByAggregateInput = {
   amountCents?: Prisma.SortOrder;
   receiptDate?: Prisma.SortOrder;
   cnpj?: Prisma.SortOrder;
-  category?: Prisma.SortOrder;
+  categoryId?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -671,7 +661,7 @@ export type ReimbursementMaxOrderByAggregateInput = {
   amountCents?: Prisma.SortOrder;
   receiptDate?: Prisma.SortOrder;
   cnpj?: Prisma.SortOrder;
-  category?: Prisma.SortOrder;
+  categoryId?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -689,7 +679,7 @@ export type ReimbursementMinOrderByAggregateInput = {
   amountCents?: Prisma.SortOrder;
   receiptDate?: Prisma.SortOrder;
   cnpj?: Prisma.SortOrder;
-  category?: Prisma.SortOrder;
+  categoryId?: Prisma.SortOrder;
   createdAt?: Prisma.SortOrder;
   updatedAt?: Prisma.SortOrder;
 };
@@ -923,12 +913,118 @@ export type ReimbursementUncheckedUpdateManyWithoutCompanyNestedInput = {
     | Prisma.ReimbursementScalarWhereInput[];
 };
 
-export type EnumReimbursementStatusFieldUpdateOperationsInput = {
-  set?: $Enums.ReimbursementStatus;
+export type ReimbursementCreateNestedManyWithoutCategoryInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReimbursementCreateWithoutCategoryInput,
+        Prisma.ReimbursementUncheckedCreateWithoutCategoryInput
+      >
+    | Prisma.ReimbursementCreateWithoutCategoryInput[]
+    | Prisma.ReimbursementUncheckedCreateWithoutCategoryInput[];
+  connectOrCreate?:
+    | Prisma.ReimbursementCreateOrConnectWithoutCategoryInput
+    | Prisma.ReimbursementCreateOrConnectWithoutCategoryInput[];
+  createMany?: Prisma.ReimbursementCreateManyCategoryInputEnvelope;
+  connect?:
+    | Prisma.ReimbursementWhereUniqueInput
+    | Prisma.ReimbursementWhereUniqueInput[];
 };
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean;
+export type ReimbursementUncheckedCreateNestedManyWithoutCategoryInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReimbursementCreateWithoutCategoryInput,
+        Prisma.ReimbursementUncheckedCreateWithoutCategoryInput
+      >
+    | Prisma.ReimbursementCreateWithoutCategoryInput[]
+    | Prisma.ReimbursementUncheckedCreateWithoutCategoryInput[];
+  connectOrCreate?:
+    | Prisma.ReimbursementCreateOrConnectWithoutCategoryInput
+    | Prisma.ReimbursementCreateOrConnectWithoutCategoryInput[];
+  createMany?: Prisma.ReimbursementCreateManyCategoryInputEnvelope;
+  connect?:
+    | Prisma.ReimbursementWhereUniqueInput
+    | Prisma.ReimbursementWhereUniqueInput[];
+};
+
+export type ReimbursementUpdateManyWithoutCategoryNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReimbursementCreateWithoutCategoryInput,
+        Prisma.ReimbursementUncheckedCreateWithoutCategoryInput
+      >
+    | Prisma.ReimbursementCreateWithoutCategoryInput[]
+    | Prisma.ReimbursementUncheckedCreateWithoutCategoryInput[];
+  connectOrCreate?:
+    | Prisma.ReimbursementCreateOrConnectWithoutCategoryInput
+    | Prisma.ReimbursementCreateOrConnectWithoutCategoryInput[];
+  upsert?:
+    | Prisma.ReimbursementUpsertWithWhereUniqueWithoutCategoryInput
+    | Prisma.ReimbursementUpsertWithWhereUniqueWithoutCategoryInput[];
+  createMany?: Prisma.ReimbursementCreateManyCategoryInputEnvelope;
+  set?:
+    | Prisma.ReimbursementWhereUniqueInput
+    | Prisma.ReimbursementWhereUniqueInput[];
+  disconnect?:
+    | Prisma.ReimbursementWhereUniqueInput
+    | Prisma.ReimbursementWhereUniqueInput[];
+  delete?:
+    | Prisma.ReimbursementWhereUniqueInput
+    | Prisma.ReimbursementWhereUniqueInput[];
+  connect?:
+    | Prisma.ReimbursementWhereUniqueInput
+    | Prisma.ReimbursementWhereUniqueInput[];
+  update?:
+    | Prisma.ReimbursementUpdateWithWhereUniqueWithoutCategoryInput
+    | Prisma.ReimbursementUpdateWithWhereUniqueWithoutCategoryInput[];
+  updateMany?:
+    | Prisma.ReimbursementUpdateManyWithWhereWithoutCategoryInput
+    | Prisma.ReimbursementUpdateManyWithWhereWithoutCategoryInput[];
+  deleteMany?:
+    | Prisma.ReimbursementScalarWhereInput
+    | Prisma.ReimbursementScalarWhereInput[];
+};
+
+export type ReimbursementUncheckedUpdateManyWithoutCategoryNestedInput = {
+  create?:
+    | Prisma.XOR<
+        Prisma.ReimbursementCreateWithoutCategoryInput,
+        Prisma.ReimbursementUncheckedCreateWithoutCategoryInput
+      >
+    | Prisma.ReimbursementCreateWithoutCategoryInput[]
+    | Prisma.ReimbursementUncheckedCreateWithoutCategoryInput[];
+  connectOrCreate?:
+    | Prisma.ReimbursementCreateOrConnectWithoutCategoryInput
+    | Prisma.ReimbursementCreateOrConnectWithoutCategoryInput[];
+  upsert?:
+    | Prisma.ReimbursementUpsertWithWhereUniqueWithoutCategoryInput
+    | Prisma.ReimbursementUpsertWithWhereUniqueWithoutCategoryInput[];
+  createMany?: Prisma.ReimbursementCreateManyCategoryInputEnvelope;
+  set?:
+    | Prisma.ReimbursementWhereUniqueInput
+    | Prisma.ReimbursementWhereUniqueInput[];
+  disconnect?:
+    | Prisma.ReimbursementWhereUniqueInput
+    | Prisma.ReimbursementWhereUniqueInput[];
+  delete?:
+    | Prisma.ReimbursementWhereUniqueInput
+    | Prisma.ReimbursementWhereUniqueInput[];
+  connect?:
+    | Prisma.ReimbursementWhereUniqueInput
+    | Prisma.ReimbursementWhereUniqueInput[];
+  update?:
+    | Prisma.ReimbursementUpdateWithWhereUniqueWithoutCategoryInput
+    | Prisma.ReimbursementUpdateWithWhereUniqueWithoutCategoryInput[];
+  updateMany?:
+    | Prisma.ReimbursementUpdateManyWithWhereWithoutCategoryInput
+    | Prisma.ReimbursementUpdateManyWithWhereWithoutCategoryInput[];
+  deleteMany?:
+    | Prisma.ReimbursementScalarWhereInput
+    | Prisma.ReimbursementScalarWhereInput[];
+};
+
+export type EnumReimbursementStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ReimbursementStatus;
 };
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -945,10 +1041,6 @@ export type NullableIntFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null;
-};
-
-export type NullableEnumCategoryFieldUpdateOperationsInput = {
-  set?: $Enums.Category | null;
 };
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -1044,10 +1136,10 @@ export type ReimbursementCreateWithoutEmployeeInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   company: Prisma.CompanyCreateNestedOneWithoutReimbursementsInput;
+  category?: Prisma.ReimbursementCategoryCreateNestedOneWithoutReimbursementsInput;
   proposals?: Prisma.AiProposalCreateNestedManyWithoutReimbursementInput;
   decision?: Prisma.DecisionCreateNestedOneWithoutReimbursementInput;
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutReimbursementInput;
@@ -1065,7 +1157,7 @@ export type ReimbursementUncheckedCreateWithoutEmployeeInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
+  categoryId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   proposals?: Prisma.AiProposalUncheckedCreateNestedManyWithoutReimbursementInput;
@@ -1140,8 +1232,7 @@ export type ReimbursementScalarWhereInput = {
   receiptDate?:
     Prisma.DateTimeNullableFilter<"Reimbursement"> | Date | string | null;
   cnpj?: Prisma.StringNullableFilter<"Reimbursement"> | string | null;
-  category?:
-    Prisma.EnumCategoryNullableFilter<"Reimbursement"> | $Enums.Category | null;
+  categoryId?: Prisma.StringNullableFilter<"Reimbursement"> | string | null;
   createdAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
   updatedAt?: Prisma.DateTimeFilter<"Reimbursement"> | Date | string;
 };
@@ -1157,10 +1248,10 @@ export type ReimbursementCreateWithoutCompanyInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   employee: Prisma.UserCreateNestedOneWithoutReimbursementsInput;
+  category?: Prisma.ReimbursementCategoryCreateNestedOneWithoutReimbursementsInput;
   proposals?: Prisma.AiProposalCreateNestedManyWithoutReimbursementInput;
   decision?: Prisma.DecisionCreateNestedOneWithoutReimbursementInput;
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutReimbursementInput;
@@ -1178,7 +1269,7 @@ export type ReimbursementUncheckedCreateWithoutCompanyInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
+  categoryId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   proposals?: Prisma.AiProposalUncheckedCreateNestedManyWithoutReimbursementInput;
@@ -1229,6 +1320,89 @@ export type ReimbursementUpdateManyWithWhereWithoutCompanyInput = {
   >;
 };
 
+export type ReimbursementCreateWithoutCategoryInput = {
+  id?: string;
+  status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
+  filePath: string;
+  fileMime: string;
+  fileSha256: string;
+  amountCents?: number | null;
+  receiptDate?: Date | string | null;
+  cnpj?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  company: Prisma.CompanyCreateNestedOneWithoutReimbursementsInput;
+  employee: Prisma.UserCreateNestedOneWithoutReimbursementsInput;
+  proposals?: Prisma.AiProposalCreateNestedManyWithoutReimbursementInput;
+  decision?: Prisma.DecisionCreateNestedOneWithoutReimbursementInput;
+  llmCalls?: Prisma.LlmCallCreateNestedManyWithoutReimbursementInput;
+};
+
+export type ReimbursementUncheckedCreateWithoutCategoryInput = {
+  id?: string;
+  companyId: string;
+  employeeId: string;
+  status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
+  filePath: string;
+  fileMime: string;
+  fileSha256: string;
+  amountCents?: number | null;
+  receiptDate?: Date | string | null;
+  cnpj?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+  proposals?: Prisma.AiProposalUncheckedCreateNestedManyWithoutReimbursementInput;
+  decision?: Prisma.DecisionUncheckedCreateNestedOneWithoutReimbursementInput;
+  llmCalls?: Prisma.LlmCallUncheckedCreateNestedManyWithoutReimbursementInput;
+};
+
+export type ReimbursementCreateOrConnectWithoutCategoryInput = {
+  where: Prisma.ReimbursementWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.ReimbursementCreateWithoutCategoryInput,
+    Prisma.ReimbursementUncheckedCreateWithoutCategoryInput
+  >;
+};
+
+export type ReimbursementCreateManyCategoryInputEnvelope = {
+  data:
+    | Prisma.ReimbursementCreateManyCategoryInput
+    | Prisma.ReimbursementCreateManyCategoryInput[];
+  skipDuplicates?: boolean;
+};
+
+export type ReimbursementUpsertWithWhereUniqueWithoutCategoryInput = {
+  where: Prisma.ReimbursementWhereUniqueInput;
+  update: Prisma.XOR<
+    Prisma.ReimbursementUpdateWithoutCategoryInput,
+    Prisma.ReimbursementUncheckedUpdateWithoutCategoryInput
+  >;
+  create: Prisma.XOR<
+    Prisma.ReimbursementCreateWithoutCategoryInput,
+    Prisma.ReimbursementUncheckedCreateWithoutCategoryInput
+  >;
+};
+
+export type ReimbursementUpdateWithWhereUniqueWithoutCategoryInput = {
+  where: Prisma.ReimbursementWhereUniqueInput;
+  data: Prisma.XOR<
+    Prisma.ReimbursementUpdateWithoutCategoryInput,
+    Prisma.ReimbursementUncheckedUpdateWithoutCategoryInput
+  >;
+};
+
+export type ReimbursementUpdateManyWithWhereWithoutCategoryInput = {
+  where: Prisma.ReimbursementScalarWhereInput;
+  data: Prisma.XOR<
+    Prisma.ReimbursementUpdateManyMutationInput,
+    Prisma.ReimbursementUncheckedUpdateManyWithoutCategoryInput
+  >;
+};
+
 export type ReimbursementCreateWithoutProposalsInput = {
   id?: string;
   status?: $Enums.ReimbursementStatus;
@@ -1240,11 +1414,11 @@ export type ReimbursementCreateWithoutProposalsInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   company: Prisma.CompanyCreateNestedOneWithoutReimbursementsInput;
   employee: Prisma.UserCreateNestedOneWithoutReimbursementsInput;
+  category?: Prisma.ReimbursementCategoryCreateNestedOneWithoutReimbursementsInput;
   decision?: Prisma.DecisionCreateNestedOneWithoutReimbursementInput;
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutReimbursementInput;
 };
@@ -1262,7 +1436,7 @@ export type ReimbursementUncheckedCreateWithoutProposalsInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
+  categoryId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   decision?: Prisma.DecisionUncheckedCreateNestedOneWithoutReimbursementInput;
@@ -1312,14 +1486,11 @@ export type ReimbursementUpdateWithoutProposalsInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   company?: Prisma.CompanyUpdateOneRequiredWithoutReimbursementsNestedInput;
   employee?: Prisma.UserUpdateOneRequiredWithoutReimbursementsNestedInput;
+  category?: Prisma.ReimbursementCategoryUpdateOneWithoutReimbursementsNestedInput;
   decision?: Prisma.DecisionUpdateOneWithoutReimbursementNestedInput;
   llmCalls?: Prisma.LlmCallUpdateManyWithoutReimbursementNestedInput;
 };
@@ -1341,10 +1512,7 @@ export type ReimbursementUncheckedUpdateWithoutProposalsInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   decision?: Prisma.DecisionUncheckedUpdateOneWithoutReimbursementNestedInput;
@@ -1362,11 +1530,11 @@ export type ReimbursementCreateWithoutDecisionInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   company: Prisma.CompanyCreateNestedOneWithoutReimbursementsInput;
   employee: Prisma.UserCreateNestedOneWithoutReimbursementsInput;
+  category?: Prisma.ReimbursementCategoryCreateNestedOneWithoutReimbursementsInput;
   proposals?: Prisma.AiProposalCreateNestedManyWithoutReimbursementInput;
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutReimbursementInput;
 };
@@ -1384,7 +1552,7 @@ export type ReimbursementUncheckedCreateWithoutDecisionInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
+  categoryId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   proposals?: Prisma.AiProposalUncheckedCreateNestedManyWithoutReimbursementInput;
@@ -1434,14 +1602,11 @@ export type ReimbursementUpdateWithoutDecisionInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   company?: Prisma.CompanyUpdateOneRequiredWithoutReimbursementsNestedInput;
   employee?: Prisma.UserUpdateOneRequiredWithoutReimbursementsNestedInput;
+  category?: Prisma.ReimbursementCategoryUpdateOneWithoutReimbursementsNestedInput;
   proposals?: Prisma.AiProposalUpdateManyWithoutReimbursementNestedInput;
   llmCalls?: Prisma.LlmCallUpdateManyWithoutReimbursementNestedInput;
 };
@@ -1463,10 +1628,7 @@ export type ReimbursementUncheckedUpdateWithoutDecisionInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   proposals?: Prisma.AiProposalUncheckedUpdateManyWithoutReimbursementNestedInput;
@@ -1484,11 +1646,11 @@ export type ReimbursementCreateWithoutLlmCallsInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   company: Prisma.CompanyCreateNestedOneWithoutReimbursementsInput;
   employee: Prisma.UserCreateNestedOneWithoutReimbursementsInput;
+  category?: Prisma.ReimbursementCategoryCreateNestedOneWithoutReimbursementsInput;
   proposals?: Prisma.AiProposalCreateNestedManyWithoutReimbursementInput;
   decision?: Prisma.DecisionCreateNestedOneWithoutReimbursementInput;
 };
@@ -1506,7 +1668,7 @@ export type ReimbursementUncheckedCreateWithoutLlmCallsInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
+  categoryId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
   proposals?: Prisma.AiProposalUncheckedCreateNestedManyWithoutReimbursementInput;
@@ -1556,14 +1718,11 @@ export type ReimbursementUpdateWithoutLlmCallsInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   company?: Prisma.CompanyUpdateOneRequiredWithoutReimbursementsNestedInput;
   employee?: Prisma.UserUpdateOneRequiredWithoutReimbursementsNestedInput;
+  category?: Prisma.ReimbursementCategoryUpdateOneWithoutReimbursementsNestedInput;
   proposals?: Prisma.AiProposalUpdateManyWithoutReimbursementNestedInput;
   decision?: Prisma.DecisionUpdateOneWithoutReimbursementNestedInput;
 };
@@ -1585,10 +1744,7 @@ export type ReimbursementUncheckedUpdateWithoutLlmCallsInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   proposals?: Prisma.AiProposalUncheckedUpdateManyWithoutReimbursementNestedInput;
@@ -1607,7 +1763,7 @@ export type ReimbursementCreateManyEmployeeInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
+  categoryId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -1627,13 +1783,10 @@ export type ReimbursementUpdateWithoutEmployeeInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   company?: Prisma.CompanyUpdateOneRequiredWithoutReimbursementsNestedInput;
+  category?: Prisma.ReimbursementCategoryUpdateOneWithoutReimbursementsNestedInput;
   proposals?: Prisma.AiProposalUpdateManyWithoutReimbursementNestedInput;
   decision?: Prisma.DecisionUpdateOneWithoutReimbursementNestedInput;
   llmCalls?: Prisma.LlmCallUpdateManyWithoutReimbursementNestedInput;
@@ -1655,10 +1808,7 @@ export type ReimbursementUncheckedUpdateWithoutEmployeeInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   proposals?: Prisma.AiProposalUncheckedUpdateManyWithoutReimbursementNestedInput;
@@ -1682,10 +1832,7 @@ export type ReimbursementUncheckedUpdateManyWithoutEmployeeInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -1702,7 +1849,7 @@ export type ReimbursementCreateManyCompanyInput = {
   amountCents?: number | null;
   receiptDate?: Date | string | null;
   cnpj?: string | null;
-  category?: $Enums.Category | null;
+  categoryId?: string | null;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 };
@@ -1722,13 +1869,10 @@ export type ReimbursementUpdateWithoutCompanyInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   employee?: Prisma.UserUpdateOneRequiredWithoutReimbursementsNestedInput;
+  category?: Prisma.ReimbursementCategoryUpdateOneWithoutReimbursementsNestedInput;
   proposals?: Prisma.AiProposalUpdateManyWithoutReimbursementNestedInput;
   decision?: Prisma.DecisionUpdateOneWithoutReimbursementNestedInput;
   llmCalls?: Prisma.LlmCallUpdateManyWithoutReimbursementNestedInput;
@@ -1750,10 +1894,7 @@ export type ReimbursementUncheckedUpdateWithoutCompanyInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   proposals?: Prisma.AiProposalUncheckedUpdateManyWithoutReimbursementNestedInput;
@@ -1777,10 +1918,93 @@ export type ReimbursementUncheckedUpdateManyWithoutCompanyInput = {
   receiptDate?:
     Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
-  category?:
-    | Prisma.NullableEnumCategoryFieldUpdateOperationsInput
-    | $Enums.Category
-    | null;
+  categoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+};
+
+export type ReimbursementCreateManyCategoryInput = {
+  id?: string;
+  companyId: string;
+  employeeId: string;
+  status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
+  filePath: string;
+  fileMime: string;
+  fileSha256: string;
+  amountCents?: number | null;
+  receiptDate?: Date | string | null;
+  cnpj?: string | null;
+  createdAt?: Date | string;
+  updatedAt?: Date | string;
+};
+
+export type ReimbursementUpdateWithoutCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
+    | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  filePath?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
+  amountCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  receiptDate?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  company?: Prisma.CompanyUpdateOneRequiredWithoutReimbursementsNestedInput;
+  employee?: Prisma.UserUpdateOneRequiredWithoutReimbursementsNestedInput;
+  proposals?: Prisma.AiProposalUpdateManyWithoutReimbursementNestedInput;
+  decision?: Prisma.DecisionUpdateOneWithoutReimbursementNestedInput;
+  llmCalls?: Prisma.LlmCallUpdateManyWithoutReimbursementNestedInput;
+};
+
+export type ReimbursementUncheckedUpdateWithoutCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string;
+  employeeId?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
+    | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  filePath?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
+  amountCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  receiptDate?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
+  proposals?: Prisma.AiProposalUncheckedUpdateManyWithoutReimbursementNestedInput;
+  decision?: Prisma.DecisionUncheckedUpdateOneWithoutReimbursementNestedInput;
+  llmCalls?: Prisma.LlmCallUncheckedUpdateManyWithoutReimbursementNestedInput;
+};
+
+export type ReimbursementUncheckedUpdateManyWithoutCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  companyId?: Prisma.StringFieldUpdateOperationsInput | string;
+  employeeId?: Prisma.StringFieldUpdateOperationsInput | string;
+  status?:
+    | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
+    | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  filePath?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
+  fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
+  amountCents?: Prisma.NullableIntFieldUpdateOperationsInput | number | null;
+  receiptDate?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
+  cnpj?: Prisma.NullableStringFieldUpdateOperationsInput | string | null;
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string;
 };
@@ -1852,11 +2076,12 @@ export type ReimbursementSelect<
     amountCents?: boolean;
     receiptDate?: boolean;
     cnpj?: boolean;
-    category?: boolean;
+    categoryId?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
     employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    category?: boolean | Prisma.Reimbursement$categoryArgs<ExtArgs>;
     proposals?: boolean | Prisma.Reimbursement$proposalsArgs<ExtArgs>;
     decision?: boolean | Prisma.Reimbursement$decisionArgs<ExtArgs>;
     llmCalls?: boolean | Prisma.Reimbursement$llmCallsArgs<ExtArgs>;
@@ -1882,11 +2107,12 @@ export type ReimbursementSelectCreateManyAndReturn<
     amountCents?: boolean;
     receiptDate?: boolean;
     cnpj?: boolean;
-    category?: boolean;
+    categoryId?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
     employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    category?: boolean | Prisma.Reimbursement$categoryArgs<ExtArgs>;
   },
   ExtArgs["result"]["reimbursement"]
 >;
@@ -1908,11 +2134,12 @@ export type ReimbursementSelectUpdateManyAndReturn<
     amountCents?: boolean;
     receiptDate?: boolean;
     cnpj?: boolean;
-    category?: boolean;
+    categoryId?: boolean;
     createdAt?: boolean;
     updatedAt?: boolean;
     company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
     employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+    category?: boolean | Prisma.Reimbursement$categoryArgs<ExtArgs>;
   },
   ExtArgs["result"]["reimbursement"]
 >;
@@ -1930,7 +2157,7 @@ export type ReimbursementSelectScalar = {
   amountCents?: boolean;
   receiptDate?: boolean;
   cnpj?: boolean;
-  category?: boolean;
+  categoryId?: boolean;
   createdAt?: boolean;
   updatedAt?: boolean;
 };
@@ -1951,7 +2178,7 @@ export type ReimbursementOmit<
   | "amountCents"
   | "receiptDate"
   | "cnpj"
-  | "category"
+  | "categoryId"
   | "createdAt"
   | "updatedAt",
   ExtArgs["result"]["reimbursement"]
@@ -1962,6 +2189,7 @@ export type ReimbursementInclude<
 > = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+  category?: boolean | Prisma.Reimbursement$categoryArgs<ExtArgs>;
   proposals?: boolean | Prisma.Reimbursement$proposalsArgs<ExtArgs>;
   decision?: boolean | Prisma.Reimbursement$decisionArgs<ExtArgs>;
   llmCalls?: boolean | Prisma.Reimbursement$llmCallsArgs<ExtArgs>;
@@ -1973,6 +2201,7 @@ export type ReimbursementIncludeCreateManyAndReturn<
 > = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+  category?: boolean | Prisma.Reimbursement$categoryArgs<ExtArgs>;
 };
 export type ReimbursementIncludeUpdateManyAndReturn<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
@@ -1980,6 +2209,7 @@ export type ReimbursementIncludeUpdateManyAndReturn<
 > = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>;
   employee?: boolean | Prisma.UserDefaultArgs<ExtArgs>;
+  category?: boolean | Prisma.Reimbursement$categoryArgs<ExtArgs>;
 };
 
 export type $ReimbursementPayload<
@@ -1990,6 +2220,7 @@ export type $ReimbursementPayload<
   objects: {
     company: Prisma.$CompanyPayload<ExtArgs>;
     employee: Prisma.$UserPayload<ExtArgs>;
+    category: Prisma.$ReimbursementCategoryPayload<ExtArgs> | null;
     proposals: Prisma.$AiProposalPayload<ExtArgs>[];
     decision: Prisma.$DecisionPayload<ExtArgs> | null;
     llmCalls: Prisma.$LlmCallPayload<ExtArgs>[];
@@ -2008,7 +2239,7 @@ export type $ReimbursementPayload<
       amountCents: number | null;
       receiptDate: Date | null;
       cnpj: string | null;
-      category: $Enums.Category | null;
+      categoryId: string | null;
       createdAt: Date;
       updatedAt: Date;
     },
@@ -2598,6 +2829,19 @@ export interface Prisma__ReimbursementClient<
     ExtArgs,
     GlobalOmitOptions
   >;
+  category<T extends Prisma.Reimbursement$categoryArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Reimbursement$categoryArgs<ExtArgs>>,
+  ): Prisma.Prisma__ReimbursementCategoryClient<
+    runtime.Types.Result.GetResult<
+      Prisma.$ReimbursementCategoryPayload<ExtArgs>,
+      T,
+      "findUniqueOrThrow",
+      GlobalOmitOptions
+    > | null,
+    null,
+    ExtArgs,
+    GlobalOmitOptions
+  >;
   proposals<T extends Prisma.Reimbursement$proposalsArgs<ExtArgs> = {}>(
     args?: Prisma.Subset<T, Prisma.Reimbursement$proposalsArgs<ExtArgs>>,
   ): Prisma.PrismaPromise<
@@ -2681,7 +2925,7 @@ export interface ReimbursementFieldRefs {
   readonly amountCents: Prisma.FieldRef<"Reimbursement", "Int">;
   readonly receiptDate: Prisma.FieldRef<"Reimbursement", "DateTime">;
   readonly cnpj: Prisma.FieldRef<"Reimbursement", "String">;
-  readonly category: Prisma.FieldRef<"Reimbursement", "Category">;
+  readonly categoryId: Prisma.FieldRef<"Reimbursement", "String">;
   readonly createdAt: Prisma.FieldRef<"Reimbursement", "DateTime">;
   readonly updatedAt: Prisma.FieldRef<"Reimbursement", "DateTime">;
 }
@@ -3152,6 +3396,28 @@ export type ReimbursementDeleteManyArgs<
    * Limit how many Reimbursements to delete.
    */
   limit?: number;
+};
+
+/**
+ * Reimbursement.category
+ */
+export type Reimbursement$categoryArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the ReimbursementCategory
+   */
+  select?: Prisma.ReimbursementCategorySelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the ReimbursementCategory
+   */
+  omit?: Prisma.ReimbursementCategoryOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReimbursementCategoryInclude<ExtArgs> | null;
+  where?: Prisma.ReimbursementCategoryWhereInput;
 };
 
 /**

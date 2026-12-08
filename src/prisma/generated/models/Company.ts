@@ -173,6 +173,7 @@ export type CompanyWhereInput = {
   users?: Prisma.UserListRelationFilter;
   reimbursements?: Prisma.ReimbursementListRelationFilter;
   llmCalls?: Prisma.LlmCallListRelationFilter;
+  budgets?: Prisma.BudgetListRelationFilter;
 };
 
 export type CompanyOrderByWithRelationInput = {
@@ -182,6 +183,7 @@ export type CompanyOrderByWithRelationInput = {
   users?: Prisma.UserOrderByRelationAggregateInput;
   reimbursements?: Prisma.ReimbursementOrderByRelationAggregateInput;
   llmCalls?: Prisma.LlmCallOrderByRelationAggregateInput;
+  budgets?: Prisma.BudgetOrderByRelationAggregateInput;
 };
 
 export type CompanyWhereUniqueInput = Prisma.AtLeast<
@@ -195,6 +197,7 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<
     users?: Prisma.UserListRelationFilter;
     reimbursements?: Prisma.ReimbursementListRelationFilter;
     llmCalls?: Prisma.LlmCallListRelationFilter;
+    budgets?: Prisma.BudgetListRelationFilter;
   },
   "id" | "email"
 >;
@@ -228,6 +231,7 @@ export type CompanyCreateInput = {
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput;
   reimbursements?: Prisma.ReimbursementCreateNestedManyWithoutCompanyInput;
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutCompanyInput;
+  budgets?: Prisma.BudgetCreateNestedManyWithoutCompanyInput;
 };
 
 export type CompanyUncheckedCreateInput = {
@@ -237,6 +241,7 @@ export type CompanyUncheckedCreateInput = {
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput;
   reimbursements?: Prisma.ReimbursementUncheckedCreateNestedManyWithoutCompanyInput;
   llmCalls?: Prisma.LlmCallUncheckedCreateNestedManyWithoutCompanyInput;
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCompanyInput;
 };
 
 export type CompanyUpdateInput = {
@@ -246,6 +251,7 @@ export type CompanyUpdateInput = {
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput;
   reimbursements?: Prisma.ReimbursementUpdateManyWithoutCompanyNestedInput;
   llmCalls?: Prisma.LlmCallUpdateManyWithoutCompanyNestedInput;
+  budgets?: Prisma.BudgetUpdateManyWithoutCompanyNestedInput;
 };
 
 export type CompanyUncheckedUpdateInput = {
@@ -255,6 +261,7 @@ export type CompanyUncheckedUpdateInput = {
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput;
   reimbursements?: Prisma.ReimbursementUncheckedUpdateManyWithoutCompanyNestedInput;
   llmCalls?: Prisma.LlmCallUncheckedUpdateManyWithoutCompanyNestedInput;
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCompanyNestedInput;
 };
 
 export type CompanyCreateManyInput = {
@@ -324,6 +331,32 @@ export type CompanyUpdateOneRequiredWithoutUsersNestedInput = {
   >;
 };
 
+export type CompanyCreateNestedOneWithoutBudgetsInput = {
+  create?: Prisma.XOR<
+    Prisma.CompanyCreateWithoutBudgetsInput,
+    Prisma.CompanyUncheckedCreateWithoutBudgetsInput
+  >;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutBudgetsInput;
+  connect?: Prisma.CompanyWhereUniqueInput;
+};
+
+export type CompanyUpdateOneRequiredWithoutBudgetsNestedInput = {
+  create?: Prisma.XOR<
+    Prisma.CompanyCreateWithoutBudgetsInput,
+    Prisma.CompanyUncheckedCreateWithoutBudgetsInput
+  >;
+  connectOrCreate?: Prisma.CompanyCreateOrConnectWithoutBudgetsInput;
+  upsert?: Prisma.CompanyUpsertWithoutBudgetsInput;
+  connect?: Prisma.CompanyWhereUniqueInput;
+  update?: Prisma.XOR<
+    Prisma.XOR<
+      Prisma.CompanyUpdateToOneWithWhereWithoutBudgetsInput,
+      Prisma.CompanyUpdateWithoutBudgetsInput
+    >,
+    Prisma.CompanyUncheckedUpdateWithoutBudgetsInput
+  >;
+};
+
 export type CompanyCreateNestedOneWithoutReimbursementsInput = {
   create?: Prisma.XOR<
     Prisma.CompanyCreateWithoutReimbursementsInput,
@@ -382,6 +415,7 @@ export type CompanyCreateWithoutUsersInput = {
   email: string;
   reimbursements?: Prisma.ReimbursementCreateNestedManyWithoutCompanyInput;
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutCompanyInput;
+  budgets?: Prisma.BudgetCreateNestedManyWithoutCompanyInput;
 };
 
 export type CompanyUncheckedCreateWithoutUsersInput = {
@@ -390,6 +424,7 @@ export type CompanyUncheckedCreateWithoutUsersInput = {
   email: string;
   reimbursements?: Prisma.ReimbursementUncheckedCreateNestedManyWithoutCompanyInput;
   llmCalls?: Prisma.LlmCallUncheckedCreateNestedManyWithoutCompanyInput;
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCompanyInput;
 };
 
 export type CompanyCreateOrConnectWithoutUsersInput = {
@@ -426,12 +461,78 @@ export type CompanyUpdateWithoutUsersInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   reimbursements?: Prisma.ReimbursementUpdateManyWithoutCompanyNestedInput;
   llmCalls?: Prisma.LlmCallUpdateManyWithoutCompanyNestedInput;
+  budgets?: Prisma.BudgetUpdateManyWithoutCompanyNestedInput;
 };
 
 export type CompanyUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string;
   name?: Prisma.StringFieldUpdateOperationsInput | string;
   email?: Prisma.StringFieldUpdateOperationsInput | string;
+  reimbursements?: Prisma.ReimbursementUncheckedUpdateManyWithoutCompanyNestedInput;
+  llmCalls?: Prisma.LlmCallUncheckedUpdateManyWithoutCompanyNestedInput;
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCompanyNestedInput;
+};
+
+export type CompanyCreateWithoutBudgetsInput = {
+  id?: string;
+  name: string;
+  email: string;
+  users?: Prisma.UserCreateNestedManyWithoutCompanyInput;
+  reimbursements?: Prisma.ReimbursementCreateNestedManyWithoutCompanyInput;
+  llmCalls?: Prisma.LlmCallCreateNestedManyWithoutCompanyInput;
+};
+
+export type CompanyUncheckedCreateWithoutBudgetsInput = {
+  id?: string;
+  name: string;
+  email: string;
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput;
+  reimbursements?: Prisma.ReimbursementUncheckedCreateNestedManyWithoutCompanyInput;
+  llmCalls?: Prisma.LlmCallUncheckedCreateNestedManyWithoutCompanyInput;
+};
+
+export type CompanyCreateOrConnectWithoutBudgetsInput = {
+  where: Prisma.CompanyWhereUniqueInput;
+  create: Prisma.XOR<
+    Prisma.CompanyCreateWithoutBudgetsInput,
+    Prisma.CompanyUncheckedCreateWithoutBudgetsInput
+  >;
+};
+
+export type CompanyUpsertWithoutBudgetsInput = {
+  update: Prisma.XOR<
+    Prisma.CompanyUpdateWithoutBudgetsInput,
+    Prisma.CompanyUncheckedUpdateWithoutBudgetsInput
+  >;
+  create: Prisma.XOR<
+    Prisma.CompanyCreateWithoutBudgetsInput,
+    Prisma.CompanyUncheckedCreateWithoutBudgetsInput
+  >;
+  where?: Prisma.CompanyWhereInput;
+};
+
+export type CompanyUpdateToOneWithWhereWithoutBudgetsInput = {
+  where?: Prisma.CompanyWhereInput;
+  data: Prisma.XOR<
+    Prisma.CompanyUpdateWithoutBudgetsInput,
+    Prisma.CompanyUncheckedUpdateWithoutBudgetsInput
+  >;
+};
+
+export type CompanyUpdateWithoutBudgetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  users?: Prisma.UserUpdateManyWithoutCompanyNestedInput;
+  reimbursements?: Prisma.ReimbursementUpdateManyWithoutCompanyNestedInput;
+  llmCalls?: Prisma.LlmCallUpdateManyWithoutCompanyNestedInput;
+};
+
+export type CompanyUncheckedUpdateWithoutBudgetsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string;
+  name?: Prisma.StringFieldUpdateOperationsInput | string;
+  email?: Prisma.StringFieldUpdateOperationsInput | string;
+  users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput;
   reimbursements?: Prisma.ReimbursementUncheckedUpdateManyWithoutCompanyNestedInput;
   llmCalls?: Prisma.LlmCallUncheckedUpdateManyWithoutCompanyNestedInput;
 };
@@ -442,6 +543,7 @@ export type CompanyCreateWithoutReimbursementsInput = {
   email: string;
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput;
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutCompanyInput;
+  budgets?: Prisma.BudgetCreateNestedManyWithoutCompanyInput;
 };
 
 export type CompanyUncheckedCreateWithoutReimbursementsInput = {
@@ -450,6 +552,7 @@ export type CompanyUncheckedCreateWithoutReimbursementsInput = {
   email: string;
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput;
   llmCalls?: Prisma.LlmCallUncheckedCreateNestedManyWithoutCompanyInput;
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCompanyInput;
 };
 
 export type CompanyCreateOrConnectWithoutReimbursementsInput = {
@@ -486,6 +589,7 @@ export type CompanyUpdateWithoutReimbursementsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput;
   llmCalls?: Prisma.LlmCallUpdateManyWithoutCompanyNestedInput;
+  budgets?: Prisma.BudgetUpdateManyWithoutCompanyNestedInput;
 };
 
 export type CompanyUncheckedUpdateWithoutReimbursementsInput = {
@@ -494,6 +598,7 @@ export type CompanyUncheckedUpdateWithoutReimbursementsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput;
   llmCalls?: Prisma.LlmCallUncheckedUpdateManyWithoutCompanyNestedInput;
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCompanyNestedInput;
 };
 
 export type CompanyCreateWithoutLlmCallsInput = {
@@ -502,6 +607,7 @@ export type CompanyCreateWithoutLlmCallsInput = {
   email: string;
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput;
   reimbursements?: Prisma.ReimbursementCreateNestedManyWithoutCompanyInput;
+  budgets?: Prisma.BudgetCreateNestedManyWithoutCompanyInput;
 };
 
 export type CompanyUncheckedCreateWithoutLlmCallsInput = {
@@ -510,6 +616,7 @@ export type CompanyUncheckedCreateWithoutLlmCallsInput = {
   email: string;
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput;
   reimbursements?: Prisma.ReimbursementUncheckedCreateNestedManyWithoutCompanyInput;
+  budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCompanyInput;
 };
 
 export type CompanyCreateOrConnectWithoutLlmCallsInput = {
@@ -546,6 +653,7 @@ export type CompanyUpdateWithoutLlmCallsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput;
   reimbursements?: Prisma.ReimbursementUpdateManyWithoutCompanyNestedInput;
+  budgets?: Prisma.BudgetUpdateManyWithoutCompanyNestedInput;
 };
 
 export type CompanyUncheckedUpdateWithoutLlmCallsInput = {
@@ -554,6 +662,7 @@ export type CompanyUncheckedUpdateWithoutLlmCallsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string;
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput;
   reimbursements?: Prisma.ReimbursementUncheckedUpdateManyWithoutCompanyNestedInput;
+  budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCompanyNestedInput;
 };
 
 /**
@@ -564,6 +673,7 @@ export type CompanyCountOutputType = {
   users: number;
   reimbursements: number;
   llmCalls: number;
+  budgets: number;
 };
 
 export type CompanyCountOutputTypeSelect<
@@ -573,6 +683,7 @@ export type CompanyCountOutputTypeSelect<
   users?: boolean | CompanyCountOutputTypeCountUsersArgs;
   reimbursements?: boolean | CompanyCountOutputTypeCountReimbursementsArgs;
   llmCalls?: boolean | CompanyCountOutputTypeCountLlmCallsArgs;
+  budgets?: boolean | CompanyCountOutputTypeCountBudgetsArgs;
 };
 
 /**
@@ -618,6 +729,16 @@ export type CompanyCountOutputTypeCountLlmCallsArgs<
   where?: Prisma.LlmCallWhereInput;
 };
 
+/**
+ * CompanyCountOutputType without action
+ */
+export type CompanyCountOutputTypeCountBudgetsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  where?: Prisma.BudgetWhereInput;
+};
+
 export type CompanySelect<
   ExtArgs extends runtime.Types.Extensions.InternalArgs =
     runtime.Types.Extensions.DefaultArgs,
@@ -629,6 +750,7 @@ export type CompanySelect<
     users?: boolean | Prisma.Company$usersArgs<ExtArgs>;
     reimbursements?: boolean | Prisma.Company$reimbursementsArgs<ExtArgs>;
     llmCalls?: boolean | Prisma.Company$llmCallsArgs<ExtArgs>;
+    budgets?: boolean | Prisma.Company$budgetsArgs<ExtArgs>;
     _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>;
   },
   ExtArgs["result"]["company"]
@@ -678,6 +800,7 @@ export type CompanyInclude<
   users?: boolean | Prisma.Company$usersArgs<ExtArgs>;
   reimbursements?: boolean | Prisma.Company$reimbursementsArgs<ExtArgs>;
   llmCalls?: boolean | Prisma.Company$llmCallsArgs<ExtArgs>;
+  budgets?: boolean | Prisma.Company$budgetsArgs<ExtArgs>;
   _count?: boolean | Prisma.CompanyCountOutputTypeDefaultArgs<ExtArgs>;
 };
 export type CompanyIncludeCreateManyAndReturn<
@@ -698,6 +821,7 @@ export type $CompanyPayload<
     users: Prisma.$UserPayload<ExtArgs>[];
     reimbursements: Prisma.$ReimbursementPayload<ExtArgs>[];
     llmCalls: Prisma.$LlmCallPayload<ExtArgs>[];
+    budgets: Prisma.$BudgetPayload<ExtArgs>[];
   };
   scalars: runtime.Types.Extensions.GetPayloadResult<
     {
@@ -1287,6 +1411,17 @@ export interface Prisma__CompanyClient<
       >
     | Null
   >;
+  budgets<T extends Prisma.Company$budgetsArgs<ExtArgs> = {}>(
+    args?: Prisma.Subset<T, Prisma.Company$budgetsArgs<ExtArgs>>,
+  ): Prisma.PrismaPromise<
+    | runtime.Types.Result.GetResult<
+        Prisma.$BudgetPayload<ExtArgs>,
+        T,
+        "findMany",
+        GlobalOmitOptions
+      >
+    | Null
+  >;
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1868,6 +2003,35 @@ export type Company$llmCallsArgs<
   take?: number;
   skip?: number;
   distinct?: Prisma.LlmCallScalarFieldEnum | Prisma.LlmCallScalarFieldEnum[];
+};
+
+/**
+ * Company.budgets
+ */
+export type Company$budgetsArgs<
+  ExtArgs extends runtime.Types.Extensions.InternalArgs =
+    runtime.Types.Extensions.DefaultArgs,
+> = {
+  /**
+   * Select specific fields to fetch from the Budget
+   */
+  select?: Prisma.BudgetSelect<ExtArgs> | null;
+  /**
+   * Omit specific fields from the Budget
+   */
+  omit?: Prisma.BudgetOmit<ExtArgs> | null;
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BudgetInclude<ExtArgs> | null;
+  where?: Prisma.BudgetWhereInput;
+  orderBy?:
+    | Prisma.BudgetOrderByWithRelationInput
+    | Prisma.BudgetOrderByWithRelationInput[];
+  cursor?: Prisma.BudgetWhereUniqueInput;
+  take?: number;
+  skip?: number;
+  distinct?: Prisma.BudgetScalarFieldEnum | Prisma.BudgetScalarFieldEnum[];
 };
 
 /**

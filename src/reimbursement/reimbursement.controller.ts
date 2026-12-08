@@ -28,6 +28,7 @@ import {
 } from "./pipes/receipt-file.pipe.js";
 import { ReimbursementService } from "./reimbursement.service.js";
 import { Reimbursement } from "../prisma/generated/client.js";
+import { createHash } from "crypto";
 
 @Controller("reimbursements")
 export class ReimbursementController {
@@ -61,12 +62,19 @@ export class ReimbursementController {
     @UploadedFile(receiptFilePipe) file: Express.Multer.File,
     @CurrentUser("id") employeeId: string,
   ): Promise<Reimbursement> {
+    const sha256 = createHash("sha256").update(file.buffer).digest("hex");
+
+    await this.reimbursementService.ensureReceiptIsNotDuplicate(
+      sha256,
+      employeeId,
+    );
+
     const storedFile = await this.storageService.uploadImage(file, "receipts");
     const reimbursement = await this.reimbursementService.createReimbursement({
       employeeId,
       filePath: storedFile.path,
       fileMime: file.mimetype,
-      fileSha256: storedFile.sha256,
+      fileSha256: sha256,
     });
 
     const receiptExtraction = await this.llmService.extractReceipt({
