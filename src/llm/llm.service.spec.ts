@@ -9,6 +9,24 @@ const mocks = vi.hoisted(() => ({
   isNoObjectGeneratedError: vi.fn(),
 }));
 
+const createReceiptExtraction = ({
+  taxId = "12345678901",
+  total = 42,
+  issuedAt = "2026-03-04",
+  issuerCnpj = "31.840.276/0001-01",
+}: {
+  taxId?: string | null;
+  total?: number | null;
+  issuedAt?: string | null;
+  issuerCnpj?: string | null;
+} = {}) =>
+  ({
+    recipient: { taxId },
+    totals: { total },
+    document: { issuedAt },
+    issuer: { cnpj: issuerCnpj },
+  }) as ReceiptExtraction;
+
 vi.mock("ai", () => ({
   generateText: mocks.generateText,
   NoObjectGeneratedError: { isInstance: mocks.isNoObjectGeneratedError },
@@ -47,43 +65,69 @@ describe("LlmService", () => {
     service = module.get<LlmService>(LlmService);
   });
 
+  it("forces REVIEW when issuer CNPJ is missing and the model approves", async () => {
+    const result = await service.recommendReceipt({
+      receiptExtraction: createReceiptExtraction({ issuerCnpj: null }),
+      budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
+      companyId: "company-id",
+      reimbursementId: "reimbursement-id",
+    });
+
+    expect(result).toMatchObject({
+      recommendation: "REVIEW",
+      reason: expect.stringContaining("issuer CNPJ"),
+    });
+    expect(result.reason).toContain("The receipt meets the approval criteria.");
+  });
+
+  it("does not turn a model REJECT into REVIEW when approval fields are missing", async () => {
+    mocks.generateText.mockResolvedValueOnce({
+      output: {
+        recommendation: "REJECT",
+        reason: "The receipt contains a non-reimbursable item.",
+        category: "MEALS",
+      },
+      usage: undefined,
+    });
+
+    const result = await service.recommendReceipt({
+      receiptExtraction: createReceiptExtraction({
+        issuerCnpj: null,
+        total: null,
+        issuedAt: null,
+      }),
+      budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
+      companyId: "company-id",
+      reimbursementId: "reimbursement-id",
+    });
+
+    expect(result.recommendation).toBe("REJECT");
+    expect(result.reason).toContain(
+      "The receipt contains a non-reimbursable item.",
+    );
+  });
+
   it.each([
-    ["recipient CPF/CNPJ", "taxId"],
-    ["total amount", "total"],
-    ["issue date", "issuedAt"],
+    ["total amount", { total: null }],
+    ["issue date", { issuedAt: null }],
   ])(
-    "forces REVIEW when the receipt is missing its %s",
+    "forces REVIEW when the %s is missing and the model approves",
     async (field, missingField) => {
       const result = await service.recommendReceipt({
-        receiptExtraction: {
-          recipient: {
-            taxId: missingField === "taxId" ? null : "12345678901",
-          },
-          totals: { total: missingField === "total" ? null : 42 },
-          document: {
-            issuedAt: missingField === "issuedAt" ? null : "2026-03-04",
-          },
-        } as ReceiptExtraction,
+        receiptExtraction: createReceiptExtraction(missingField),
         budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
         companyId: "company-id",
         reimbursementId: "reimbursement-id",
       });
 
-      expect(result).toMatchObject({
-        recommendation: "REVIEW",
-        reason: expect.stringContaining(field),
-        category: "MEALS",
-      });
+      expect(result.recommendation).toBe("REVIEW");
+      expect(result.reason).toContain(field);
     },
   );
 
   it("uses the model recommendation when required receipt data is present", async () => {
     const result = await service.recommendReceipt({
-      receiptExtraction: {
-        recipient: { taxId: "12345678901" },
-        totals: { total: 42 },
-        document: { issuedAt: "2026-03-04" },
-      } as ReceiptExtraction,
+      receiptExtraction: createReceiptExtraction(),
       budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
       companyId: "company-id",
       reimbursementId: "reimbursement-id",
@@ -94,11 +138,7 @@ describe("LlmService", () => {
 
   it("automatically rejects an over-budget category when exceeding is disabled", async () => {
     const result = await service.recommendReceipt({
-      receiptExtraction: {
-        recipient: { taxId: "12345678901" },
-        totals: { total: 75 },
-        document: { issuedAt: "2026-03-04" },
-      } as ReceiptExtraction,
+      receiptExtraction: createReceiptExtraction({ total: 75 }),
       budgetContext: {
         receiptAmountCents: 7500,
         categoryBudgets: [
@@ -115,17 +155,16 @@ describe("LlmService", () => {
 
     expect(result).toMatchObject({
       recommendation: "REJECT",
-      reason: expect.stringContaining("5000 cents"),
     });
+    expect(result.reason).toContain("R$");
+    expect(result.reason).toContain("75,00");
+    expect(result.reason).toContain("50,00");
+    expect(result.reason).toContain("The receipt meets the approval criteria.");
   });
 
   it("keeps the model recommendation when exceeding the limit is allowed", async () => {
     const result = await service.recommendReceipt({
-      receiptExtraction: {
-        recipient: { taxId: "12345678901" },
-        totals: { total: 75 },
-        document: { issuedAt: "2026-03-04" },
-      } as ReceiptExtraction,
+      receiptExtraction: createReceiptExtraction({ total: 75 }),
       budgetContext: {
         receiptAmountCents: 7500,
         categoryBudgets: [
@@ -145,11 +184,7 @@ describe("LlmService", () => {
 
   it("does not reject when the receipt amount is exactly at the limit", async () => {
     const result = await service.recommendReceipt({
-      receiptExtraction: {
-        recipient: { taxId: "12345678901" },
-        totals: { total: 50 },
-        document: { issuedAt: "2026-03-04" },
-      } as ReceiptExtraction,
+      receiptExtraction: createReceiptExtraction({ total: 50 }),
       budgetContext: {
         receiptAmountCents: 5000,
         categoryBudgets: [

@@ -95,7 +95,6 @@ export class ReimbursementController {
     } catch (error) {
       await this.reimbursementService.markProcessingError(
         reimbursement.id,
-        reimbursement.status,
         ReimbursementStatus.EXTRACTION_ERROR,
       );
       throw error;
@@ -121,7 +120,6 @@ export class ReimbursementController {
     } catch (error) {
       await this.reimbursementService.markProcessingError(
         reimbursement.id,
-        reimbursement.status,
         ReimbursementStatus.RECOMMENDATION_ERROR,
       );
       throw error;

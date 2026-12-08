@@ -77,7 +77,6 @@ describe("ReimbursementController", () => {
 
     expect(reimbursementService.markProcessingError).toHaveBeenCalledWith(
       "reimbursement-id",
-      ReimbursementStatus.SUBMITTED,
       ReimbursementStatus.EXTRACTION_ERROR,
     );
     expect(llmService.recommendReceipt).not.toHaveBeenCalled();
@@ -93,7 +92,6 @@ describe("ReimbursementController", () => {
 
     expect(reimbursementService.markProcessingError).toHaveBeenCalledWith(
       "reimbursement-id",
-      ReimbursementStatus.SUBMITTED,
       ReimbursementStatus.RECOMMENDATION_ERROR,
     );
     expect(reimbursementService.applyReceiptAnalysis).not.toHaveBeenCalled();

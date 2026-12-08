@@ -27,6 +27,12 @@ import {
 import { RECEIPT_EXTRACTION_PROMPT } from "./prompts/receipt-extraction.prompt.js";
 import { RECEIPT_RECOMMENDATION_PROMPT } from "./prompts/receipt-recommendation.prompt.js";
 
+const formatReais = (amountCents: number) =>
+  new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(amountCents / 100);
+
 @Injectable()
 export class LlmService {
   private readonly logger = new Logger(LlmService.name);
@@ -116,15 +122,15 @@ export class LlmService {
     const startedAt = performance.now();
     let usage: LanguageModelUsage | undefined;
     let success = false;
-    const missingReviewFields: string[] = [];
-    if (!receiptExtraction.recipient?.taxId?.trim()) {
-      missingReviewFields.push("recipient CPF/CNPJ");
+    const missingApprovalFields: string[] = [];
+    if (!receiptExtraction.issuer.cnpj?.trim()) {
+      missingApprovalFields.push("issuer CNPJ");
     }
     if (receiptExtraction.totals.total === null) {
-      missingReviewFields.push("total amount");
+      missingApprovalFields.push("total amount");
     }
     if (!receiptExtraction.document.issuedAt?.trim()) {
-      missingReviewFields.push("issue date");
+      missingApprovalFields.push("issue date");
     }
 
     try {
@@ -142,14 +148,25 @@ export class LlmService {
       });
       usage = result.usage;
       success = true;
-      const exceededBudget = budgetContext.categoryBudgets.find(
-        (budget) =>
-          budget.categoryCode === result.output.category &&
-          budgetContext.receiptAmountCents !== null &&
-          budgetContext.receiptAmountCents > budget.maxAmountCents &&
-          !budget.allowExceed,
-      );
-      const mustReview = missingReviewFields.length > 0;
+      const receiptAmountCents = budgetContext.receiptAmountCents;
+      const exceededBudget =
+        receiptAmountCents === null
+          ? undefined
+          : budgetContext.categoryBudgets.find(
+              (budget) =>
+                budget.categoryCode === result.output.category &&
+                receiptAmountCents > budget.maxAmountCents &&
+                !budget.allowExceed,
+            );
+      const mustReview =
+        missingApprovalFields.length > 0 &&
+        result.output.recommendation === "APPROVE";
+      const serverReason =
+        exceededBudget && receiptAmountCents !== null
+          ? `Automatic rejection: the ${exceededBudget.categoryCode} receipt amount (${formatReais(receiptAmountCents)}) exceeds the configured limit (${formatReais(exceededBudget.maxAmountCents)}), and exceeding it is not allowed.`
+          : mustReview
+            ? `Automatic review: approval is blocked because the receipt is missing ${missingApprovalFields.join(", ")}.`
+            : null;
 
       return {
         ...result.output,
@@ -159,11 +176,9 @@ export class LlmService {
             : mustReview
               ? "REVIEW"
               : result.output.recommendation,
-        reason: exceededBudget
-          ? `The ${exceededBudget.categoryCode} receipt exceeds the category limit of ${exceededBudget.maxAmountCents} cents, and exceeding it is not allowed.`
-          : mustReview
-            ? `Review required because the receipt is missing ${missingReviewFields.join(", ")}.`
-            : result.output.reason,
+        reason: serverReason
+          ? `${serverReason} Model assessment: ${result.output.reason}`
+          : result.output.reason,
         model: RECEIPT_EXTRACTION_MODEL_ID,
       };
     } catch (error) {
