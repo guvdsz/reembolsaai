@@ -14,6 +14,18 @@ import { Role } from "../prisma/generated/enums.js";
 export class ReimbursementService {
   constructor(private readonly prisma: PrismaService) {}
 
+  async markProcessingError(
+    reimbursementId: string,
+    status:
+      | typeof ReimbursementStatus.EXTRACTION_ERROR
+      | typeof ReimbursementStatus.RECOMMENDATION_ERROR,
+  ) {
+    await this.prisma.reimbursement.update({
+      where: { id: reimbursementId },
+      data: { status },
+    });
+  }
+
   async getReimbursements(input: {
     userId: string;
     offset: number;

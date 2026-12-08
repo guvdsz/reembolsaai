@@ -33,6 +33,7 @@ describe("ReimbursementService", () => {
     reimbursement: {
       findMany: vi.fn(),
       findFirst: vi.fn(),
+      update: vi.fn(),
       count: vi.fn(),
     },
     $transaction: vi.fn(
@@ -49,6 +50,7 @@ describe("ReimbursementService", () => {
     });
     prisma.reimbursement.findMany.mockResolvedValue([]);
     prisma.reimbursement.findFirst.mockResolvedValue(null);
+    prisma.reimbursement.update.mockResolvedValue({});
     prisma.reimbursement.count.mockResolvedValue(0);
     transaction.reimbursement.findUnique.mockResolvedValue({
       amountCents: null,
@@ -75,6 +77,18 @@ describe("ReimbursementService", () => {
     }).compile();
 
     service = module.get<ReimbursementService>(ReimbursementService);
+  });
+
+  it.each([
+    ReimbursementStatus.EXTRACTION_ERROR,
+    ReimbursementStatus.RECOMMENDATION_ERROR,
+  ])("sets a failed AI processing status to %s", async (status) => {
+    await service.markProcessingError("reimbursement-id", status);
+
+    expect(prisma.reimbursement.update).toHaveBeenCalledWith({
+      where: { id: "reimbursement-id" },
+      data: { status },
+    });
   });
 
   it("marks the reimbursement processed and sends it for approval", async () => {

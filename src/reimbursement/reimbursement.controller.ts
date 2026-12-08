@@ -12,7 +12,9 @@ import { FileInterceptor } from "@nestjs/platform-express";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import { Roles } from "../common/decorators/roles.decorator.js";
 import { LlmService } from "../llm/llm.service.js";
-import { Role } from "../prisma/generated/enums.js";
+import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
+import type { ReceiptRecommendation } from "../llm/dto/receipt-recommendation.dto.js";
+import { ReimbursementStatus, Role } from "../prisma/generated/enums.js";
 import { StorageService } from "../storage/storage.service.js";
 import {
   createDecisionDtoSchema,
@@ -79,15 +81,24 @@ export class ReimbursementController {
       fileSha256: sha256,
     });
 
-    const receiptExtraction = await this.llmService.extractReceipt({
-      file: {
-        data: file.buffer,
-        mediaType: file.mimetype,
-        filename: file.originalname,
-      },
-      companyId: reimbursement.companyId,
-      reimbursementId: reimbursement.id,
-    });
+    let receiptExtraction: ReceiptExtraction;
+    try {
+      receiptExtraction = await this.llmService.extractReceipt({
+        file: {
+          data: file.buffer,
+          mediaType: file.mimetype,
+          filename: file.originalname,
+        },
+        companyId: reimbursement.companyId,
+        reimbursementId: reimbursement.id,
+      });
+    } catch (error) {
+      await this.reimbursementService.markProcessingError(
+        reimbursement.id,
+        ReimbursementStatus.EXTRACTION_ERROR,
+      );
+      throw error;
+    }
 
     const receiptAmountCents =
       receiptExtraction.totals.total === null
@@ -98,12 +109,21 @@ export class ReimbursementController {
       receiptAmountCents,
     );
 
-    const decision = await this.llmService.recommendReceipt({
-      receiptExtraction,
-      budgetContext,
-      companyId: reimbursement.companyId,
-      reimbursementId: reimbursement.id,
-    });
+    let decision: ReceiptRecommendation;
+    try {
+      decision = await this.llmService.recommendReceipt({
+        receiptExtraction,
+        budgetContext,
+        companyId: reimbursement.companyId,
+        reimbursementId: reimbursement.id,
+      });
+    } catch (error) {
+      await this.reimbursementService.markProcessingError(
+        reimbursement.id,
+        ReimbursementStatus.RECOMMENDATION_ERROR,
+      );
+      throw error;
+    }
 
     return await this.reimbursementService.applyReceiptAnalysis({
       reimbursementId: reimbursement.id,
