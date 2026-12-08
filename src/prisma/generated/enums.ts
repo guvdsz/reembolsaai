@@ -18,7 +18,6 @@ export type Role = (typeof Role)[keyof typeof Role];
 export const ReimbursementStatus = {
   SUBMITTED: "SUBMITTED",
   PENDING_APPROVAL: "PENDING_APPROVAL",
-  PROCESSING_FAILED: "PROCESSING_FAILED",
   APPROVED: "APPROVED",
   REJECTED: "REJECTED",
 } as const;

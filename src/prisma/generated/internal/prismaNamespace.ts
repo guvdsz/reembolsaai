@@ -986,6 +986,8 @@ export const ReimbursementScalarFieldEnum = {
   companyId: "companyId",
   employeeId: "employeeId",
   status: "status",
+  processed: "processed",
+  processedAt: "processedAt",
   filePath: "filePath",
   fileMime: "fileMime",
   fileSha256: "fileSha256",
@@ -1125,6 +1127,14 @@ export type ListEnumReimbursementStatusFieldRefInput<$PrismaModel> =
   FieldRefInputType<$PrismaModel, "ReimbursementStatus[]">;
 
 /**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<
+  $PrismaModel,
+  "Boolean"
+>;
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<
@@ -1200,14 +1210,6 @@ export type EnumLlmCallTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
 export type ListEnumLlmCallTypeFieldRefInput<$PrismaModel> = FieldRefInputType<
   $PrismaModel,
   "LlmCallType[]"
->;
-
-/**
- * Reference to a field of type 'Boolean'
- */
-export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<
-  $PrismaModel,
-  "Boolean"
 >;
 
 /**

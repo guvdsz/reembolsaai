@@ -673,10 +673,6 @@ export type EnumLlmCallTypeFieldUpdateOperationsInput = {
   set?: $Enums.LlmCallType;
 };
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean;
-};
-
 export type LlmCallCreateWithoutCompanyInput = {
   id?: string;
   type: $Enums.LlmCallType;

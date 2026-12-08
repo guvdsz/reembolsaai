@@ -7,7 +7,6 @@ import {
 import { FileInterceptor } from "@nestjs/platform-express";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import { Roles } from "../common/decorators/roles.decorator.js";
-import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
 import { LlmService } from "../llm/llm.service.js";
 import { Role } from "../prisma/generated/enums.js";
 import { StorageService } from "../storage/storage.service.js";

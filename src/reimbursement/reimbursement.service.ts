@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { Problem } from "../common/filters/problem.filter.js";
 import { Prisma } from "../prisma/generated/client.js";
+import { ReimbursementStatus } from "../prisma/generated/enums.js";
 import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
 import type { ReceiptRecommendation } from "../llm/dto/receipt-recommendation.dto.js";
 import { PrismaService } from "../prisma/prisma.service.js";
@@ -68,7 +69,11 @@ export class ReimbursementService {
         throw new Problem("not-found", "Reimbursement not found");
       }
 
-      const updateData: Prisma.ReimbursementUpdateInput = {};
+      const updateData: Prisma.ReimbursementUpdateInput = {
+        processed: true,
+        processedAt: new Date(),
+        status: ReimbursementStatus.PENDING_APPROVAL,
+      };
       const extractedAmount = input.receiptExtraction.totals.total;
       if (reimbursement.amountCents === null && extractedAmount !== null) {
         updateData.amountCents = Math.round(extractedAmount * 100);

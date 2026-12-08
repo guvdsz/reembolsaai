@@ -30,7 +30,6 @@ model User {
 enum ReimbursementStatus {
   SUBMITTED
   PENDING_APPROVAL
-  PROCESSING_FAILED
   APPROVED
   REJECTED
 }
@@ -70,10 +69,12 @@ enum LlmCallType {
 }
 
 model Reimbursement {
-  id         String              @id @default(uuid())
-  companyId  String
-  employeeId String
-  status     ReimbursementStatus @default(SUBMITTED)
+  id          String              @id @default(uuid())
+  companyId   String
+  employeeId  String
+  status      ReimbursementStatus @default(SUBMITTED)
+  processed   Boolean             @default(false)
+  processedAt DateTime?
 
   filePath   String
   fileMime   String

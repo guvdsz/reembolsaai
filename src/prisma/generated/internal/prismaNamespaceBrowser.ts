@@ -105,6 +105,8 @@ export const ReimbursementScalarFieldEnum = {
   companyId: "companyId",
   employeeId: "employeeId",
   status: "status",
+  processed: "processed",
+  processedAt: "processedAt",
   filePath: "filePath",
   fileMime: "fileMime",
   fileSha256: "fileSha256",

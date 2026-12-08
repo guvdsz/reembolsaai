@@ -39,6 +39,8 @@ export type ReimbursementMinAggregateOutputType = {
   companyId: string | null;
   employeeId: string | null;
   status: $Enums.ReimbursementStatus | null;
+  processed: boolean | null;
+  processedAt: Date | null;
   filePath: string | null;
   fileMime: string | null;
   fileSha256: string | null;
@@ -55,6 +57,8 @@ export type ReimbursementMaxAggregateOutputType = {
   companyId: string | null;
   employeeId: string | null;
   status: $Enums.ReimbursementStatus | null;
+  processed: boolean | null;
+  processedAt: Date | null;
   filePath: string | null;
   fileMime: string | null;
   fileSha256: string | null;
@@ -71,6 +75,8 @@ export type ReimbursementCountAggregateOutputType = {
   companyId: number;
   employeeId: number;
   status: number;
+  processed: number;
+  processedAt: number;
   filePath: number;
   fileMime: number;
   fileSha256: number;
@@ -96,6 +102,8 @@ export type ReimbursementMinAggregateInputType = {
   companyId?: true;
   employeeId?: true;
   status?: true;
+  processed?: true;
+  processedAt?: true;
   filePath?: true;
   fileMime?: true;
   fileSha256?: true;
@@ -112,6 +120,8 @@ export type ReimbursementMaxAggregateInputType = {
   companyId?: true;
   employeeId?: true;
   status?: true;
+  processed?: true;
+  processedAt?: true;
   filePath?: true;
   fileMime?: true;
   fileSha256?: true;
@@ -128,6 +138,8 @@ export type ReimbursementCountAggregateInputType = {
   companyId?: true;
   employeeId?: true;
   status?: true;
+  processed?: true;
+  processedAt?: true;
   filePath?: true;
   fileMime?: true;
   fileSha256?: true;
@@ -241,6 +253,8 @@ export type ReimbursementGroupByOutputType = {
   companyId: string;
   employeeId: string;
   status: $Enums.ReimbursementStatus;
+  processed: boolean;
+  processedAt: Date | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -282,6 +296,9 @@ export type ReimbursementWhereInput = {
   status?:
     | Prisma.EnumReimbursementStatusFilter<"Reimbursement">
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFilter<"Reimbursement"> | boolean;
+  processedAt?:
+    Prisma.DateTimeNullableFilter<"Reimbursement"> | Date | string | null;
   filePath?: Prisma.StringFilter<"Reimbursement"> | string;
   fileMime?: Prisma.StringFilter<"Reimbursement"> | string;
   fileSha256?: Prisma.StringFilter<"Reimbursement"> | string;
@@ -311,6 +328,8 @@ export type ReimbursementOrderByWithRelationInput = {
   companyId?: Prisma.SortOrder;
   employeeId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  processed?: Prisma.SortOrder;
+  processedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   filePath?: Prisma.SortOrder;
   fileMime?: Prisma.SortOrder;
   fileSha256?: Prisma.SortOrder;
@@ -339,6 +358,9 @@ export type ReimbursementWhereUniqueInput = Prisma.AtLeast<
     status?:
       | Prisma.EnumReimbursementStatusFilter<"Reimbursement">
       | $Enums.ReimbursementStatus;
+    processed?: Prisma.BoolFilter<"Reimbursement"> | boolean;
+    processedAt?:
+      Prisma.DateTimeNullableFilter<"Reimbursement"> | Date | string | null;
     filePath?: Prisma.StringFilter<"Reimbursement"> | string;
     fileMime?: Prisma.StringFilter<"Reimbursement"> | string;
     fileSha256?: Prisma.StringFilter<"Reimbursement"> | string;
@@ -375,6 +397,8 @@ export type ReimbursementOrderByWithAggregationInput = {
   companyId?: Prisma.SortOrder;
   employeeId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  processed?: Prisma.SortOrder;
+  processedAt?: Prisma.SortOrderInput | Prisma.SortOrder;
   filePath?: Prisma.SortOrder;
   fileMime?: Prisma.SortOrder;
   fileSha256?: Prisma.SortOrder;
@@ -405,6 +429,12 @@ export type ReimbursementScalarWhereWithAggregatesInput = {
   status?:
     | Prisma.EnumReimbursementStatusWithAggregatesFilter<"Reimbursement">
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolWithAggregatesFilter<"Reimbursement"> | boolean;
+  processedAt?:
+    | Prisma.DateTimeNullableWithAggregatesFilter<"Reimbursement">
+    | Date
+    | string
+    | null;
   filePath?: Prisma.StringWithAggregatesFilter<"Reimbursement"> | string;
   fileMime?: Prisma.StringWithAggregatesFilter<"Reimbursement"> | string;
   fileSha256?: Prisma.StringWithAggregatesFilter<"Reimbursement"> | string;
@@ -430,6 +460,8 @@ export type ReimbursementScalarWhereWithAggregatesInput = {
 export type ReimbursementCreateInput = {
   id?: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -451,6 +483,8 @@ export type ReimbursementUncheckedCreateInput = {
   companyId: string;
   employeeId: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -470,6 +504,9 @@ export type ReimbursementUpdateInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -497,6 +534,9 @@ export type ReimbursementUncheckedUpdateInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -520,6 +560,8 @@ export type ReimbursementCreateManyInput = {
   companyId: string;
   employeeId: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -536,6 +578,9 @@ export type ReimbursementUpdateManyMutationInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -558,6 +603,9 @@ export type ReimbursementUncheckedUpdateManyInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -593,6 +641,8 @@ export type ReimbursementCountOrderByAggregateInput = {
   companyId?: Prisma.SortOrder;
   employeeId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  processed?: Prisma.SortOrder;
+  processedAt?: Prisma.SortOrder;
   filePath?: Prisma.SortOrder;
   fileMime?: Prisma.SortOrder;
   fileSha256?: Prisma.SortOrder;
@@ -613,6 +663,8 @@ export type ReimbursementMaxOrderByAggregateInput = {
   companyId?: Prisma.SortOrder;
   employeeId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  processed?: Prisma.SortOrder;
+  processedAt?: Prisma.SortOrder;
   filePath?: Prisma.SortOrder;
   fileMime?: Prisma.SortOrder;
   fileSha256?: Prisma.SortOrder;
@@ -629,6 +681,8 @@ export type ReimbursementMinOrderByAggregateInput = {
   companyId?: Prisma.SortOrder;
   employeeId?: Prisma.SortOrder;
   status?: Prisma.SortOrder;
+  processed?: Prisma.SortOrder;
+  processedAt?: Prisma.SortOrder;
   filePath?: Prisma.SortOrder;
   fileMime?: Prisma.SortOrder;
   fileSha256?: Prisma.SortOrder;
@@ -873,16 +927,20 @@ export type EnumReimbursementStatusFieldUpdateOperationsInput = {
   set?: $Enums.ReimbursementStatus;
 };
 
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean;
+};
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null;
+};
+
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null;
   increment?: number;
   decrement?: number;
   multiply?: number;
   divide?: number;
-};
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null;
 };
 
 export type NullableStringFieldUpdateOperationsInput = {
@@ -978,6 +1036,8 @@ export type ReimbursementUpdateOneRequiredWithoutLlmCallsNestedInput = {
 export type ReimbursementCreateWithoutEmployeeInput = {
   id?: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -997,6 +1057,8 @@ export type ReimbursementUncheckedCreateWithoutEmployeeInput = {
   id?: string;
   companyId: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1068,6 +1130,9 @@ export type ReimbursementScalarWhereInput = {
   status?:
     | Prisma.EnumReimbursementStatusFilter<"Reimbursement">
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFilter<"Reimbursement"> | boolean;
+  processedAt?:
+    Prisma.DateTimeNullableFilter<"Reimbursement"> | Date | string | null;
   filePath?: Prisma.StringFilter<"Reimbursement"> | string;
   fileMime?: Prisma.StringFilter<"Reimbursement"> | string;
   fileSha256?: Prisma.StringFilter<"Reimbursement"> | string;
@@ -1084,6 +1149,8 @@ export type ReimbursementScalarWhereInput = {
 export type ReimbursementCreateWithoutCompanyInput = {
   id?: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1103,6 +1170,8 @@ export type ReimbursementUncheckedCreateWithoutCompanyInput = {
   id?: string;
   employeeId: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1163,6 +1232,8 @@ export type ReimbursementUpdateManyWithWhereWithoutCompanyInput = {
 export type ReimbursementCreateWithoutProposalsInput = {
   id?: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1183,6 +1254,8 @@ export type ReimbursementUncheckedCreateWithoutProposalsInput = {
   companyId: string;
   employeeId: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1229,6 +1302,9 @@ export type ReimbursementUpdateWithoutProposalsInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1255,6 +1331,9 @@ export type ReimbursementUncheckedUpdateWithoutProposalsInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1275,6 +1354,8 @@ export type ReimbursementUncheckedUpdateWithoutProposalsInput = {
 export type ReimbursementCreateWithoutDecisionInput = {
   id?: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1295,6 +1376,8 @@ export type ReimbursementUncheckedCreateWithoutDecisionInput = {
   companyId: string;
   employeeId: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1341,6 +1424,9 @@ export type ReimbursementUpdateWithoutDecisionInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1367,6 +1453,9 @@ export type ReimbursementUncheckedUpdateWithoutDecisionInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1387,6 +1476,8 @@ export type ReimbursementUncheckedUpdateWithoutDecisionInput = {
 export type ReimbursementCreateWithoutLlmCallsInput = {
   id?: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1407,6 +1498,8 @@ export type ReimbursementUncheckedCreateWithoutLlmCallsInput = {
   companyId: string;
   employeeId: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1453,6 +1546,9 @@ export type ReimbursementUpdateWithoutLlmCallsInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1479,6 +1575,9 @@ export type ReimbursementUncheckedUpdateWithoutLlmCallsInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1500,6 +1599,8 @@ export type ReimbursementCreateManyEmployeeInput = {
   id?: string;
   companyId: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1516,6 +1617,9 @@ export type ReimbursementUpdateWithoutEmployeeInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1541,6 +1645,9 @@ export type ReimbursementUncheckedUpdateWithoutEmployeeInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1565,6 +1672,9 @@ export type ReimbursementUncheckedUpdateManyWithoutEmployeeInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1584,6 +1694,8 @@ export type ReimbursementCreateManyCompanyInput = {
   id?: string;
   employeeId: string;
   status?: $Enums.ReimbursementStatus;
+  processed?: boolean;
+  processedAt?: Date | string | null;
   filePath: string;
   fileMime: string;
   fileSha256: string;
@@ -1600,6 +1712,9 @@ export type ReimbursementUpdateWithoutCompanyInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1625,6 +1740,9 @@ export type ReimbursementUncheckedUpdateWithoutCompanyInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1649,6 +1767,9 @@ export type ReimbursementUncheckedUpdateManyWithoutCompanyInput = {
   status?:
     | Prisma.EnumReimbursementStatusFieldUpdateOperationsInput
     | $Enums.ReimbursementStatus;
+  processed?: Prisma.BoolFieldUpdateOperationsInput | boolean;
+  processedAt?:
+    Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null;
   filePath?: Prisma.StringFieldUpdateOperationsInput | string;
   fileMime?: Prisma.StringFieldUpdateOperationsInput | string;
   fileSha256?: Prisma.StringFieldUpdateOperationsInput | string;
@@ -1723,6 +1844,8 @@ export type ReimbursementSelect<
     companyId?: boolean;
     employeeId?: boolean;
     status?: boolean;
+    processed?: boolean;
+    processedAt?: boolean;
     filePath?: boolean;
     fileMime?: boolean;
     fileSha256?: boolean;
@@ -1751,6 +1874,8 @@ export type ReimbursementSelectCreateManyAndReturn<
     companyId?: boolean;
     employeeId?: boolean;
     status?: boolean;
+    processed?: boolean;
+    processedAt?: boolean;
     filePath?: boolean;
     fileMime?: boolean;
     fileSha256?: boolean;
@@ -1775,6 +1900,8 @@ export type ReimbursementSelectUpdateManyAndReturn<
     companyId?: boolean;
     employeeId?: boolean;
     status?: boolean;
+    processed?: boolean;
+    processedAt?: boolean;
     filePath?: boolean;
     fileMime?: boolean;
     fileSha256?: boolean;
@@ -1795,6 +1922,8 @@ export type ReimbursementSelectScalar = {
   companyId?: boolean;
   employeeId?: boolean;
   status?: boolean;
+  processed?: boolean;
+  processedAt?: boolean;
   filePath?: boolean;
   fileMime?: boolean;
   fileSha256?: boolean;
@@ -1814,6 +1943,8 @@ export type ReimbursementOmit<
   | "companyId"
   | "employeeId"
   | "status"
+  | "processed"
+  | "processedAt"
   | "filePath"
   | "fileMime"
   | "fileSha256"
@@ -1869,6 +2000,8 @@ export type $ReimbursementPayload<
       companyId: string;
       employeeId: string;
       status: $Enums.ReimbursementStatus;
+      processed: boolean;
+      processedAt: Date | null;
       filePath: string;
       fileMime: string;
       fileSha256: string;
@@ -2540,6 +2673,8 @@ export interface ReimbursementFieldRefs {
   readonly companyId: Prisma.FieldRef<"Reimbursement", "String">;
   readonly employeeId: Prisma.FieldRef<"Reimbursement", "String">;
   readonly status: Prisma.FieldRef<"Reimbursement", "ReimbursementStatus">;
+  readonly processed: Prisma.FieldRef<"Reimbursement", "Boolean">;
+  readonly processedAt: Prisma.FieldRef<"Reimbursement", "DateTime">;
   readonly filePath: Prisma.FieldRef<"Reimbursement", "String">;
   readonly fileMime: Prisma.FieldRef<"Reimbursement", "String">;
   readonly fileSha256: Prisma.FieldRef<"Reimbursement", "String">;
