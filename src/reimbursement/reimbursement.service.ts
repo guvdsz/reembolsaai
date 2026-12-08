@@ -128,11 +128,23 @@ export class ReimbursementService {
     return this.prisma.$transaction(async (transaction) => {
       const reimbursement = await transaction.reimbursement.findUnique({
         where: { id: input.reimbursementId },
-        select: { status: true },
+        select: { status: true, companyId: true },
       });
 
       if (!reimbursement) {
         throw new Problem("not-found", "Reimbursement not found");
+      }
+
+      const manager = await transaction.user.findUnique({
+        where: { id: input.managerId },
+        select: { companyId: true },
+      });
+
+      if (!manager || manager.companyId !== reimbursement.companyId) {
+        throw new Problem(
+          "forbidden",
+          "Manager does not belong to the reimbursement company",
+        );
       }
 
       if (reimbursement.status !== ReimbursementStatus.PENDING_APPROVAL) {

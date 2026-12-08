@@ -2,11 +2,15 @@ import { Test, TestingModule } from "@nestjs/testing";
 import { ReimbursementStatus } from "../prisma/generated/enums.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
+import { Problem } from "../common/filters/problem.filter.js";
 import { ReimbursementService } from "./reimbursement.service.js";
 
 describe("ReimbursementService", () => {
   let service: ReimbursementService;
   const transaction = {
+    user: {
+      findUnique: vi.fn(),
+    },
     reimbursement: {
       findUnique: vi.fn(),
       findUniqueOrThrow: vi.fn(),
@@ -35,6 +39,10 @@ describe("ReimbursementService", () => {
       cnpj: null,
       category: null,
       status: ReimbursementStatus.PENDING_APPROVAL,
+      companyId: "company-id",
+    });
+    transaction.user.findUnique.mockResolvedValue({
+      companyId: "company-id",
     });
     transaction.reimbursement.findUniqueOrThrow.mockResolvedValue({});
     transaction.reimbursement.updateMany.mockResolvedValue({ count: 1 });
@@ -105,4 +113,23 @@ describe("ReimbursementService", () => {
       });
     },
   );
+
+  it("forbids a manager from a different company", async () => {
+    transaction.user.findUnique.mockResolvedValue({
+      companyId: "different-company-id",
+    });
+
+    await expect(
+      service.createDecision({
+        reimbursementId: "reimbursement-id",
+        managerId: "manager-id",
+        decision: "APPROVED",
+      }),
+    ).rejects.toMatchObject<Partial<Problem>>({
+      code: "forbidden",
+    });
+
+    expect(transaction.reimbursement.updateMany).not.toHaveBeenCalled();
+    expect(transaction.decision.create).not.toHaveBeenCalled();
+  });
 });

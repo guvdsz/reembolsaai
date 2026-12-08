@@ -31,7 +31,7 @@ export class ReimbursementController {
     private readonly reimbursementService: ReimbursementService,
   ) {}
 
-  @Roles([Role.MANAGER])
+  @Roles([Role.EMPLOYEE])
   @Post()
   @UseInterceptors(
     FileInterceptor("file", {
