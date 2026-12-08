@@ -83,12 +83,26 @@ describe("ReimbursementService", () => {
     ReimbursementStatus.EXTRACTION_ERROR,
     ReimbursementStatus.RECOMMENDATION_ERROR,
   ])("sets a failed AI processing status to %s", async (status) => {
-    await service.markProcessingError("reimbursement-id", status);
+    await service.markProcessingError(
+      "reimbursement-id",
+      ReimbursementStatus.SUBMITTED,
+      status,
+    );
 
     expect(prisma.reimbursement.update).toHaveBeenCalledWith({
       where: { id: "reimbursement-id" },
       data: { status },
     });
+  });
+
+  it("does not query when the reimbursement already has the target status", async () => {
+    await service.markProcessingError(
+      "reimbursement-id",
+      ReimbursementStatus.EXTRACTION_ERROR,
+      ReimbursementStatus.EXTRACTION_ERROR,
+    );
+
+    expect(prisma.reimbursement.update).not.toHaveBeenCalled();
   });
 
   it("marks the reimbursement processed and sends it for approval", async () => {

@@ -26,16 +26,13 @@ describe("BudgetService", () => {
     ]);
 
     const module: TestingModule = await Test.createTestingModule({
-      providers: [
-        BudgetService,
-        { provide: PrismaService, useValue: prisma },
-      ],
+      providers: [BudgetService, { provide: PrismaService, useValue: prisma }],
     }).compile();
 
     service = module.get<BudgetService>(BudgetService);
   });
 
-  it("calculates whether the receipt exceeds each category's company limit", async () => {
+  it("returns the company's category limits for the receipt context", async () => {
     const context = await service.getReceiptBudgetContext("company-id", 7500);
 
     expect(prisma.budget.findMany).toHaveBeenCalledWith(
@@ -48,29 +45,13 @@ describe("BudgetService", () => {
           categoryCode: "MEALS",
           maxAmountCents: 5000,
           allowExceed: false,
-          exceedsLimit: true,
         },
         {
           categoryCode: "TRANSPORT",
           maxAmountCents: 10000,
           allowExceed: true,
-          exceedsLimit: false,
         },
       ],
     });
-  });
-
-  it("leaves the limit check unknown when the receipt amount is missing", async () => {
-    const context = await service.getReceiptBudgetContext("company-id", null);
-
-    expect(
-      context.categoryBudgets.map((budget) => budget.exceedsLimit),
-    ).toEqual([null, null]);
-  });
-
-  it("does not mark a receipt at the maximum as exceeding the limit", async () => {
-    const context = await service.getReceiptBudgetContext("company-id", 5000);
-
-    expect(context.categoryBudgets[0]?.exceedsLimit).toBe(false);
   });
 });

@@ -27,10 +27,6 @@ export class BudgetService {
         categoryCode: budget.category.code,
         maxAmountCents: budget.maxAmountCents,
         allowExceed: budget.allowExceed,
-        exceedsLimit:
-          receiptAmountCents === null
-            ? null
-            : receiptAmountCents > budget.maxAmountCents,
       })),
     };
   }

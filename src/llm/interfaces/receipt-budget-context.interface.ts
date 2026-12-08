@@ -4,6 +4,5 @@ export interface ReceiptBudgetContext {
     categoryCode: string;
     maxAmountCents: number;
     allowExceed: boolean;
-    exceedsLimit: boolean | null;
   }>;
 }

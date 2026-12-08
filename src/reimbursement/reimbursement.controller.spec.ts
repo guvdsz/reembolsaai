@@ -41,6 +41,7 @@ describe("ReimbursementController", () => {
     reimbursementService.createReimbursement.mockResolvedValue({
       id: "reimbursement-id",
       companyId: "company-id",
+      status: ReimbursementStatus.SUBMITTED,
     });
     reimbursementService.markProcessingError.mockResolvedValue(undefined);
     budgetService.getReceiptBudgetContext.mockResolvedValue({
@@ -76,6 +77,7 @@ describe("ReimbursementController", () => {
 
     expect(reimbursementService.markProcessingError).toHaveBeenCalledWith(
       "reimbursement-id",
+      ReimbursementStatus.SUBMITTED,
       ReimbursementStatus.EXTRACTION_ERROR,
     );
     expect(llmService.recommendReceipt).not.toHaveBeenCalled();
@@ -91,6 +93,7 @@ describe("ReimbursementController", () => {
 
     expect(reimbursementService.markProcessingError).toHaveBeenCalledWith(
       "reimbursement-id",
+      ReimbursementStatus.SUBMITTED,
       ReimbursementStatus.RECOMMENDATION_ERROR,
     );
     expect(reimbursementService.applyReceiptAnalysis).not.toHaveBeenCalled();

@@ -116,6 +116,16 @@ export class LlmService {
     const startedAt = performance.now();
     let usage: LanguageModelUsage | undefined;
     let success = false;
+    const missingReviewFields: string[] = [];
+    if (!receiptExtraction.recipient?.taxId?.trim()) {
+      missingReviewFields.push("recipient CPF/CNPJ");
+    }
+    if (receiptExtraction.totals.total === null) {
+      missingReviewFields.push("total amount");
+    }
+    if (!receiptExtraction.document.issuedAt?.trim()) {
+      missingReviewFields.push("issue date");
+    }
 
     try {
       const result = await generateText({
@@ -132,8 +142,28 @@ export class LlmService {
       });
       usage = result.usage;
       success = true;
+      const exceededBudget = budgetContext.categoryBudgets.find(
+        (budget) =>
+          budget.categoryCode === result.output.category &&
+          budgetContext.receiptAmountCents !== null &&
+          budgetContext.receiptAmountCents > budget.maxAmountCents &&
+          !budget.allowExceed,
+      );
+      const mustReview = missingReviewFields.length > 0;
+
       return {
         ...result.output,
+        recommendation:
+          exceededBudget !== undefined
+            ? "REJECT"
+            : mustReview
+              ? "REVIEW"
+              : result.output.recommendation,
+        reason: exceededBudget
+          ? `The ${exceededBudget.categoryCode} receipt exceeds the category limit of ${exceededBudget.maxAmountCents} cents, and exceeding it is not allowed.`
+          : mustReview
+            ? `Review required because the receipt is missing ${missingReviewFields.join(", ")}.`
+            : result.output.reason,
         model: RECEIPT_EXTRACTION_MODEL_ID,
       };
     } catch (error) {

@@ -16,10 +16,15 @@ export class ReimbursementService {
 
   async markProcessingError(
     reimbursementId: string,
+    currentStatus: ReimbursementStatus,
     status:
       | typeof ReimbursementStatus.EXTRACTION_ERROR
       | typeof ReimbursementStatus.RECOMMENDATION_ERROR,
   ) {
+    if (currentStatus === status) {
+      return;
+    }
+
     await this.prisma.reimbursement.update({
       where: { id: reimbursementId },
       data: { status },
