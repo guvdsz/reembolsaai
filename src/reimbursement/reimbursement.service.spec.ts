@@ -1,8 +1,7 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { ReimbursementStatus } from "../prisma/generated/enums.js";
+import { ReimbursementStatus, Role } from "../prisma/generated/enums.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
-import { Problem } from "../common/filters/problem.filter.js";
 import { ReimbursementService } from "./reimbursement.service.js";
 
 describe("ReimbursementService", () => {
@@ -25,6 +24,13 @@ describe("ReimbursementService", () => {
     },
   };
   const prisma = {
+    user: {
+      findUnique: vi.fn(),
+    },
+    reimbursement: {
+      findMany: vi.fn(),
+      count: vi.fn(),
+    },
     $transaction: vi.fn(
       async (callback: (tx: typeof transaction) => Promise<unknown>) =>
         callback(transaction),
@@ -33,6 +39,12 @@ describe("ReimbursementService", () => {
 
   beforeEach(async () => {
     vi.clearAllMocks();
+    prisma.user.findUnique.mockResolvedValue({
+      role: Role.MANAGER,
+      companyId: "company-id",
+    });
+    prisma.reimbursement.findMany.mockResolvedValue([]);
+    prisma.reimbursement.count.mockResolvedValue(0);
     transaction.reimbursement.findUnique.mockResolvedValue({
       amountCents: null,
       receiptDate: null,
@@ -114,6 +126,46 @@ describe("ReimbursementService", () => {
     },
   );
 
+  it("lists reimbursements for a manager with offset pagination", async () => {
+    prisma.reimbursement.findMany.mockResolvedValue([
+      {
+        id: "reimbursement-id",
+        companyId: "company-id",
+        employeeId: "employee-id",
+        status: ReimbursementStatus.PENDING_APPROVAL,
+        decision: { id: "decision-id" },
+        proposals: [{ id: "proposal-id" }],
+      },
+    ]);
+    prisma.reimbursement.count.mockResolvedValue(1);
+
+    const result = await service.getReimbursements({
+      userId: "manager-id",
+      offset: 10,
+      limit: 5,
+    });
+
+    expect(prisma.reimbursement.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { companyId: "company-id" },
+        skip: 10,
+        take: 5,
+      }),
+    );
+    expect(result).toMatchObject({
+      items: [
+        {
+          id: "reimbursement-id",
+          decisions: [{ id: "decision-id" }],
+          proposals: [{ id: "proposal-id" }],
+        },
+      ],
+      total: 1,
+      page: 10,
+      size: 5,
+    });
+  });
+
   it("forbids a manager from a different company", async () => {
     transaction.user.findUnique.mockResolvedValue({
       companyId: "different-company-id",
@@ -125,7 +177,7 @@ describe("ReimbursementService", () => {
         managerId: "manager-id",
         decision: "APPROVED",
       }),
-    ).rejects.toMatchObject<Partial<Problem>>({
+    ).rejects.toMatchObject({
       code: "forbidden",
     });
 

@@ -1,8 +1,10 @@
 import {
   Body,
   Controller,
+  Get,
   Param,
   Post,
+  Query,
   UploadedFile,
   UseInterceptors,
 } from "@nestjs/common";
@@ -17,6 +19,10 @@ import {
   type CreateDecisionDto,
 } from "./dto/create-decision.dto.js";
 import {
+  getReimbursementsQuerySchema,
+  type GetReimbursementsQuery,
+} from "./dto/get-reimbursements.dto.js";
+import {
   RECEIPT_FILE_MAX_BYTES,
   receiptFilePipe,
 } from "./pipes/receipt-file.pipe.js";
@@ -30,6 +36,19 @@ export class ReimbursementController {
     private readonly storageService: StorageService,
     private readonly reimbursementService: ReimbursementService,
   ) {}
+
+  @Get()
+  getReimbursements(
+    @CurrentUser("id") userId: string,
+    @Query({ schema: getReimbursementsQuerySchema })
+    query: GetReimbursementsQuery,
+  ) {
+    return this.reimbursementService.getReimbursements({
+      userId,
+      offset: query.offset,
+      limit: query.limit,
+    });
+  }
 
   @Roles([Role.EMPLOYEE])
   @Post()

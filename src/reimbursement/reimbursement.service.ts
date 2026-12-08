@@ -8,10 +8,63 @@ import {
 import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
 import type { ReceiptRecommendation } from "../llm/dto/receipt-recommendation.dto.js";
 import { PrismaService } from "../prisma/prisma.service.js";
+import { Role } from "../prisma/generated/enums.js";
 
 @Injectable()
 export class ReimbursementService {
   constructor(private readonly prisma: PrismaService) {}
+
+  async getReimbursements(input: {
+    userId: string;
+    offset: number;
+    limit: number;
+  }) {
+    const user = await this.prisma.user.findUnique({
+      where: { id: input.userId },
+      select: { role: true, companyId: true },
+    });
+
+    if (!user) {
+      throw new Problem("unauthenticated", "User not found");
+    }
+
+    const where =
+      user.role === Role.MANAGER
+        ? { companyId: user.companyId }
+        : { companyId: user.companyId, employeeId: input.userId };
+
+    const [reimbursements, total] = await Promise.all([
+      this.prisma.reimbursement.findMany({
+        where,
+        skip: input.offset,
+        take: input.limit,
+        orderBy: { createdAt: "desc" },
+        include: {
+          decision: {
+            select: { id: true },
+          },
+          proposals: {
+            select: { id: true },
+          },
+        },
+      }),
+      this.prisma.reimbursement.count({ where }),
+    ]);
+
+    return {
+      items: reimbursements.map((reimbursement) => {
+        const { decision, proposals, ...item } = reimbursement;
+        return {
+          ...item,
+          decisions: decision ? [{ id: decision.id }] : [],
+          proposals: proposals.map((proposal) => ({ id: proposal.id })),
+        };
+      }),
+      total,
+      page: input.offset,
+      size: input.limit,
+    };
+  }
 
   async createReimbursement(input: {
     employeeId: string;
