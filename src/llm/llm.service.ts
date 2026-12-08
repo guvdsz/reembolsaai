@@ -18,6 +18,7 @@ import {
   type ReceiptExtraction,
 } from "./dto/receipt-extraction.dto.js";
 import type { ExtractReceiptInput } from "./interfaces/extract-receipt-input.interface.js";
+import type { ReceiptBudgetContext } from "./interfaces/receipt-budget-context.interface.js";
 import type { RecordLlmCallInput } from "./interfaces/record-llm-call-input.interface.js";
 import {
   RECEIPT_EXTRACTION_MODEL,
@@ -103,10 +104,12 @@ export class LlmService {
 
   async recommendReceipt({
     receiptExtraction,
+    budgetContext,
     companyId,
     reimbursementId,
   }: {
     receiptExtraction: ReceiptExtraction;
+    budgetContext: ReceiptBudgetContext;
     companyId: string;
     reimbursementId: string;
   }): Promise<ReceiptRecommendation> {
@@ -123,7 +126,7 @@ export class LlmService {
           { role: "system", content: RECEIPT_RECOMMENDATION_PROMPT },
           {
             role: "user",
-            content: JSON.stringify(receiptExtraction),
+            content: JSON.stringify({ receiptExtraction, budgetContext }),
           },
         ],
       });

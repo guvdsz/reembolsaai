@@ -26,6 +26,7 @@ import {
   RECEIPT_FILE_MAX_BYTES,
   receiptFilePipe,
 } from "./pipes/receipt-file.pipe.js";
+import { BudgetService } from "./budget.service.js";
 import { ReimbursementService } from "./reimbursement.service.js";
 import { Reimbursement } from "../prisma/generated/client.js";
 import { createHash } from "crypto";
@@ -36,6 +37,7 @@ export class ReimbursementController {
     private readonly llmService: LlmService,
     private readonly storageService: StorageService,
     private readonly reimbursementService: ReimbursementService,
+    private readonly budgetService: BudgetService,
   ) {}
 
   @Get()
@@ -87,8 +89,18 @@ export class ReimbursementController {
       reimbursementId: reimbursement.id,
     });
 
+    const receiptAmountCents =
+      receiptExtraction.totals.total === null
+        ? null
+        : Math.round(receiptExtraction.totals.total * 100);
+    const budgetContext = await this.budgetService.getReceiptBudgetContext(
+      reimbursement.companyId,
+      receiptAmountCents,
+    );
+
     const decision = await this.llmService.recommendReceipt({
       receiptExtraction,
+      budgetContext,
       companyId: reimbursement.companyId,
       reimbursementId: reimbursement.id,
     });
