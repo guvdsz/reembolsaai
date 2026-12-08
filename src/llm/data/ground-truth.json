@@ -93,12 +93,9 @@
       }
     ],
     "expected": {
-      "amountCents": 6314,
-      "receiptDate": "2026-03-04T12:47:19-03:00",
-      "cnpj": "31840276000101",
-      "category": "MEALS",
-      "isValid": true,
-      "rejectionReasons": []
+      "recommendation": "APPROVE",
+      "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+      "category": "MEALS"
     }
   },
   {
@@ -169,12 +166,9 @@
       }
     ],
     "expected": {
-      "amountCents": 23039,
-      "receiptDate": "2026-03-11T08:15:42-03:00",
-      "cnpj": "46291735000112",
-      "category": "TRANSPORT",
-      "isValid": true,
-      "rejectionReasons": []
+      "recommendation": "APPROVE",
+      "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+      "category": "TRANSPORT"
     }
   },
   {
@@ -258,12 +252,9 @@
       }
     ],
     "expected": {
-      "amountCents": 128370,
-      "receiptDate": "2026-03-13T11:02:08-03:00",
-      "cnpj": "53028417000129",
-      "category": "LODGING",
-      "isValid": true,
-      "rejectionReasons": []
+      "recommendation": "APPROVE",
+      "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+      "category": "LODGING"
     }
   },
   {
@@ -373,12 +364,9 @@
       }
     ],
     "expected": {
-      "amountCents": 87507,
-      "receiptDate": "2026-03-18T15:33:27-03:00",
-      "cnpj": "19573048000117",
-      "category": "SUPPLIES",
-      "isValid": true,
-      "rejectionReasons": []
+      "recommendation": "APPROVE",
+      "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+      "category": "SUPPLIES"
     }
   },
   {
@@ -446,12 +434,9 @@
       }
     ],
     "expected": {
-      "amountCents": 11400,
-      "receiptDate": "2026-03-20T19:41:55-03:00",
-      "cnpj": "60713829000163",
-      "category": "TRANSPORT",
-      "isValid": true,
-      "rejectionReasons": []
+      "recommendation": "APPROVE",
+      "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+      "category": "TRANSPORT"
     }
   },
   {
@@ -579,12 +564,9 @@
       }
     ],
     "expected": {
-      "amountCents": 66429,
-      "receiptDate": "2026-04-02T20:26:03-03:00",
-      "cnpj": "28465913000100",
-      "category": "MEALS",
-      "isValid": true,
-      "rejectionReasons": []
+      "recommendation": "APPROVE",
+      "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+      "category": "MEALS"
     }
   },
   {
@@ -678,12 +660,9 @@
       }
     ],
     "expected": {
-      "amountCents": 4257,
-      "receiptDate": "2026-04-07T07:58:31-03:00",
-      "cnpj": "74190625000108",
-      "category": "MEALS",
-      "isValid": true,
-      "rejectionReasons": []
+      "recommendation": "APPROVE",
+      "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+      "category": "MEALS"
     }
   },
   {
@@ -754,12 +733,9 @@
       }
     ],
     "expected": {
-      "amountCents": 130500,
-      "receiptDate": "2026-04-15",
-      "cnpj": "85301746000198",
-      "category": "OTHER",
-      "isValid": true,
-      "rejectionReasons": []
+      "recommendation": "APPROVE",
+      "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+      "category": "OTHER"
     }
   },
   {
@@ -856,12 +832,9 @@
       }
     ],
     "expected": {
-      "amountCents": 50660,
-      "receiptDate": "2026-04-22T14:05:16-03:00",
-      "cnpj": "92638517000129",
-      "category": "SUPPLIES",
-      "isValid": true,
-      "rejectionReasons": []
+      "recommendation": "APPROVE",
+      "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+      "category": "SUPPLIES"
     }
   },
   {
@@ -958,12 +931,9 @@
       }
     ],
     "expected": {
-      "amountCents": 87850,
-      "receiptDate": "2026-05-06T10:30:00-03:00",
-      "cnpj": "38952064000165",
-      "category": "LODGING",
-      "isValid": true,
-      "rejectionReasons": []
+      "recommendation": "APPROVE",
+      "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+      "category": "LODGING"
     }
   },
   {
@@ -1038,12 +1008,9 @@
     },
     "payments": [],
     "expected": {
-      "amountCents": 6919,
-      "receiptDate": "2026-05-12T13:22:40-03:00",
-      "cnpj": "57391028000114",
-      "category": "MEALS",
-      "isValid": false,
-      "rejectionReasons": ["NON_FISCAL_DOCUMENT"]
+      "recommendation": "REJECT",
+      "reason": "The document is non-fiscal, so it cannot be approved.",
+      "category": "MEALS"
     }
   },
   {
@@ -1097,12 +1064,9 @@
       }
     ],
     "expected": {
-      "amountCents": 4750,
-      "receiptDate": "2026-05-14T21:07:55-03:00",
-      "cnpj": "64820391000173",
-      "category": "TRANSPORT",
-      "isValid": false,
-      "rejectionReasons": ["PAYMENT_SLIP_ONLY"]
+      "recommendation": "REVIEW",
+      "reason": "The file is only a card payment slip and does not establish a fiscal receipt.",
+      "category": "TRANSPORT"
     }
   },
   {
@@ -1183,12 +1147,9 @@
       }
     ],
     "expected": {
-      "amountCents": 3590,
-      "receiptDate": "2026-05-19T12:10:03-03:00",
-      "cnpj": "70518246000165",
-      "category": "MEALS",
-      "isValid": false,
-      "rejectionReasons": ["INVALID_CNPJ"]
+      "recommendation": "REVIEW",
+      "reason": "The issuer CNPJ is invalid or inconsistent.",
+      "category": "MEALS"
     }
   },
   {
@@ -1272,12 +1233,9 @@
       }
     ],
     "expected": {
-      "amountCents": 32430,
-      "receiptDate": "2026-05-21T16:48:29-03:00",
-      "cnpj": "81736425000165",
-      "category": "SUPPLIES",
-      "isValid": false,
-      "rejectionReasons": ["TOTAL_MISMATCH"]
+      "recommendation": "REVIEW",
+      "reason": "The total shown is inconsistent with the receipt totals.",
+      "category": "SUPPLIES"
     }
   },
   {
@@ -1348,12 +1306,9 @@
       }
     ],
     "expected": {
-      "amountCents": 17709,
-      "receiptDate": "2026-05-27T18:35:11-03:00",
-      "cnpj": "29467581000158",
-      "category": "TRANSPORT",
-      "isValid": false,
-      "rejectionReasons": ["INVALID_ACCESS_KEY"]
+      "recommendation": "REVIEW",
+      "reason": "The access key is invalid, so the document's consistency is uncertain.",
+      "category": "TRANSPORT"
     }
   }
 ]
