@@ -40,6 +40,7 @@ describe("ReimbursementService", () => {
       update: vi.fn(),
       count: vi.fn(),
     },
+    $queryRaw: vi.fn(),
     $transaction: vi.fn(
       async (callback: (tx: typeof transaction) => Promise<unknown>) =>
         callback(transaction),
@@ -66,6 +67,7 @@ describe("ReimbursementService", () => {
     prisma.reimbursement.findFirst.mockResolvedValue(null);
     prisma.reimbursement.update.mockResolvedValue({});
     prisma.reimbursement.count.mockResolvedValue(0);
+    prisma.$queryRaw.mockResolvedValue([]);
     llmService.extractReceipt.mockResolvedValue({
       totals: { total: null },
       document: { issuedAt: null },
@@ -229,6 +231,95 @@ describe("ReimbursementService", () => {
       data: { status: ReimbursementStatus.RECOMMENDATION_ERROR },
     });
   });
+
+  it("rejects a matching receipt before asking the AI for a recommendation", async () => {
+    const receiptExtraction = {
+      totals: { total: 123.45 },
+      document: { issuedAt: "2026-03-04T12:47:19-03:00" },
+      issuer: { cnpj: "31.840.276/0001-01" },
+    } as ReceiptExtraction;
+    llmService.extractReceipt.mockResolvedValue(receiptExtraction);
+    prisma.$queryRaw.mockResolvedValue([{ id: "existing-reimbursement-id" }]);
+
+    await service.processReceipt(
+      { id: "reimbursement-id", companyId: "company-id" },
+      {
+        data: Buffer.from("receipt"),
+        mediaType: "image/jpeg",
+        filename: "receipt.jpg",
+      },
+    );
+
+    expect(llmService.recommendReceipt).not.toHaveBeenCalled();
+    expect(transaction.aiProposal.create).toHaveBeenCalledWith({
+      data: {
+        reimbursementId: "reimbursement-id",
+        recommendation: "REJECT",
+        reason:
+          "Automatic rejection: a reimbursement from this company already exists with the same issuer CNPJ, issue date, and total amount.",
+        model: "duplicate-check",
+      },
+    });
+  });
+
+  it("uses the AI recommendation when no duplicate receipt is found", async () => {
+    llmService.extractReceipt.mockResolvedValue({
+      totals: { total: 123.45 },
+      document: { issuedAt: "2026-03-04T12:47:19-03:00" },
+      issuer: { cnpj: "31.840.276/0001-01" },
+    } as ReceiptExtraction);
+
+    await service.processReceipt(
+      { id: "reimbursement-id", companyId: "company-id" },
+      {
+        data: Buffer.from("receipt"),
+        mediaType: "image/jpeg",
+        filename: "receipt.jpg",
+      },
+    );
+
+    expect(prisma.$queryRaw).toHaveBeenCalledOnce();
+    expect(llmService.recommendReceipt).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    ["CNPJ", { cnpj: null }],
+    ["issue date", { issuedAt: null }],
+    ["total amount", { total: null }],
+  ])(
+    "skips duplicate detection when the receipt is missing its %s",
+    async (_missingField, missingValue) => {
+      const receiptExtraction = {
+        totals: { total: 123.45 },
+        document: { issuedAt: "2026-03-04T12:47:19-03:00" },
+        issuer: { cnpj: "31.840.276/0001-01" },
+      } as ReceiptExtraction;
+
+      if ("cnpj" in missingValue) {
+        receiptExtraction.issuer.cnpj = missingValue.cnpj;
+      }
+      if ("issuedAt" in missingValue) {
+        receiptExtraction.document.issuedAt = missingValue.issuedAt;
+      }
+      if ("total" in missingValue) {
+        receiptExtraction.totals.total = missingValue.total;
+      }
+
+      llmService.extractReceipt.mockResolvedValue(receiptExtraction);
+
+      await service.processReceipt(
+        { id: "reimbursement-id", companyId: "company-id" },
+        {
+          data: Buffer.from("receipt"),
+          mediaType: "image/jpeg",
+          filename: "receipt.jpg",
+        },
+      );
+
+      expect(prisma.$queryRaw).not.toHaveBeenCalled();
+      expect(llmService.recommendReceipt).toHaveBeenCalledOnce();
+    },
+  );
 
   it("marks the reimbursement processed and sends it for approval", async () => {
     await service.applyReceiptAnalysis({

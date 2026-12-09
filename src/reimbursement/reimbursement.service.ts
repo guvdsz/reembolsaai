@@ -14,6 +14,10 @@ import { Role } from "../prisma/generated/enums.js";
 import { BudgetService } from "./budget.service.js";
 import type { Reimbursement } from "../prisma/generated/client.js";
 
+type ReceiptAnalysisDecision = Omit<ReceiptRecommendation, "category"> & {
+  category?: ReceiptRecommendation["category"];
+};
+
 @Injectable()
 export class ReimbursementService {
   constructor(
@@ -146,6 +150,25 @@ export class ReimbursementService {
     }
 
     try {
+      if (
+        await this.hasDuplicateReceipt({
+          reimbursementId: reimbursement.id,
+          companyId: reimbursement.companyId,
+          receiptExtraction,
+        })
+      ) {
+        return await this.applyReceiptAnalysis({
+          reimbursementId: reimbursement.id,
+          receiptExtraction,
+          decision: {
+            recommendation: "REJECT",
+            reason:
+              "Automatic rejection: a reimbursement from this company already exists with the same issuer CNPJ, issue date, and total amount.",
+            model: "duplicate-check",
+          },
+        });
+      }
+
       const receiptAmountCents =
         receiptExtraction.totals.total === null
           ? null
@@ -173,6 +196,82 @@ export class ReimbursementService {
       );
       throw error;
     }
+  }
+
+  private async hasDuplicateReceipt(input: {
+    reimbursementId: string;
+    companyId: string;
+    receiptExtraction: ReceiptExtraction;
+  }) {
+    const issuerCnpj = input.receiptExtraction.issuer.cnpj?.trim();
+    const issuedAt = input.receiptExtraction.document.issuedAt?.trim();
+    const total = input.receiptExtraction.totals.total;
+
+    if (!issuerCnpj || !issuedAt || total === null || !Number.isFinite(total)) {
+      return false;
+    }
+
+    const cnpj = issuerCnpj.replace(/\D/g, "");
+    const receiptDateRange = this.getReceiptDateRange(issuedAt);
+    if (!cnpj || !receiptDateRange) {
+      return false;
+    }
+
+    const existing = await this.prisma.$queryRaw<Array<{ id: string }>>(
+      Prisma.sql`
+        SELECT id
+        FROM "Reimbursement"
+        WHERE "companyId" = ${input.companyId}
+          AND id <> ${input.reimbursementId}
+          AND "amountCents" = ${Math.round(total * 100)}
+          AND "receiptDate" >= ${receiptDateRange.start}
+          AND "receiptDate" < ${receiptDateRange.end}
+          AND regexp_replace(cnpj, '[^0-9]', '', 'g') = ${cnpj}
+        LIMIT 1
+      `,
+    );
+
+    return existing.length > 0;
+  }
+
+  private getReceiptDateRange(issuedAt: string) {
+    const datePart = /^(\d{4})-(\d{2})-(\d{2})/.exec(issuedAt);
+    if (!datePart || Number.isNaN(new Date(issuedAt).getTime())) {
+      return null;
+    }
+
+    const [, year, month, day] = datePart;
+    const yearNumber = Number(year);
+    const monthNumber = Number(month);
+    const dayNumber = Number(day);
+    const localDateStart = Date.UTC(yearNumber, monthNumber - 1, dayNumber);
+    const parsedDate = new Date(localDateStart);
+    if (
+      parsedDate.getUTCFullYear() !== yearNumber ||
+      parsedDate.getUTCMonth() !== monthNumber - 1 ||
+      parsedDate.getUTCDate() !== dayNumber
+    ) {
+      return null;
+    }
+
+    const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(issuedAt);
+    const timezone = dateOnly
+      ? null
+      : /(Z|([+-])(\d{2}):?(\d{2}))$/i.exec(issuedAt);
+    const timezoneOffsetMinutes = timezone
+      ? timezone[1].toUpperCase() === "Z"
+        ? 0
+        : (timezone[2] === "+" ? 1 : -1) *
+          (Number(timezone[3]) * 60 + Number(timezone[4]))
+      : dateOnly
+        ? 0
+        : -180;
+    const offsetMs = timezoneOffsetMinutes * 60_000;
+
+    return {
+      start: new Date(localDateStart - offsetMs),
+      end: new Date(localDateStart + 86_400_000 - offsetMs),
+    };
   }
 
   async getReimbursements(input: {
@@ -295,7 +394,7 @@ export class ReimbursementService {
   async applyReceiptAnalysis(input: {
     reimbursementId: string;
     receiptExtraction: ReceiptExtraction;
-    decision: ReceiptRecommendation;
+    decision: ReceiptAnalysisDecision;
   }) {
     return this.prisma.$transaction(async (transaction) => {
       const reimbursement = await transaction.reimbursement.findUnique({
@@ -337,7 +436,7 @@ export class ReimbursementService {
         updateData.cnpj = issuerCnpj;
       }
 
-      if (reimbursement.categoryId === null) {
+      if (reimbursement.categoryId === null && input.decision.category) {
         const category = await transaction.reimbursementCategory.findUnique({
           where: { code: input.decision.category },
           select: { id: true },
