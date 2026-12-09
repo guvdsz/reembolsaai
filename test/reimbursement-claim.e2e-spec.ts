@@ -216,7 +216,7 @@ describeWithTestDatabase("ReimbursementService database integration", () => {
         where: { reimbursementId: submitted.id },
       });
       expect(proposal).toMatchObject({
-        recommendation: "REJECT",
+        recommendation: "REVIEW",
         reason: expect.stringContaining(original.id),
         model: "duplicate-check",
       });

@@ -232,7 +232,7 @@ describe("ReimbursementService", () => {
     });
   });
 
-  it("rejects a matching receipt before asking the AI for a recommendation", async () => {
+  it("marks a matching receipt for review before asking the AI for a recommendation", async () => {
     const receiptExtraction = {
       totals: { total: 123.45 },
       document: { issuedAt: "2026-03-04T12:47:19-03:00" },
@@ -259,9 +259,9 @@ describe("ReimbursementService", () => {
     expect(transaction.aiProposal.create).toHaveBeenCalledWith({
       data: {
         reimbursementId: "reimbursement-id",
-        recommendation: "REJECT",
+        recommendation: "REVIEW",
         reason:
-          "Automatic rejection: possible duplicate of reimbursement existing-reimbursement-id with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.",
+          "Possible duplicate of reimbursement existing-reimbursement-id with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.",
         model: "duplicate-check",
       },
     });
