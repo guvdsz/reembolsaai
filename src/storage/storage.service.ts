@@ -68,6 +68,26 @@ export class StorageService {
     return data.signedUrl;
   }
 
+  async downloadFile(path: string): Promise<Buffer> {
+    const { data, error } = await this.supabase.storage
+      .from(this.bucket)
+      .download(path);
+
+    if (error) {
+      throw new InternalServerErrorException(
+        `Falha ao baixar arquivo: ${error.message}`,
+      );
+    }
+
+    if (!data) {
+      throw new InternalServerErrorException(
+        "Falha ao baixar arquivo: arquivo não encontrado",
+      );
+    }
+
+    return Buffer.from(await data.arrayBuffer());
+  }
+
   async remove(paths: string[]) {
     const { error } = await this.supabase.storage
       .from(this.bucket)

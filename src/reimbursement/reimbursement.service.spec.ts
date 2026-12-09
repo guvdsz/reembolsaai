@@ -179,7 +179,7 @@ describe("ReimbursementService", () => {
     },
   );
 
-  it("lists reimbursements for a manager with offset pagination", async () => {
+  it("lists reimbursements for a manager with page pagination", async () => {
     prisma.reimbursement.findMany.mockResolvedValue([
       {
         id: "reimbursement-id",
@@ -194,8 +194,8 @@ describe("ReimbursementService", () => {
 
     const result = await service.getReimbursements({
       userId: "manager-id",
-      offset: 10,
-      limit: 5,
+      page: 3,
+      pageSize: 5,
     });
 
     expect(prisma.reimbursement.findMany).toHaveBeenCalledWith(
@@ -214,8 +214,8 @@ describe("ReimbursementService", () => {
         },
       ],
       total: 1,
-      page: 10,
-      size: 5,
+      page: 3,
+      pageSize: 5,
     });
   });
 

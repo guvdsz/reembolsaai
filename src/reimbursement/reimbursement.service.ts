@@ -5,14 +5,21 @@ import {
   DecisionType,
   ReimbursementStatus,
 } from "../prisma/generated/enums.js";
+import { LlmService } from "../llm/llm.service.js";
 import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
 import type { ReceiptRecommendation } from "../llm/dto/receipt-recommendation.dto.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { Role } from "../prisma/generated/enums.js";
+import { BudgetService } from "./budget.service.js";
+import type { Reimbursement } from "../prisma/generated/client.js";
 
 @Injectable()
 export class ReimbursementService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly llmService: LlmService,
+    private readonly budgetService: BudgetService,
+  ) {}
 
   async markProcessingError(
     reimbursementId: string,
@@ -26,10 +33,97 @@ export class ReimbursementService {
     });
   }
 
+  async getReimbursementForReprocessing(input: {
+    reimbursementId: string;
+    employeeId: string;
+  }) {
+    const reimbursement = await this.prisma.reimbursement.findFirst({
+      where: {
+        id: input.reimbursementId,
+        employeeId: input.employeeId,
+      },
+      select: {
+        id: true,
+        companyId: true,
+        filePath: true,
+        fileMime: true,
+        status: true,
+      },
+    });
+
+    if (!reimbursement) {
+      throw new Problem("not-found", "Reimbursement not found");
+    }
+
+    if (
+      reimbursement.status !== ReimbursementStatus.EXTRACTION_ERROR &&
+      reimbursement.status !== ReimbursementStatus.RECOMMENDATION_ERROR
+    ) {
+      throw new Problem(
+        "invalid-state",
+        "Reimbursement is not in an error state",
+      );
+    }
+
+    return reimbursement;
+  }
+
+  async processReceipt(
+    reimbursement: Pick<Reimbursement, "id" | "companyId">,
+    file: { data: Buffer; mediaType: string; filename: string },
+  ): Promise<Reimbursement> {
+    let receiptExtraction: ReceiptExtraction;
+
+    try {
+      receiptExtraction = await this.llmService.extractReceipt({
+        file,
+        companyId: reimbursement.companyId,
+        reimbursementId: reimbursement.id,
+      });
+    } catch (error) {
+      await this.markProcessingError(
+        reimbursement.id,
+        ReimbursementStatus.EXTRACTION_ERROR,
+      );
+      throw error;
+    }
+
+    const receiptAmountCents =
+      receiptExtraction.totals.total === null
+        ? null
+        : Math.round(receiptExtraction.totals.total * 100);
+    const budgetContext = await this.budgetService.getReceiptBudgetContext(
+      reimbursement.companyId,
+      receiptAmountCents,
+    );
+
+    let decision: ReceiptRecommendation;
+    try {
+      decision = await this.llmService.recommendReceipt({
+        receiptExtraction,
+        budgetContext,
+        companyId: reimbursement.companyId,
+        reimbursementId: reimbursement.id,
+      });
+    } catch (error) {
+      await this.markProcessingError(
+        reimbursement.id,
+        ReimbursementStatus.RECOMMENDATION_ERROR,
+      );
+      throw error;
+    }
+
+    return this.applyReceiptAnalysis({
+      reimbursementId: reimbursement.id,
+      receiptExtraction,
+      decision,
+    });
+  }
+
   async getReimbursements(input: {
     userId: string;
-    offset: number;
-    limit: number;
+    page: number;
+    pageSize: number;
   }) {
     const user = await this.prisma.user.findUnique({
       where: { id: input.userId },
@@ -48,8 +142,8 @@ export class ReimbursementService {
     const [reimbursements, total] = await Promise.all([
       this.prisma.reimbursement.findMany({
         where,
-        skip: input.offset,
-        take: input.limit,
+        skip: (input.page - 1) * input.pageSize,
+        take: input.pageSize,
         orderBy: { createdAt: "desc" },
         include: {
           decision: {
@@ -73,8 +167,8 @@ export class ReimbursementService {
         };
       }),
       total,
-      page: input.offset,
-      size: input.limit,
+      page: input.page,
+      pageSize: input.pageSize,
     };
   }
 

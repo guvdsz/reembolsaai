@@ -11,10 +11,7 @@ import {
 import { FileInterceptor } from "@nestjs/platform-express";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import { Roles } from "../common/decorators/roles.decorator.js";
-import { LlmService } from "../llm/llm.service.js";
-import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
-import type { ReceiptRecommendation } from "../llm/dto/receipt-recommendation.dto.js";
-import { ReimbursementStatus, Role } from "../prisma/generated/enums.js";
+import { Role } from "../prisma/generated/enums.js";
 import { StorageService } from "../storage/storage.service.js";
 import {
   createDecisionDtoSchema,
@@ -28,7 +25,6 @@ import {
   RECEIPT_FILE_MAX_BYTES,
   receiptFilePipe,
 } from "./pipes/receipt-file.pipe.js";
-import { BudgetService } from "./budget.service.js";
 import { ReimbursementService } from "./reimbursement.service.js";
 import { Reimbursement } from "../prisma/generated/client.js";
 import { createHash } from "crypto";
@@ -36,10 +32,8 @@ import { createHash } from "crypto";
 @Controller("reimbursements")
 export class ReimbursementController {
   constructor(
-    private readonly llmService: LlmService,
     private readonly storageService: StorageService,
     private readonly reimbursementService: ReimbursementService,
-    private readonly budgetService: BudgetService,
   ) {}
 
   @Get()
@@ -50,8 +44,8 @@ export class ReimbursementController {
   ) {
     return this.reimbursementService.getReimbursements({
       userId,
-      offset: query.offset,
-      limit: query.limit,
+      page: query.page,
+      pageSize: query.pageSize,
     });
   }
 
@@ -81,54 +75,30 @@ export class ReimbursementController {
       fileSha256: sha256,
     });
 
-    let receiptExtraction: ReceiptExtraction;
-    try {
-      receiptExtraction = await this.llmService.extractReceipt({
-        file: {
-          data: file.buffer,
-          mediaType: file.mimetype,
-          filename: file.originalname,
-        },
-        companyId: reimbursement.companyId,
-        reimbursementId: reimbursement.id,
+    return this.reimbursementService.processReceipt(reimbursement, {
+      data: file.buffer,
+      mediaType: file.mimetype,
+      filename: file.originalname,
+    });
+  }
+
+  @Roles([Role.EMPLOYEE])
+  @Post(":reimbursementId/reprocess")
+  async reprocessReimbursement(
+    @Param("reimbursementId") reimbursementId: string,
+    @CurrentUser("id") employeeId: string,
+  ) {
+    const reimbursement =
+      await this.reimbursementService.getReimbursementForReprocessing({
+        reimbursementId,
+        employeeId,
       });
-    } catch (error) {
-      await this.reimbursementService.markProcessingError(
-        reimbursement.id,
-        ReimbursementStatus.EXTRACTION_ERROR,
-      );
-      throw error;
-    }
+    const file = await this.storageService.downloadFile(reimbursement.filePath);
 
-    const receiptAmountCents =
-      receiptExtraction.totals.total === null
-        ? null
-        : Math.round(receiptExtraction.totals.total * 100);
-    const budgetContext = await this.budgetService.getReceiptBudgetContext(
-      reimbursement.companyId,
-      receiptAmountCents,
-    );
-
-    let decision: ReceiptRecommendation;
-    try {
-      decision = await this.llmService.recommendReceipt({
-        receiptExtraction,
-        budgetContext,
-        companyId: reimbursement.companyId,
-        reimbursementId: reimbursement.id,
-      });
-    } catch (error) {
-      await this.reimbursementService.markProcessingError(
-        reimbursement.id,
-        ReimbursementStatus.RECOMMENDATION_ERROR,
-      );
-      throw error;
-    }
-
-    return await this.reimbursementService.applyReceiptAnalysis({
-      reimbursementId: reimbursement.id,
-      receiptExtraction,
-      decision,
+    return this.reimbursementService.processReceipt(reimbursement, {
+      data: file,
+      mediaType: reimbursement.fileMime,
+      filename: reimbursement.filePath.split("/").at(-1) ?? reimbursementId,
     });
   }
 

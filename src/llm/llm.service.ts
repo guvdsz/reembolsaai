@@ -123,12 +123,15 @@ export class LlmService {
     let usage: LanguageModelUsage | undefined;
     let success = false;
     const missingApprovalFields: string[] = [];
+
     if (!receiptExtraction.issuer.cnpj?.trim()) {
       missingApprovalFields.push("issuer CNPJ");
     }
+
     if (receiptExtraction.totals.total === null) {
       missingApprovalFields.push("total amount");
     }
+
     if (!receiptExtraction.document.issuedAt?.trim()) {
       missingApprovalFields.push("issue date");
     }
@@ -146,9 +149,12 @@ export class LlmService {
           },
         ],
       });
+
       usage = result.usage;
       success = true;
+
       const receiptAmountCents = budgetContext.receiptAmountCents;
+
       const exceededBudget =
         receiptAmountCents === null
           ? undefined
@@ -158,9 +164,11 @@ export class LlmService {
                 receiptAmountCents > budget.maxAmountCents &&
                 !budget.allowExceed,
             );
+
       const mustReview =
         missingApprovalFields.length > 0 &&
         result.output.recommendation === "APPROVE";
+
       const serverReason =
         exceededBudget && receiptAmountCents !== null
           ? `Automatic rejection: the ${exceededBudget.categoryCode} receipt amount (${formatReais(receiptAmountCents)}) exceeds the configured limit (${formatReais(exceededBudget.maxAmountCents)}), and exceeding it is not allowed.`
