@@ -161,8 +161,8 @@ export class ReimbursementService {
           reimbursementId: reimbursement.id,
           receiptExtraction,
           decision: {
-            recommendation: "REJECT",
-            reason: `Automatic rejection: possible duplicate of reimbursement ${duplicateReimbursement.id} with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.`,
+            recommendation: "REVIEW",
+            reason: `Possible duplicate of reimbursement ${duplicateReimbursement.id} with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.`,
             categoryId: duplicateReimbursement.categoryId ?? undefined,
             model: "duplicate-check",
           },
