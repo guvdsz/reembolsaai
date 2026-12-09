@@ -17,6 +17,7 @@ import { StorageModule } from "./storage/storage.module.js";
           .enum(["development", "production", "test"])
           .default("development"),
         DATABASE_URL: z.string(),
+        LLM_TIMEOUT_MS: z.coerce.number().int().positive(),
       }),
     }),
     AuthModule,

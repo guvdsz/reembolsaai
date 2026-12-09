@@ -88,12 +88,17 @@ export class ReimbursementController {
     @Param("reimbursementId") reimbursementId: string,
     @CurrentUser("id") employeeId: string,
   ) {
-    const reimbursement =
+    const candidate =
       await this.reimbursementService.getReimbursementForReprocessing({
         reimbursementId,
         employeeId,
       });
-    const file = await this.storageService.downloadFile(reimbursement.filePath);
+    const file = await this.storageService.downloadFile(candidate.filePath);
+    const reimbursement =
+      await this.reimbursementService.claimReimbursementForReprocessing({
+        reimbursementId,
+        employeeId,
+      });
 
     return this.reimbursementService.processReceipt(reimbursement, {
       data: file,

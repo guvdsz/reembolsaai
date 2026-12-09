@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import { Problem } from "../common/filters/problem.filter.js";
 import { Prisma } from "../prisma/generated/client.js";
 import {
@@ -19,7 +20,13 @@ export class ReimbursementService {
     private readonly prisma: PrismaService,
     private readonly llmService: LlmService,
     private readonly budgetService: BudgetService,
-  ) {}
+    config: ConfigService,
+  ) {
+    this.reprocessingStaleAfterMs =
+      config.getOrThrow<number>("LLM_TIMEOUT_MS") * 3;
+  }
+
+  private readonly reprocessingStaleAfterMs: number;
 
   async markProcessingError(
     reimbursementId: string,
@@ -33,6 +40,52 @@ export class ReimbursementService {
     });
   }
 
+  async claimReimbursementForReprocessing(input: {
+    reimbursementId: string;
+    employeeId: string;
+  }) {
+    return this.prisma.$transaction(async (transaction) => {
+      const [reimbursement] = await transaction.$queryRaw<
+        Array<{
+          id: string;
+          companyId: string;
+          filePath: string;
+          fileMime: string;
+          status: ReimbursementStatus;
+          updatedAt: Date;
+        }>
+      >(Prisma.sql`
+        SELECT id, "companyId", "filePath", "fileMime", status, "updatedAt"
+        FROM "Reimbursement"
+        WHERE id = ${input.reimbursementId}
+          AND "employeeId" = ${input.employeeId}
+        FOR UPDATE
+      `);
+
+      if (!reimbursement) {
+        throw new Problem("not-found", "Reimbursement not found");
+      }
+
+      if (
+        !this.isReprocessable(reimbursement.status, reimbursement.updatedAt)
+      ) {
+        throw new Problem(
+          "invalid-state",
+          "Reimbursement is not eligible for reprocessing",
+        );
+      }
+
+      await transaction.reimbursement.update({
+        where: { id: reimbursement.id },
+        data: {
+          status: ReimbursementStatus.SUBMITTED,
+        },
+      });
+
+      return reimbursement;
+    });
+  }
+
   async getReimbursementForReprocessing(input: {
     reimbursementId: string;
     employeeId: string;
@@ -43,11 +96,9 @@ export class ReimbursementService {
         employeeId: input.employeeId,
       },
       select: {
-        id: true,
-        companyId: true,
         filePath: true,
-        fileMime: true,
         status: true,
+        updatedAt: true,
       },
     });
 
@@ -55,17 +106,23 @@ export class ReimbursementService {
       throw new Problem("not-found", "Reimbursement not found");
     }
 
-    if (
-      reimbursement.status !== ReimbursementStatus.EXTRACTION_ERROR &&
-      reimbursement.status !== ReimbursementStatus.RECOMMENDATION_ERROR
-    ) {
+    if (!this.isReprocessable(reimbursement.status, reimbursement.updatedAt)) {
       throw new Problem(
         "invalid-state",
-        "Reimbursement is not in an error state",
+        "Reimbursement is not eligible for reprocessing",
       );
     }
 
     return reimbursement;
+  }
+
+  private isReprocessable(status: ReimbursementStatus, updatedAt: Date) {
+    return (
+      status === ReimbursementStatus.EXTRACTION_ERROR ||
+      status === ReimbursementStatus.RECOMMENDATION_ERROR ||
+      (status === ReimbursementStatus.SUBMITTED &&
+        updatedAt.getTime() < Date.now() - this.reprocessingStaleAfterMs)
+    );
   }
 
   async processReceipt(
@@ -88,22 +145,26 @@ export class ReimbursementService {
       throw error;
     }
 
-    const receiptAmountCents =
-      receiptExtraction.totals.total === null
-        ? null
-        : Math.round(receiptExtraction.totals.total * 100);
-    const budgetContext = await this.budgetService.getReceiptBudgetContext(
-      reimbursement.companyId,
-      receiptAmountCents,
-    );
-
-    let decision: ReceiptRecommendation;
     try {
-      decision = await this.llmService.recommendReceipt({
+      const receiptAmountCents =
+        receiptExtraction.totals.total === null
+          ? null
+          : Math.round(receiptExtraction.totals.total * 100);
+      const budgetContext = await this.budgetService.getReceiptBudgetContext(
+        reimbursement.companyId,
+        receiptAmountCents,
+      );
+      const decision = await this.llmService.recommendReceipt({
         receiptExtraction,
         budgetContext,
         companyId: reimbursement.companyId,
         reimbursementId: reimbursement.id,
+      });
+
+      return await this.applyReceiptAnalysis({
+        reimbursementId: reimbursement.id,
+        receiptExtraction,
+        decision,
       });
     } catch (error) {
       await this.markProcessingError(
@@ -112,12 +173,6 @@ export class ReimbursementService {
       );
       throw error;
     }
-
-    return this.applyReceiptAnalysis({
-      reimbursementId: reimbursement.id,
-      receiptExtraction,
-      decision,
-    });
   }
 
   async getReimbursements(input: {

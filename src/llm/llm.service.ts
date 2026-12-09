@@ -1,4 +1,5 @@
 import { Inject, Injectable, Logger } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import {
   generateText,
   NoObjectGeneratedError,
@@ -36,12 +37,16 @@ const formatReais = (amountCents: number) =>
 @Injectable()
 export class LlmService {
   private readonly logger = new Logger(LlmService.name);
+  private readonly timeoutMs: number;
 
   constructor(
     private readonly prisma: PrismaService,
     @Inject(RECEIPT_EXTRACTION_MODEL)
     private readonly extractionModel: LanguageModel,
-  ) {}
+    config: ConfigService,
+  ) {
+    this.timeoutMs = config.getOrThrow<number>("LLM_TIMEOUT_MS");
+  }
 
   /**
    * Reads a receipt file and returns the data printed on it.
@@ -62,6 +67,7 @@ export class LlmService {
     try {
       const result = await generateText({
         model: this.extractionModel,
+        timeout: this.timeoutMs,
         output: Output.object({ schema: receiptExtractionSchema }),
         allowSystemInMessages: true,
         messages: [
@@ -139,6 +145,7 @@ export class LlmService {
     try {
       const result = await generateText({
         model: this.extractionModel,
+        timeout: this.timeoutMs,
         output: Output.object({ schema: receiptRecommendationSchema }),
         allowSystemInMessages: true,
         messages: [

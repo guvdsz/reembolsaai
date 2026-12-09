@@ -1,7 +1,10 @@
 import { Test, TestingModule } from "@nestjs/testing";
+import { ConfigService } from "@nestjs/config";
 import { ReimbursementStatus, Role } from "../prisma/generated/enums.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
+import { LlmService } from "../llm/llm.service.js";
+import { BudgetService } from "./budget.service.js";
 import { ReimbursementService } from "./reimbursement.service.js";
 
 describe("ReimbursementService", () => {
@@ -41,6 +44,16 @@ describe("ReimbursementService", () => {
         callback(transaction),
     ),
   };
+  const llmService = {
+    extractReceipt: vi.fn(),
+    recommendReceipt: vi.fn(),
+  };
+  const budgetService = {
+    getReceiptBudgetContext: vi.fn(),
+  };
+  const configService = {
+    getOrThrow: vi.fn().mockReturnValue(1_000),
+  };
 
   beforeEach(async () => {
     vi.clearAllMocks();
@@ -52,6 +65,21 @@ describe("ReimbursementService", () => {
     prisma.reimbursement.findFirst.mockResolvedValue(null);
     prisma.reimbursement.update.mockResolvedValue({});
     prisma.reimbursement.count.mockResolvedValue(0);
+    llmService.extractReceipt.mockResolvedValue({
+      totals: { total: null },
+      document: { issuedAt: null },
+      issuer: { cnpj: null },
+    } as ReceiptExtraction);
+    llmService.recommendReceipt.mockResolvedValue({
+      recommendation: "APPROVE",
+      reason: "The receipt meets the approval criteria.",
+      category: "MEALS",
+      model: "test-model",
+    });
+    budgetService.getReceiptBudgetContext.mockResolvedValue({
+      receiptAmountCents: null,
+      categoryBudgets: [],
+    });
     transaction.reimbursement.findUnique.mockResolvedValue({
       amountCents: null,
       receiptDate: null,
@@ -73,24 +101,125 @@ describe("ReimbursementService", () => {
       providers: [
         ReimbursementService,
         { provide: PrismaService, useValue: prisma },
+        { provide: LlmService, useValue: llmService },
+        { provide: BudgetService, useValue: budgetService },
+        { provide: ConfigService, useValue: configService },
       ],
     }).compile();
 
     service = module.get<ReimbursementService>(ReimbursementService);
   });
 
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it("does not reprocess a submitted reimbursement just before the stale timeout", async () => {
+    const now = new Date("2026-03-04T12:00:00.000Z");
+    vi.useFakeTimers();
+    vi.setSystemTime(now);
+    prisma.reimbursement.findFirst.mockResolvedValue({
+      filePath: "receipts/receipt.jpg",
+      status: ReimbursementStatus.SUBMITTED,
+      updatedAt: new Date(now.getTime() - 3_000 + 1),
+    });
+
+    await expect(
+      service.getReimbursementForReprocessing({
+        reimbursementId: "reimbursement-id",
+        employeeId: "employee-id",
+      }),
+    ).rejects.toMatchObject({ code: "invalid-state" });
+  });
+
+  it("allows a submitted reimbursement just after the stale timeout", async () => {
+    const now = new Date("2026-03-04T12:00:00.000Z");
+    const reimbursement = {
+      filePath: "receipts/receipt.jpg",
+      status: ReimbursementStatus.SUBMITTED,
+      updatedAt: new Date(now.getTime() - 3_000 - 1),
+    };
+    vi.useFakeTimers();
+    vi.setSystemTime(now);
+    prisma.reimbursement.findFirst.mockResolvedValue(reimbursement);
+
+    await expect(
+      service.getReimbursementForReprocessing({
+        reimbursementId: "reimbursement-id",
+        employeeId: "employee-id",
+      }),
+    ).resolves.toBe(reimbursement);
+  });
+
+  it.each([
+    ReimbursementStatus.EXTRACTION_ERROR,
+    ReimbursementStatus.RECOMMENDATION_ERROR,
+  ])("allows reprocessing from %s regardless of its age", async (status) => {
+    prisma.reimbursement.findFirst.mockResolvedValue({
+      filePath: "receipts/receipt.jpg",
+      status,
+      updatedAt: new Date("2020-01-01T00:00:00.000Z"),
+    });
+
+    await expect(
+      service.getReimbursementForReprocessing({
+        reimbursementId: "reimbursement-id",
+        employeeId: "employee-id",
+      }),
+    ).resolves.toMatchObject({ status });
+  });
+
   it.each([
     ReimbursementStatus.EXTRACTION_ERROR,
     ReimbursementStatus.RECOMMENDATION_ERROR,
   ])("sets a failed AI processing status to %s", async (status) => {
-    await service.markProcessingError(
-      "reimbursement-id",
-      status,
-    );
+    await service.markProcessingError("reimbursement-id", status);
 
     expect(prisma.reimbursement.update).toHaveBeenCalledWith({
       where: { id: "reimbursement-id" },
       data: { status },
+    });
+  });
+
+  it("marks extraction failures when processing a receipt", async () => {
+    const error = new Error("Extraction failed");
+    llmService.extractReceipt.mockRejectedValue(error);
+
+    await expect(
+      service.processReceipt(
+        { id: "reimbursement-id", companyId: "company-id" },
+        {
+          data: Buffer.from("receipt"),
+          mediaType: "image/jpeg",
+          filename: "receipt.jpg",
+        },
+      ),
+    ).rejects.toBe(error);
+
+    expect(prisma.reimbursement.update).toHaveBeenCalledWith({
+      where: { id: "reimbursement-id" },
+      data: { status: ReimbursementStatus.EXTRACTION_ERROR },
+    });
+  });
+
+  it("marks recommendation failures when processing a receipt", async () => {
+    const error = new Error("Recommendation failed");
+    llmService.recommendReceipt.mockRejectedValue(error);
+
+    await expect(
+      service.processReceipt(
+        { id: "reimbursement-id", companyId: "company-id" },
+        {
+          data: Buffer.from("receipt"),
+          mediaType: "image/jpeg",
+          filename: "receipt.jpg",
+        },
+      ),
+    ).rejects.toBe(error);
+
+    expect(prisma.reimbursement.update).toHaveBeenCalledWith({
+      where: { id: "reimbursement-id" },
+      data: { status: ReimbursementStatus.RECOMMENDATION_ERROR },
     });
   });
 

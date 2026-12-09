@@ -1,4 +1,5 @@
 import { Test, TestingModule } from "@nestjs/testing";
+import { ConfigService } from "@nestjs/config";
 import { LlmService } from "./llm.service.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { RECEIPT_EXTRACTION_MODEL } from "./llm.constants.js";
@@ -59,6 +60,10 @@ describe("LlmService", () => {
         LlmService,
         { provide: PrismaService, useValue: prisma },
         { provide: RECEIPT_EXTRACTION_MODEL, useValue: {} },
+        {
+          provide: ConfigService,
+          useValue: { getOrThrow: vi.fn().mockReturnValue(30_000) },
+        },
       ],
     }).compile();
 
