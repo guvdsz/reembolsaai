@@ -16,6 +16,7 @@ import type { Reimbursement } from "../prisma/generated/client.js";
 
 type ReceiptAnalysisDecision = Omit<ReceiptRecommendation, "category"> & {
   category?: ReceiptRecommendation["category"];
+  categoryId?: string;
 };
 
 @Injectable()
@@ -150,20 +151,19 @@ export class ReimbursementService {
     }
 
     try {
-      if (
-        await this.hasDuplicateReceipt({
-          reimbursementId: reimbursement.id,
-          companyId: reimbursement.companyId,
-          receiptExtraction,
-        })
-      ) {
+      const duplicateReimbursement = await this.findDuplicateReceipt({
+        reimbursementId: reimbursement.id,
+        companyId: reimbursement.companyId,
+        receiptExtraction,
+      });
+      if (duplicateReimbursement) {
         return await this.applyReceiptAnalysis({
           reimbursementId: reimbursement.id,
           receiptExtraction,
           decision: {
             recommendation: "REJECT",
-            reason:
-              "Automatic rejection: a reimbursement from this company already exists with the same issuer CNPJ, issue date, and total amount.",
+            reason: `Automatic rejection: possible duplicate of reimbursement ${duplicateReimbursement.id} with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.`,
+            categoryId: duplicateReimbursement.categoryId ?? undefined,
             model: "duplicate-check",
           },
         });
@@ -198,7 +198,7 @@ export class ReimbursementService {
     }
   }
 
-  private async hasDuplicateReceipt(input: {
+  private async findDuplicateReceipt(input: {
     reimbursementId: string;
     companyId: string;
     receiptExtraction: ReceiptExtraction;
@@ -208,30 +208,49 @@ export class ReimbursementService {
     const total = input.receiptExtraction.totals.total;
 
     if (!issuerCnpj || !issuedAt || total === null || !Number.isFinite(total)) {
-      return false;
+      return null;
     }
 
     const cnpj = issuerCnpj.replace(/\D/g, "");
     const receiptDateRange = this.getReceiptDateRange(issuedAt);
     if (!cnpj || !receiptDateRange) {
-      return false;
+      return null;
     }
 
-    const existing = await this.prisma.$queryRaw<Array<{ id: string }>>(
+    const existing = await this.prisma.$queryRaw<
+      Array<{ id: string; categoryId: string | null }>
+    >(
       Prisma.sql`
-        SELECT id
-        FROM "Reimbursement"
-        WHERE "companyId" = ${input.companyId}
-          AND id <> ${input.reimbursementId}
-          AND "amountCents" = ${Math.round(total * 100)}
-          AND "receiptDate" >= ${receiptDateRange.start}
-          AND "receiptDate" < ${receiptDateRange.end}
-          AND regexp_replace(cnpj, '[^0-9]', '', 'g') = ${cnpj}
+        SELECT reimbursement.id, reimbursement."categoryId"
+        FROM "Reimbursement" AS reimbursement
+        WHERE reimbursement."companyId" = ${input.companyId}
+          AND reimbursement.id <> ${input.reimbursementId}
+          AND reimbursement."amountCents" = ${Math.round(total * 100)}
+          AND (
+            (reimbursement."receiptDate" >= CAST(
+              ${this.formatTimestampWithoutTimezone(receiptDateRange.start)}
+              AS timestamp without time zone
+            )
+              AND reimbursement."receiptDate" < CAST(
+                ${this.formatTimestampWithoutTimezone(receiptDateRange.end)}
+                AS timestamp without time zone
+              ))
+            OR reimbursement."receiptDate" = CAST(
+              ${this.formatTimestampWithoutTimezone(receiptDateRange.legacyDateOnly)}
+              AS timestamp without time zone
+            )
+          )
+          AND reimbursement.cnpj = ${cnpj}
+        ORDER BY reimbursement."createdAt" ASC
         LIMIT 1
       `,
     );
 
-    return existing.length > 0;
+    return existing[0] ?? null;
+  }
+
+  private formatTimestampWithoutTimezone(date: Date) {
+    return date.toISOString().replace("T", " ").replace("Z", "");
   }
 
   private getReceiptDateRange(issuedAt: string) {
@@ -241,36 +260,25 @@ export class ReimbursementService {
     }
 
     const [, year, month, day] = datePart;
-    const yearNumber = Number(year);
-    const monthNumber = Number(month);
-    const dayNumber = Number(day);
-    const localDateStart = Date.UTC(yearNumber, monthNumber - 1, dayNumber);
-    const parsedDate = new Date(localDateStart);
+    const dateYear = Number(year);
+    const dateMonth = Number(month);
+    const dateDay = Number(day);
+    const utcDateStart = Date.UTC(dateYear, dateMonth - 1, dateDay);
+    const parsedDate = new Date(utcDateStart);
     if (
-      parsedDate.getUTCFullYear() !== yearNumber ||
-      parsedDate.getUTCMonth() !== monthNumber - 1 ||
-      parsedDate.getUTCDate() !== dayNumber
+      parsedDate.getUTCFullYear() !== dateYear ||
+      parsedDate.getUTCMonth() !== dateMonth - 1 ||
+      parsedDate.getUTCDate() !== dateDay
     ) {
       return null;
     }
 
-    const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(issuedAt);
-    const timezone = dateOnly
-      ? null
-      : /(Z|([+-])(\d{2}):?(\d{2}))$/i.exec(issuedAt);
-    const timezoneOffsetMinutes = timezone
-      ? timezone[1].toUpperCase() === "Z"
-        ? 0
-        : (timezone[2] === "+" ? 1 : -1) *
-          (Number(timezone[3]) * 60 + Number(timezone[4]))
-      : dateOnly
-        ? 0
-        : -180;
-    const offsetMs = timezoneOffsetMinutes * 60_000;
+    const start = new Date(utcDateStart + 3 * 60 * 60_000);
 
     return {
-      start: new Date(localDateStart - offsetMs),
-      end: new Date(localDateStart + 86_400_000 - offsetMs),
+      start,
+      end: new Date(start.getTime() + 86_400_000),
+      legacyDateOnly: new Date(utcDateStart),
     };
   }
 
@@ -422,7 +430,12 @@ export class ReimbursementService {
       }
 
       const issuedAt = input.receiptExtraction.document.issuedAt;
-      const receiptDate = issuedAt ? new Date(issuedAt) : null;
+      const receiptDate =
+        issuedAt && /^\d{4}-\d{2}-\d{2}$/.test(issuedAt)
+          ? (this.getReceiptDateRange(issuedAt)?.start ?? null)
+          : issuedAt
+            ? new Date(issuedAt)
+            : null;
       if (
         reimbursement.receiptDate === null &&
         receiptDate &&
@@ -431,22 +444,31 @@ export class ReimbursementService {
         updateData.receiptDate = receiptDate;
       }
 
-      const issuerCnpj = input.receiptExtraction.issuer.cnpj;
+      const issuerCnpj = input.receiptExtraction.issuer.cnpj?.replace(
+        /\D/g,
+        "",
+      );
       if (reimbursement.cnpj === null && issuerCnpj) {
         updateData.cnpj = issuerCnpj;
       }
 
-      if (reimbursement.categoryId === null && input.decision.category) {
-        const category = await transaction.reimbursementCategory.findUnique({
-          where: { code: input.decision.category },
-          select: { id: true },
-        });
+      if (reimbursement.categoryId === null) {
+        if (input.decision.categoryId) {
+          updateData.category = {
+            connect: { id: input.decision.categoryId },
+          };
+        } else if (input.decision.category) {
+          const category = await transaction.reimbursementCategory.findUnique({
+            where: { code: input.decision.category },
+            select: { id: true },
+          });
 
-        if (!category) {
-          throw new Problem("not-found", "Reimbursement category not found");
+          if (!category) {
+            throw new Problem("not-found", "Reimbursement category not found");
+          }
+
+          updateData.category = { connect: { id: category.id } };
         }
-
-        updateData.category = { connect: { id: category.id } };
       }
 
       const updatedReimbursement = await transaction.reimbursement.update({

@@ -239,7 +239,12 @@ describe("ReimbursementService", () => {
       issuer: { cnpj: "31.840.276/0001-01" },
     } as ReceiptExtraction;
     llmService.extractReceipt.mockResolvedValue(receiptExtraction);
-    prisma.$queryRaw.mockResolvedValue([{ id: "existing-reimbursement-id" }]);
+    prisma.$queryRaw.mockResolvedValue([
+      {
+        id: "existing-reimbursement-id",
+        categoryId: "existing-category-id",
+      },
+    ]);
 
     await service.processReceipt(
       { id: "reimbursement-id", companyId: "company-id" },
@@ -256,10 +261,43 @@ describe("ReimbursementService", () => {
         reimbursementId: "reimbursement-id",
         recommendation: "REJECT",
         reason:
-          "Automatic rejection: a reimbursement from this company already exists with the same issuer CNPJ, issue date, and total amount.",
+          "Automatic rejection: possible duplicate of reimbursement existing-reimbursement-id with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.",
         model: "duplicate-check",
       },
     });
+    expect(transaction.reimbursementCategory.findUnique).not.toHaveBeenCalled();
+    expect(transaction.reimbursement.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          category: { connect: { id: "existing-category-id" } },
+        }),
+      }),
+    );
+  });
+
+  it("leaves the category unset when the matching reimbursement has none", async () => {
+    llmService.extractReceipt.mockResolvedValue({
+      totals: { total: 123.45 },
+      document: { issuedAt: "2026-03-04T12:47:19-03:00" },
+      issuer: { cnpj: "31.840.276/0001-01" },
+    } as ReceiptExtraction);
+    prisma.$queryRaw.mockResolvedValue([
+      { id: "existing-reimbursement-id", categoryId: null },
+    ]);
+
+    await service.processReceipt(
+      { id: "reimbursement-id", companyId: "company-id" },
+      {
+        data: Buffer.from("receipt"),
+        mediaType: "image/jpeg",
+        filename: "receipt.jpg",
+      },
+    );
+
+    expect(transaction.reimbursementCategory.findUnique).not.toHaveBeenCalled();
+    expect(
+      transaction.reimbursement.update.mock.calls[0][0].data,
+    ).not.toHaveProperty("category");
   });
 
   it("uses the AI recommendation when no duplicate receipt is found", async () => {
@@ -281,6 +319,33 @@ describe("ReimbursementService", () => {
     expect(prisma.$queryRaw).toHaveBeenCalledOnce();
     expect(llmService.recommendReceipt).toHaveBeenCalledOnce();
   });
+
+  it.each(["2026-04-15", "2026-04-15T10:00:00-03:00"])(
+    "checks the same local-day range for issue date %s",
+    async (issuedAt) => {
+      llmService.extractReceipt.mockResolvedValue({
+        totals: { total: 123.45 },
+        document: { issuedAt },
+        issuer: { cnpj: "31.840.276/0001-01" },
+      } as ReceiptExtraction);
+
+      await service.processReceipt(
+        { id: "reimbursement-id", companyId: "company-id" },
+        {
+          data: Buffer.from("receipt"),
+          mediaType: "image/jpeg",
+          filename: "receipt.jpg",
+        },
+      );
+
+      const query = prisma.$queryRaw.mock.calls[0][0];
+      expect(query.values).toContain("2026-04-15 03:00:00.000");
+      expect(query.values).toContain("2026-04-16 03:00:00.000");
+      expect(query.values).toContain("2026-04-15 00:00:00.000");
+      expect(query.values).toContain("31840276000101");
+      expect(query.sql).not.toContain("regexp_replace");
+    },
+  );
 
   it.each([
     ["CNPJ", { cnpj: null }],
@@ -350,6 +415,32 @@ describe("ReimbursementService", () => {
       where: { code: "MEALS" },
       select: { id: true },
     });
+  });
+
+  it("stores date-only receipts at midnight in the Brazil timezone", async () => {
+    await service.applyReceiptAnalysis({
+      reimbursementId: "reimbursement-id",
+      receiptExtraction: {
+        totals: { total: null },
+        document: { issuedAt: "2026-04-15" },
+        issuer: { cnpj: "31.840.276/0001-01" },
+      } as ReceiptExtraction,
+      decision: {
+        recommendation: "APPROVE",
+        reason: "The receipt meets the approval criteria.",
+        category: "MEALS",
+        model: "test-model",
+      },
+    });
+
+    expect(transaction.reimbursement.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          receiptDate: new Date("2026-04-15T03:00:00.000Z"),
+          cnpj: "31840276000101",
+        }),
+      }),
+    );
   });
 
   it("allows a receipt when its hash is not already used by the user's company", async () => {

@@ -1,15 +1,8 @@
-/*
-  Warnings:
-
-  - Added the required column `companyId` to the `User` table without a default value. This is not possible if the table is not empty.
-  - Added the required column `name` to the `User` table without a default value. This is not possible if the table is not empty.
-
-*/
 -- CreateEnum
-CREATE TYPE "ReimbursementStatus" AS ENUM ('SUBMITTED', 'PENDING_APPROVAL', 'PROCESSING_FAILED', 'APPROVED', 'REJECTED');
+CREATE TYPE "Role" AS ENUM ('EMPLOYEE', 'MANAGER');
 
 -- CreateEnum
-CREATE TYPE "Category" AS ENUM ('MEALS', 'TRANSPORT', 'LODGING', 'SUPPLIES', 'OTHER');
+CREATE TYPE "ReimbursementStatus" AS ENUM ('SUBMITTED', 'EXTRACTION_ERROR', 'RECOMMENDATION_ERROR', 'PENDING_APPROVAL', 'APPROVED', 'REJECTED');
 
 -- CreateEnum
 CREATE TYPE "Recommendation" AS ENUM ('APPROVE', 'REJECT', 'REVIEW');
@@ -20,9 +13,18 @@ CREATE TYPE "DecisionType" AS ENUM ('APPROVED', 'REJECTED');
 -- CreateEnum
 CREATE TYPE "LlmCallType" AS ENUM ('EXTRACTION', 'DECISION');
 
--- AlterTable
-ALTER TABLE "User" ADD COLUMN     "companyId" TEXT NOT NULL,
-ADD COLUMN     "name" TEXT NOT NULL;
+-- CreateTable
+CREATE TABLE "User" (
+    "id" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "passwordHash" TEXT NOT NULL,
+    "tokenVersion" INTEGER NOT NULL DEFAULT 0,
+    "role" "Role" NOT NULL DEFAULT 'EMPLOYEE',
+    "companyId" TEXT NOT NULL,
+
+    CONSTRAINT "User_pkey" PRIMARY KEY ("id")
+);
 
 -- CreateTable
 CREATE TABLE "Company" (
@@ -34,18 +36,40 @@ CREATE TABLE "Company" (
 );
 
 -- CreateTable
+CREATE TABLE "ReimbursementCategory" (
+    "id" TEXT NOT NULL,
+    "code" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+
+    CONSTRAINT "ReimbursementCategory_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "Budget" (
+    "id" TEXT NOT NULL,
+    "companyId" TEXT NOT NULL,
+    "categoryId" TEXT NOT NULL,
+    "maxAmountCents" INTEGER NOT NULL,
+    "allowExceed" BOOLEAN NOT NULL DEFAULT false,
+
+    CONSTRAINT "Budget_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "Reimbursement" (
     "id" TEXT NOT NULL,
     "companyId" TEXT NOT NULL,
     "employeeId" TEXT NOT NULL,
     "status" "ReimbursementStatus" NOT NULL DEFAULT 'SUBMITTED',
+    "processed" BOOLEAN NOT NULL DEFAULT false,
+    "processedAt" TIMESTAMP(3),
     "filePath" TEXT NOT NULL,
     "fileMime" TEXT NOT NULL,
     "fileSha256" TEXT NOT NULL,
     "amountCents" INTEGER,
     "receiptDate" TIMESTAMP(3),
     "cnpj" TEXT,
-    "category" "Category",
+    "categoryId" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -57,12 +81,8 @@ CREATE TABLE "AiProposal" (
     "id" TEXT NOT NULL,
     "reimbursementId" TEXT NOT NULL,
     "recommendation" "Recommendation" NOT NULL,
-    "modelRecommendation" "Recommendation" NOT NULL,
-    "diverged" BOOLEAN NOT NULL,
     "reason" TEXT NOT NULL,
-    "checkedRules" JSONB NOT NULL,
     "model" TEXT NOT NULL,
-    "promptVersion" TEXT NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT "AiProposal_pkey" PRIMARY KEY ("id")
@@ -96,7 +116,16 @@ CREATE TABLE "LlmCall" (
 );
 
 -- CreateIndex
+CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "Company_email_key" ON "Company"("email");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "ReimbursementCategory_code_key" ON "ReimbursementCategory"("code");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "Budget_companyId_categoryId_key" ON "Budget"("companyId", "categoryId");
 
 -- CreateIndex
 CREATE INDEX "Reimbursement_companyId_status_createdAt_idx" ON "Reimbursement"("companyId", "status", "createdAt" DESC);
@@ -123,10 +152,19 @@ CREATE INDEX "LlmCall_companyId_type_createdAt_idx" ON "LlmCall"("companyId", "t
 ALTER TABLE "User" ADD CONSTRAINT "User_companyId_fkey" FOREIGN KEY ("companyId") REFERENCES "Company"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "Budget" ADD CONSTRAINT "Budget_companyId_fkey" FOREIGN KEY ("companyId") REFERENCES "Company"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Budget" ADD CONSTRAINT "Budget_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "ReimbursementCategory"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "Reimbursement" ADD CONSTRAINT "Reimbursement_companyId_fkey" FOREIGN KEY ("companyId") REFERENCES "Company"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "Reimbursement" ADD CONSTRAINT "Reimbursement_employeeId_fkey" FOREIGN KEY ("employeeId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Reimbursement" ADD CONSTRAINT "Reimbursement_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "ReimbursementCategory"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "AiProposal" ADD CONSTRAINT "AiProposal_reimbursementId_fkey" FOREIGN KEY ("reimbursementId") REFERENCES "Reimbursement"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
