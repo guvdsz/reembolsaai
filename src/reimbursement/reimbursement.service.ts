@@ -226,19 +226,13 @@ export class ReimbursementService {
         WHERE reimbursement."companyId" = ${input.companyId}
           AND reimbursement.id <> ${input.reimbursementId}
           AND reimbursement."amountCents" = ${Math.round(total * 100)}
-          AND (
-            (reimbursement."receiptDate" >= CAST(
-              ${this.formatTimestampWithoutTimezone(receiptDateRange.start)}
+          AND reimbursement."receiptDate" >= CAST(
+            ${this.formatTimestampWithoutTimezone(receiptDateRange.start)}
+            AS timestamp without time zone
+          )
+          AND reimbursement."receiptDate" < CAST(
+            ${this.formatTimestampWithoutTimezone(receiptDateRange.end)}
               AS timestamp without time zone
-            )
-              AND reimbursement."receiptDate" < CAST(
-                ${this.formatTimestampWithoutTimezone(receiptDateRange.end)}
-                AS timestamp without time zone
-              ))
-            OR reimbursement."receiptDate" = CAST(
-              ${this.formatTimestampWithoutTimezone(receiptDateRange.legacyDateOnly)}
-              AS timestamp without time zone
-            )
           )
           AND reimbursement.cnpj = ${cnpj}
         ORDER BY reimbursement."createdAt" ASC
@@ -278,7 +272,6 @@ export class ReimbursementService {
     return {
       start,
       end: new Date(start.getTime() + 86_400_000),
-      legacyDateOnly: new Date(utcDateStart),
     };
   }
 

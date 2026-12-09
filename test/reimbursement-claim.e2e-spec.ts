@@ -179,7 +179,7 @@ describeWithTestDatabase("ReimbursementService database integration", () => {
           amountCents: Math.round(amount * 100),
           receiptDate: existingHasTime
             ? new Date(`${issueDate}T15:30:00.000Z`)
-            : new Date(`${issueDate}T00:00:00.000Z`),
+            : new Date(`${issueDate}T03:00:00.000Z`),
           cnpj,
         },
       });

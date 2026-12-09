@@ -341,7 +341,6 @@ describe("ReimbursementService", () => {
       const query = prisma.$queryRaw.mock.calls[0][0];
       expect(query.values).toContain("2026-04-15 03:00:00.000");
       expect(query.values).toContain("2026-04-16 03:00:00.000");
-      expect(query.values).toContain("2026-04-15 00:00:00.000");
       expect(query.values).toContain("31840276000101");
       expect(query.sql).not.toContain("regexp_replace");
     },
