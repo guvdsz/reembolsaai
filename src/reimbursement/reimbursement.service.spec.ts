@@ -1,5 +1,6 @@
 import { Test, TestingModule } from "@nestjs/testing";
 import { ConfigService } from "@nestjs/config";
+import { Problem } from "../common/filters/problem.filter.js";
 import { ReimbursementStatus, Role } from "../prisma/generated/enums.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
@@ -181,8 +182,11 @@ describe("ReimbursementService", () => {
     });
   });
 
-  it("marks extraction failures when processing a receipt", async () => {
-    const error = new Error("Extraction failed");
+  it("marks extraction errors when the AI timeout becomes an ai-failure", async () => {
+    const error = new Problem(
+      "ai-failure",
+      "The AI could not process the expense.",
+    );
     llmService.extractReceipt.mockRejectedValue(error);
 
     await expect(
@@ -202,8 +206,11 @@ describe("ReimbursementService", () => {
     });
   });
 
-  it("marks recommendation failures when processing a receipt", async () => {
-    const error = new Error("Recommendation failed");
+  it("marks recommendation errors when the AI times out", async () => {
+    const error = new Problem(
+      "ai-failure",
+      "The AI could not recommend a decision for the expense.",
+    );
     llmService.recommendReceipt.mockRejectedValue(error);
 
     await expect(

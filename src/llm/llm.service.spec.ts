@@ -141,6 +141,59 @@ describe("LlmService", () => {
     expect(result.recommendation).toBe("APPROVE");
   });
 
+  it("turns an extraction timeout into an ai-failure and records the failed call", async () => {
+    mocks.generateText.mockRejectedValueOnce(
+      new Error("The operation timed out"),
+    );
+
+    await expect(
+      service.extractReceipt({
+        file: {
+          data: Buffer.from("receipt"),
+          mediaType: "image/jpeg",
+          filename: "receipt.jpg",
+        },
+        companyId: "company-id",
+        reimbursementId: "reimbursement-id",
+      }),
+    ).rejects.toMatchObject({ code: "ai-failure" });
+
+    expect(mocks.generateText).toHaveBeenCalledWith(
+      expect.objectContaining({ timeout: 30_000 }),
+    );
+    expect(prisma.llmCall.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        success: false,
+        reimbursementId: "reimbursement-id",
+      }),
+    });
+  });
+
+  it("turns a recommendation timeout into an ai-failure and records the failed call", async () => {
+    mocks.generateText.mockRejectedValueOnce(
+      new Error("The operation timed out"),
+    );
+
+    await expect(
+      service.recommendReceipt({
+        receiptExtraction: createReceiptExtraction(),
+        budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
+        companyId: "company-id",
+        reimbursementId: "reimbursement-id",
+      }),
+    ).rejects.toMatchObject({ code: "ai-failure" });
+
+    expect(mocks.generateText).toHaveBeenCalledWith(
+      expect.objectContaining({ timeout: 30_000 }),
+    );
+    expect(prisma.llmCall.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        success: false,
+        reimbursementId: "reimbursement-id",
+      }),
+    });
+  });
+
   it("automatically rejects an over-budget category when exceeding is disabled", async () => {
     const result = await service.recommendReceipt({
       receiptExtraction: createReceiptExtraction({ total: 75 }),
