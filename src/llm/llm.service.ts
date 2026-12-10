@@ -21,18 +21,10 @@ import {
 import type { ExtractReceiptInput } from "./interfaces/extract-receipt-input.interface.js";
 import type { ReceiptBudgetContext } from "./interfaces/receipt-budget-context.interface.js";
 import type { RecordLlmCallInput } from "./interfaces/record-llm-call-input.interface.js";
-import {
-  RECEIPT_EXTRACTION_MODEL,
-  RECEIPT_EXTRACTION_MODEL_ID,
-} from "./llm.constants.js";
+import { RECEIPT_EXTRACTION_MODEL } from "./llm.constants.js";
 import { RECEIPT_EXTRACTION_PROMPT } from "./prompts/receipt-extraction.prompt.js";
 import { RECEIPT_RECOMMENDATION_PROMPT } from "./prompts/receipt-recommendation.prompt.js";
-
-const formatReais = (amountCents: number) =>
-  new Intl.NumberFormat("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  }).format(amountCents / 100);
+import { applyReceiptRecommendationRules } from "./receipt-recommendation-rules.js";
 
 @Injectable()
 export class LlmService {
@@ -128,20 +120,6 @@ export class LlmService {
     const startedAt = performance.now();
     let usage: LanguageModelUsage | undefined;
     let success = false;
-    const missingApprovalFields: string[] = [];
-
-    if (!receiptExtraction.issuer.cnpj?.trim()) {
-      missingApprovalFields.push("issuer CNPJ");
-    }
-
-    if (receiptExtraction.totals.total === null) {
-      missingApprovalFields.push("total amount");
-    }
-
-    if (!receiptExtraction.document.issuedAt?.trim()) {
-      missingApprovalFields.push("issue date");
-    }
-
     try {
       const result = await generateText({
         model: this.extractionModel,
@@ -160,42 +138,11 @@ export class LlmService {
       usage = result.usage;
       success = true;
 
-      const receiptAmountCents = budgetContext.receiptAmountCents;
-
-      const exceededBudget =
-        receiptAmountCents === null
-          ? undefined
-          : budgetContext.categoryBudgets.find(
-              (budget) =>
-                budget.categoryCode === result.output.category &&
-                receiptAmountCents > budget.maxAmountCents &&
-                !budget.allowExceed,
-            );
-
-      const mustReview =
-        missingApprovalFields.length > 0 &&
-        result.output.recommendation === "APPROVE";
-
-      const serverReason =
-        exceededBudget && receiptAmountCents !== null
-          ? `Automatic rejection: the ${exceededBudget.categoryCode} receipt amount (${formatReais(receiptAmountCents)}) exceeds the configured limit (${formatReais(exceededBudget.maxAmountCents)}), and exceeding it is not allowed.`
-          : mustReview
-            ? `Automatic review: approval is blocked because the receipt is missing ${missingApprovalFields.join(", ")}.`
-            : null;
-
-      return {
-        ...result.output,
-        recommendation:
-          exceededBudget !== undefined
-            ? "REJECT"
-            : mustReview
-              ? "REVIEW"
-              : result.output.recommendation,
-        reason: serverReason
-          ? `${serverReason} Model assessment: ${result.output.reason}`
-          : result.output.reason,
-        model: RECEIPT_EXTRACTION_MODEL_ID,
-      };
+      return applyReceiptRecommendationRules(
+        result.output,
+        receiptExtraction,
+        budgetContext,
+      );
     } catch (error) {
       if (NoObjectGeneratedError.isInstance(error)) {
         usage ??= error.usage;

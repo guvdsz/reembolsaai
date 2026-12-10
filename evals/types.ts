@@ -1,0 +1,32 @@
+import type { ReceiptExtraction } from "../src/llm/dto/receipt-extraction.dto.js";
+import type { ReceiptRecommendation } from "../src/llm/dto/receipt-recommendation.dto.js";
+import type { GroundTruthCase } from "./schemas.js";
+
+export type CallKind = "extraction" | "recommendation";
+
+export type CallMetric = {
+  inputTokens: number | null;
+  outputTokens: number | null;
+};
+
+export type CallResult<T> = {
+  output?: T;
+  error?: string;
+  metric: CallMetric;
+};
+
+export type TaskResult = {
+  caseId: string;
+  repetition: number;
+  kind: CallKind;
+  output?: ReceiptExtraction | ReceiptRecommendation;
+  error?: string;
+  metric?: CallMetric;
+  costUsd: number | null;
+};
+
+export type EvalTask = {
+  testCase: GroundTruthCase;
+  repetition: number;
+  kind: CallKind;
+};

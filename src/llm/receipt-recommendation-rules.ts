@@ -1,0 +1,63 @@
+import type { ReceiptExtraction } from "./dto/receipt-extraction.dto.js";
+import { type ReceiptRecommendation } from "./dto/receipt-recommendation.dto.js";
+import type { ReceiptBudgetContext } from "./interfaces/receipt-budget-context.interface.js";
+import { RECEIPT_EXTRACTION_MODEL_ID } from "./llm.constants.js";
+
+export function applyReceiptRecommendationRules(
+  recommendation: Omit<ReceiptRecommendation, "model">,
+  receiptExtraction: ReceiptExtraction,
+  budgetContext: ReceiptBudgetContext,
+): ReceiptRecommendation {
+  const receiptAmountCents = budgetContext.receiptAmountCents;
+  const exceededBudget =
+    receiptAmountCents === null
+      ? undefined
+      : budgetContext.categoryBudgets.find(
+          (budget) =>
+            budget.categoryCode === recommendation.category &&
+            receiptAmountCents > budget.maxAmountCents &&
+            !budget.allowExceed,
+        );
+
+  const missingApprovalFields: string[] = [];
+  if (!receiptExtraction.issuer.cnpj?.trim()) {
+    missingApprovalFields.push("issuer CNPJ");
+  }
+  if (receiptExtraction.totals.total === null) {
+    missingApprovalFields.push("total amount");
+  }
+  if (!receiptExtraction.document.issuedAt?.trim()) {
+    missingApprovalFields.push("issue date");
+  }
+
+  const mustReview =
+    missingApprovalFields.length > 0 &&
+    recommendation.recommendation === "APPROVE";
+  const serverReason =
+    exceededBudget && receiptAmountCents !== null
+      ? `Automatic rejection: the ${exceededBudget.categoryCode} receipt amount (${formatReais(receiptAmountCents)}) exceeds the configured limit (${formatReais(exceededBudget.maxAmountCents)}), and exceeding it is not allowed.`
+      : mustReview
+        ? `Automatic review: approval is blocked because the receipt is missing ${missingApprovalFields.join(", ")}.`
+        : null;
+
+  return {
+    ...recommendation,
+    recommendation:
+      exceededBudget !== undefined
+        ? "REJECT"
+        : mustReview
+          ? "REVIEW"
+          : recommendation.recommendation,
+    reason: serverReason
+      ? `${serverReason} Model assessment: ${recommendation.reason}`
+      : recommendation.reason,
+    model: RECEIPT_EXTRACTION_MODEL_ID,
+  };
+}
+
+function formatReais(amountCents: number): string {
+  return new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  }).format(amountCents / 100);
+}
