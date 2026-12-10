@@ -12,6 +12,11 @@ receipt. Each run performs two independent measurements three times:
 - Recommendation sends the ground-truth extraction and budget context to the
   real recommendation prompt and server-side decision rules.
 
+The shared server-side rules downgrade an approval to review when required
+fields are missing, the issuer CNPJ check digits are invalid, or a required
+NF-e/NFC-e/CF-e SAT access key is missing, invalid, or inconsistent with the
+issuer CNPJ.
+
 Configure these environment variables in `.env` or the shell before running:
 
 | Variable                                   | Default  | Purpose                              |
@@ -30,7 +35,7 @@ the cap. A few already in-flight calls can still complete. Actual reported
 token usage is used to calculate costs.
 
 Reports are written to the ignored `eval-results/` directory. Each evaluation
-contains the expected and actual output, any error, and its measured cost.
-The summary shows generated extraction count, recommendation accuracy, failed
-calls, and total cost. Extraction results are saved for direct comparison; the
-runner does not assign a field-by-field extraction score.
+contains expected and actual outputs, field comparisons for extraction, the
+recommendation decision, any error, and measured cost. The summary includes
+per-field accuracy, invented extraction values, recommendation accuracy and
+confusion matrix, false approvals, and total cost.

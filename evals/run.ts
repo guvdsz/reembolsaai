@@ -4,9 +4,17 @@ import { resolve } from "node:path";
 import { RECEIPT_EXTRACTION_MODEL_ID } from "../src/llm/llm.constants.js";
 import { RECEIPT_EXTRACTION_PROMPT_VERSION } from "../src/llm/prompts/receipt-extraction.prompt.js";
 import { RECEIPT_RECOMMENDATION_PROMPT_VERSION } from "../src/llm/prompts/receipt-recommendation.prompt.js";
+import type { ReceiptExtraction } from "../src/llm/dto/receipt-extraction.dto.js";
 import { extractReceipt, recommendReceipt } from "./ai.js";
 import { groundTruthSchema, type GroundTruthCase } from "./schemas.js";
-import type { CallKind, CallMetric, EvalTask, TaskResult } from "./types.js";
+import type {
+  CallKind,
+  CallMetric,
+  EvalTask,
+  FieldComparison,
+  FieldName,
+  TaskResult,
+} from "./types.js";
 
 const repetitions = 3;
 const defaultParallelCalls = 3;
@@ -88,6 +96,89 @@ function estimateRunCost(
   );
 }
 
+const extractionFields: FieldName[] = [
+  "type",
+  "total",
+  "issuedAt",
+  "issuerCnpj",
+  "accessKey",
+  "recipientTaxId",
+  "itemCount",
+];
+
+function normalizeDigits(
+  value: string | number | null,
+): string | number | null {
+  return value === null ? null : String(value).replace(/\D/g, "");
+}
+
+function normalizeDate(value: string | number | null): string | number | null {
+  return typeof value === "string" ? value.slice(0, 10) : value;
+}
+
+function compareField(
+  field: FieldName,
+  expected: string | number | null,
+  actual: string | number | null,
+  equal: (
+    expected: string | number | null,
+    actual: string | number | null,
+  ) => boolean = (left, right) => left === right,
+): FieldComparison {
+  const status =
+    expected === null && actual !== null
+      ? "invented"
+      : equal(expected, actual)
+        ? "correct"
+        : "wrong";
+  return { field, expected, actual, status };
+}
+
+function compareExtraction(
+  expected: ReceiptExtraction,
+  actual: ReceiptExtraction,
+): FieldComparison[] {
+  return [
+    compareField("type", expected.type, actual.type),
+    compareField(
+      "total",
+      expected.totals.total,
+      actual.totals.total,
+      (left, right) =>
+        left === null || right === null
+          ? left === right
+          : typeof left === "number" &&
+            typeof right === "number" &&
+            Math.abs(left - right) <= 0.0100000001,
+    ),
+    compareField(
+      "issuedAt",
+      expected.document.issuedAt,
+      actual.document.issuedAt,
+      (left, right) => normalizeDate(left) === normalizeDate(right),
+    ),
+    compareField(
+      "issuerCnpj",
+      expected.issuer.cnpj,
+      actual.issuer.cnpj,
+      (left, right) => normalizeDigits(left) === normalizeDigits(right),
+    ),
+    compareField(
+      "accessKey",
+      expected.document.accessKey,
+      actual.document.accessKey,
+      (left, right) => normalizeDigits(left) === normalizeDigits(right),
+    ),
+    compareField(
+      "recipientTaxId",
+      expected.recipient?.taxId ?? null,
+      actual.recipient?.taxId ?? null,
+      (left, right) => normalizeDigits(left) === normalizeDigits(right),
+    ),
+    compareField("itemCount", expected.items.length, actual.items.length),
+  ];
+}
+
 function buildReport({
   cases,
   results,
@@ -102,9 +193,27 @@ function buildReport({
   spendLimitReached: boolean;
 }) {
   const casesById = new Map(cases.map((testCase) => [testCase.id, testCase]));
-  let generatedExtractions = 0;
+  const fieldCounts = new Map<
+    FieldName,
+    { correct: number; wrong: number; invented: number }
+  >(
+    extractionFields.map((field) => [
+      field,
+      { correct: 0, wrong: 0, invented: 0 },
+    ]),
+  );
+  const expectedAgainstObtained = {
+    APPROVE: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
+    REVIEW: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
+    REJECT: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
+  };
+  let extractionSamples = 0;
+  let comparedFields = 0;
+  let correctFields = 0;
+  let inventedValues = 0;
   let comparedRecommendations = 0;
   let correctRecommendations = 0;
+  let falseApprovals = 0;
 
   const evaluations = results.map((result) => {
     const testCase = casesById.get(result.caseId);
@@ -112,8 +221,37 @@ function buildReport({
       throw new Error(`Unknown evaluation case: ${result.caseId}`);
     }
 
-    if (result.kind === "extraction" && result.output) {
-      generatedExtractions += 1;
+    let fieldComparisons: FieldComparison[] | null = null;
+    let recommendationComparison: {
+      expected: string;
+      actual: string;
+      correct: boolean;
+    } | null = null;
+
+    if (
+      result.kind === "extraction" &&
+      result.output &&
+      "totals" in result.output
+    ) {
+      extractionSamples += 1;
+      fieldComparisons = compareExtraction(
+        testCase.expected.extraction,
+        result.output,
+      );
+      for (const comparison of fieldComparisons) {
+        const counts = fieldCounts.get(comparison.field);
+        if (!counts) {
+          throw new Error(`Missing extraction metric: ${comparison.field}`);
+        }
+        counts[comparison.status] += 1;
+        comparedFields += 1;
+        if (comparison.status === "correct") {
+          correctFields += 1;
+        }
+        if (comparison.status === "invented") {
+          inventedValues += 1;
+        }
+      }
     }
 
     if (
@@ -121,13 +259,18 @@ function buildReport({
       result.output &&
       "recommendation" in result.output
     ) {
+      const expected = testCase.expected.recommendation.recommendation;
+      const actual = result.output.recommendation;
       comparedRecommendations += 1;
-      if (
-        result.output.recommendation ===
-        testCase.expected.recommendation.recommendation
-      ) {
+      expectedAgainstObtained[expected][actual] += 1;
+      const correct = actual === expected;
+      if (correct) {
         correctRecommendations += 1;
       }
+      if (expected !== "APPROVE" && actual === "APPROVE") {
+        falseApprovals += 1;
+      }
+      recommendationComparison = { expected, actual, correct };
     }
 
     return {
@@ -139,6 +282,8 @@ function buildReport({
           ? testCase.expected.extraction
           : testCase.expected.recommendation,
       actual: result.output ?? null,
+      fieldComparisons,
+      recommendationComparison,
       error: result.error ?? null,
       costUsd: result.costUsd,
     };
@@ -148,6 +293,22 @@ function buildReport({
   const measuredCostUsd = results.reduce(
     (total, result) => total + (result.costUsd ?? 0),
     0,
+  );
+  const extractionAccuracy =
+    comparedFields === 0 ? 0 : (correctFields / comparedFields) * 100;
+  const fields = Object.fromEntries(
+    [...fieldCounts].map(([field, counts]) => {
+      const compared = counts.correct + counts.wrong + counts.invented;
+      return [
+        field,
+        {
+          ...counts,
+          compared,
+          accuracyPercent:
+            compared === 0 ? 0 : (counts.correct / compared) * 100,
+        },
+      ];
+    }),
   );
 
   return {
@@ -164,16 +325,23 @@ function buildReport({
         errors,
       },
       extraction: {
-        generated: generatedExtractions,
+        successfulSamples: extractionSamples,
         attempted: cases.length * repetitions,
+        comparedFields,
+        correctFields,
+        inventedValues,
+        accuracyPercent: extractionAccuracy,
+        fields,
       },
       recommendation: {
         correct: correctRecommendations,
         compared: comparedRecommendations,
         accuracyPercent:
           comparedRecommendations === 0
-            ? null
+            ? 0
             : (correctRecommendations / comparedRecommendations) * 100,
+        expectedAgainstObtained,
+        falseApprovals,
       },
       cost: {
         estimatedUsd: estimatedCostUsd,
@@ -330,7 +498,10 @@ async function main(): Promise<void> {
   const accuracy = report.summary.recommendation.accuracyPercent;
   console.log(`Evaluation report saved to ${resultPath}`);
   console.log(
-    `Recommendation accuracy: ${accuracy === null ? "n/a" : `${accuracy.toFixed(1)}%`}; ` +
+    `Extraction field accuracy: ${report.summary.extraction.accuracyPercent.toFixed(1)}% ` +
+      `(${report.summary.extraction.inventedValues} invented values); ` +
+      `recommendation accuracy: ${accuracy.toFixed(1)}% ` +
+      `(${report.summary.recommendation.falseApprovals} false approvals); ` +
       `measured cost: $${report.summary.cost.measuredUsd.toFixed(4)}.`,
   );
   if (report.summary.calls.errors > 0 || spendLimitReached) {

@@ -1,30 +1,24 @@
 import { Inject, Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import {
-  generateText,
   NoObjectGeneratedError,
-  Output,
   type LanguageModel,
   type LanguageModelUsage,
 } from "ai";
 import { Problem } from "../common/filters/problem.filter.js";
 import { LlmCallType } from "../prisma/generated/enums.js";
 import { PrismaService } from "../prisma/prisma.service.js";
-import {
-  receiptRecommendationSchema,
-  type ReceiptRecommendation,
-} from "./dto/receipt-recommendation.dto.js";
-import {
-  receiptExtractionSchema,
-  type ReceiptExtraction,
-} from "./dto/receipt-extraction.dto.js";
+import { type ReceiptRecommendation } from "./dto/receipt-recommendation.dto.js";
+import { type ReceiptExtraction } from "./dto/receipt-extraction.dto.js";
 import type { ExtractReceiptInput } from "./interfaces/extract-receipt-input.interface.js";
 import type { ReceiptBudgetContext } from "./interfaces/receipt-budget-context.interface.js";
 import type { RecordLlmCallInput } from "./interfaces/record-llm-call-input.interface.js";
 import { RECEIPT_EXTRACTION_MODEL } from "./llm.constants.js";
-import { RECEIPT_EXTRACTION_PROMPT } from "./prompts/receipt-extraction.prompt.js";
-import { RECEIPT_RECOMMENDATION_PROMPT } from "./prompts/receipt-recommendation.prompt.js";
 import { applyReceiptRecommendationRules } from "./receipt-recommendation-rules.js";
+import {
+  generateReceiptExtraction,
+  generateReceiptRecommendation,
+} from "./receipt-ai.js";
 
 @Injectable()
 export class LlmService {
@@ -57,26 +51,11 @@ export class LlmService {
     let success = false;
 
     try {
-      const result = await generateText({
-        model: this.extractionModel,
-        timeout: this.timeoutMs,
-        output: Output.object({ schema: receiptExtractionSchema }),
-        allowSystemInMessages: true,
-        messages: [
-          { role: "system", content: RECEIPT_EXTRACTION_PROMPT },
-          {
-            role: "user",
-            content: [
-              {
-                type: "file",
-                data: file.data,
-                mediaType: file.mediaType,
-                filename: file.filename,
-              },
-            ],
-          },
-        ],
-      });
+      const result = await generateReceiptExtraction(
+        this.extractionModel,
+        file,
+        this.timeoutMs,
+      );
       usage = result.usage;
       const output = result.output;
       success = true;
@@ -121,19 +100,12 @@ export class LlmService {
     let usage: LanguageModelUsage | undefined;
     let success = false;
     try {
-      const result = await generateText({
-        model: this.extractionModel,
-        timeout: this.timeoutMs,
-        output: Output.object({ schema: receiptRecommendationSchema }),
-        allowSystemInMessages: true,
-        messages: [
-          { role: "system", content: RECEIPT_RECOMMENDATION_PROMPT },
-          {
-            role: "user",
-            content: JSON.stringify({ receiptExtraction, budgetContext }),
-          },
-        ],
-      });
+      const result = await generateReceiptRecommendation(
+        this.extractionModel,
+        receiptExtraction,
+        budgetContext,
+        this.timeoutMs,
+      );
 
       usage = result.usage;
       success = true;

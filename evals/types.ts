@@ -30,3 +30,19 @@ export type EvalTask = {
   repetition: number;
   kind: CallKind;
 };
+
+export type FieldName =
+  | "type"
+  | "total"
+  | "issuedAt"
+  | "issuerCnpj"
+  | "accessKey"
+  | "recipientTaxId"
+  | "itemCount";
+
+export type FieldComparison = {
+  field: FieldName;
+  expected: string | number | null;
+  actual: string | number | null;
+  status: "correct" | "wrong" | "invented";
+};

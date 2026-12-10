@@ -2,6 +2,10 @@ import type { ReceiptExtraction } from "./dto/receipt-extraction.dto.js";
 import { type ReceiptRecommendation } from "./dto/receipt-recommendation.dto.js";
 import type { ReceiptBudgetContext } from "./interfaces/receipt-budget-context.interface.js";
 import { RECEIPT_EXTRACTION_MODEL_ID } from "./llm.constants.js";
+import {
+  isValidCnpj,
+  isValidFiscalAccessKey,
+} from "./receipt-document-validation.js";
 
 export function applyReceiptRecommendationRules(
   recommendation: Omit<ReceiptRecommendation, "model">,
@@ -20,8 +24,25 @@ export function applyReceiptRecommendationRules(
         );
 
   const missingApprovalFields: string[] = [];
-  if (!receiptExtraction.issuer.cnpj?.trim()) {
+  const issuerCnpj = receiptExtraction.issuer.cnpj;
+  if (!issuerCnpj?.trim()) {
     missingApprovalFields.push("issuer CNPJ");
+  } else if (!isValidCnpj(issuerCnpj)) {
+    missingApprovalFields.push("issuer CNPJ has invalid check digits");
+  }
+
+  const fiscalDocumentRequiresAccessKey = [
+    "NF-e",
+    "NFC-e",
+    "CF-e SAT",
+  ].includes(receiptExtraction.type);
+  const accessKey = receiptExtraction.document.accessKey;
+  if (fiscalDocumentRequiresAccessKey && !accessKey) {
+    missingApprovalFields.push("fiscal access key is missing");
+  } else if (accessKey && !isValidFiscalAccessKey(accessKey, issuerCnpj)) {
+    missingApprovalFields.push(
+      "fiscal access key is invalid or does not match the issuer CNPJ",
+    );
   }
   if (receiptExtraction.totals.total === null) {
     missingApprovalFields.push("total amount");

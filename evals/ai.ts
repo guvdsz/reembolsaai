@@ -1,21 +1,14 @@
 import { openai } from "@ai-sdk/openai";
-import {
-  generateText,
-  NoObjectGeneratedError,
-  Output,
-  type LanguageModelUsage,
-} from "ai";
+import { NoObjectGeneratedError, type LanguageModelUsage } from "ai";
 import type { ReceiptExtraction } from "../src/llm/dto/receipt-extraction.dto.js";
-import { receiptExtractionSchema } from "../src/llm/dto/receipt-extraction.dto.js";
-import {
-  receiptRecommendationSchema,
-  type ReceiptRecommendation,
-} from "../src/llm/dto/receipt-recommendation.dto.js";
+import type { ReceiptRecommendation } from "../src/llm/dto/receipt-recommendation.dto.js";
 import type { ReceiptBudgetContext } from "../src/llm/interfaces/receipt-budget-context.interface.js";
 import { RECEIPT_EXTRACTION_MODEL_ID } from "../src/llm/llm.constants.js";
-import { RECEIPT_EXTRACTION_PROMPT } from "../src/llm/prompts/receipt-extraction.prompt.js";
-import { RECEIPT_RECOMMENDATION_PROMPT } from "../src/llm/prompts/receipt-recommendation.prompt.js";
 import { applyReceiptRecommendationRules } from "../src/llm/receipt-recommendation-rules.js";
+import {
+  generateReceiptExtraction,
+  generateReceiptRecommendation,
+} from "../src/llm/receipt-ai.js";
 import type { CallMetric, CallResult } from "./types.js";
 
 const model = openai(RECEIPT_EXTRACTION_MODEL_ID);
@@ -59,26 +52,11 @@ export function extractReceipt(
   timeoutMs: number,
 ): Promise<CallResult<ReceiptExtraction>> {
   return measureCall(() =>
-    generateText({
+    generateReceiptExtraction(
       model,
-      timeout: timeoutMs,
-      output: Output.object({ schema: receiptExtractionSchema }),
-      allowSystemInMessages: true,
-      messages: [
-        { role: "system", content: RECEIPT_EXTRACTION_PROMPT },
-        {
-          role: "user",
-          content: [
-            {
-              type: "file",
-              data: file.data,
-              mediaType: "image/png",
-              filename: file.filename,
-            },
-          ],
-        },
-      ],
-    }),
+      { ...file, mediaType: "image/png" },
+      timeoutMs,
+    ),
   );
 }
 
@@ -88,19 +66,12 @@ export async function recommendReceipt(
   timeoutMs: number,
 ): Promise<CallResult<ReceiptRecommendation>> {
   const result = await measureCall(() =>
-    generateText({
+    generateReceiptRecommendation(
       model,
-      timeout: timeoutMs,
-      output: Output.object({ schema: receiptRecommendationSchema }),
-      allowSystemInMessages: true,
-      messages: [
-        { role: "system", content: RECEIPT_RECOMMENDATION_PROMPT },
-        {
-          role: "user",
-          content: JSON.stringify({ receiptExtraction, budgetContext }),
-        },
-      ],
-    }),
+      receiptExtraction,
+      budgetContext,
+      timeoutMs,
+    ),
   );
 
   if (result.output === undefined) {

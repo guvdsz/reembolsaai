@@ -611,8 +611,8 @@
         ]
       },
       "recommendation": {
-        "recommendation": "APPROVE",
-        "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+        "recommendation": "REVIEW",
+        "reason": "The receipt includes beer marked as potentially non-reimbursable, so reimbursement eligibility requires review.",
         "category": "MEALS"
       }
     }
@@ -1010,8 +1010,8 @@
         ]
       },
       "recommendation": {
-        "recommendation": "APPROVE",
-        "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+        "recommendation": "REVIEW",
+        "reason": "The lodging receipt includes minibar consumption, which may be a personal non-reimbursable expense and requires review.",
         "category": "LODGING"
       }
     }
