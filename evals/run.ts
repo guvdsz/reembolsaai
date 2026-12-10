@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { RECEIPT_EXTRACTION_MODEL_ID } from "../src/llm/llm.constants.js";
 import { RECEIPT_EXTRACTION_PROMPT_VERSION } from "../src/llm/prompts/receipt-extraction.prompt.js";
 import { RECEIPT_RECOMMENDATION_PROMPT_VERSION } from "../src/llm/prompts/receipt-recommendation.prompt.js";
@@ -84,7 +85,7 @@ function estimateRunCost(
   outputPrice: number,
 ): number {
   const callsPerKind = caseCount * repetitions;
-  const estimateFor = (kind: CallKind) => {
+  const estimateFor = (kind: "extraction" | "recommendation") => {
     const tokens = tokenEstimate[kind];
     return (
       (tokens.input * inputPrice + tokens.output * outputPrice) / 1_000_000
@@ -92,7 +93,8 @@ function estimateRunCost(
   };
 
   return (
-    callsPerKind * (estimateFor("extraction") + estimateFor("recommendation"))
+    callsPerKind *
+    (estimateFor("extraction") + 2 * estimateFor("recommendation"))
   );
 }
 
@@ -179,7 +181,7 @@ function compareExtraction(
   ];
 }
 
-function buildReport({
+export function buildReport({
   cases,
   results,
   estimatedCostUsd,
@@ -207,6 +209,11 @@ function buildReport({
     REVIEW: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
     REJECT: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
   };
+  const endToEndExpectedAgainstObtained = {
+    APPROVE: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
+    REVIEW: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
+    REJECT: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
+  };
   let extractionSamples = 0;
   let comparedFields = 0;
   let correctFields = 0;
@@ -214,6 +221,9 @@ function buildReport({
   let comparedRecommendations = 0;
   let correctRecommendations = 0;
   let falseApprovals = 0;
+  let comparedEndToEndRecommendations = 0;
+  let correctEndToEndRecommendations = 0;
+  let endToEndFalseApprovals = 0;
 
   const evaluations = results.map((result) => {
     const testCase = casesById.get(result.caseId);
@@ -255,20 +265,32 @@ function buildReport({
     }
 
     if (
-      result.kind === "recommendation" &&
+      (result.kind === "recommendation" ||
+        result.kind === "endToEndRecommendation") &&
       result.output &&
       "recommendation" in result.output
     ) {
       const expected = testCase.expected.recommendation.recommendation;
       const actual = result.output.recommendation;
-      comparedRecommendations += 1;
-      expectedAgainstObtained[expected][actual] += 1;
       const correct = actual === expected;
-      if (correct) {
-        correctRecommendations += 1;
-      }
-      if (expected !== "APPROVE" && actual === "APPROVE") {
-        falseApprovals += 1;
+      if (result.kind === "recommendation") {
+        comparedRecommendations += 1;
+        expectedAgainstObtained[expected][actual] += 1;
+        if (correct) {
+          correctRecommendations += 1;
+        }
+        if (expected !== "APPROVE" && actual === "APPROVE") {
+          falseApprovals += 1;
+        }
+      } else {
+        comparedEndToEndRecommendations += 1;
+        endToEndExpectedAgainstObtained[expected][actual] += 1;
+        if (correct) {
+          correctEndToEndRecommendations += 1;
+        }
+        if (expected !== "APPROVE" && actual === "APPROVE") {
+          endToEndFalseApprovals += 1;
+        }
       }
       recommendationComparison = { expected, actual, correct };
     }
@@ -290,6 +312,10 @@ function buildReport({
   });
 
   const errors = results.filter((result) => result.error).length;
+  const endToEndCallCount = results.filter(
+    (result) => result.kind === "endToEndRecommendation",
+  ).length;
+  const endToEndAttempted = cases.length * repetitions;
   const measuredCostUsd = results.reduce(
     (total, result) => total + (result.costUsd ?? 0),
     0,
@@ -320,9 +346,10 @@ function buildReport({
     },
     summary: {
       calls: {
-        expected: cases.length * repetitions * 2,
+        expected: cases.length * repetitions * 3,
         completed: results.length,
         errors,
+        notRun: cases.length * repetitions * 3 - results.length,
       },
       extraction: {
         successfulSamples: extractionSamples,
@@ -342,6 +369,23 @@ function buildReport({
             : (correctRecommendations / comparedRecommendations) * 100,
         expectedAgainstObtained,
         falseApprovals,
+      },
+      endToEndRecommendation: {
+        correct: correctEndToEndRecommendations,
+        compared: comparedEndToEndRecommendations,
+        expected: endToEndAttempted,
+        notRun: endToEndAttempted - endToEndCallCount,
+        errors: results.filter(
+          (result) => result.kind === "endToEndRecommendation" && result.error,
+        ).length,
+        accuracyPercent:
+          comparedEndToEndRecommendations === 0
+            ? 0
+            : (correctEndToEndRecommendations /
+                comparedEndToEndRecommendations) *
+              100,
+        expectedAgainstObtained: endToEndExpectedAgainstObtained,
+        falseApprovals: endToEndFalseApprovals,
       },
       cost: {
         estimatedUsd: estimatedCostUsd,
@@ -396,10 +440,7 @@ async function main(): Promise<void> {
   const tasks: EvalTask[] = [];
   for (const testCase of cases) {
     for (let repetition = 1; repetition <= repetitions; repetition += 1) {
-      tasks.push(
-        { testCase, repetition, kind: "extraction" },
-        { testCase, repetition, kind: "recommendation" },
-      );
+      tasks.push({ testCase, repetition });
     }
   }
 
@@ -416,65 +457,90 @@ async function main(): Promise<void> {
         return;
       }
 
-      let output: TaskResult["output"];
-      let metric: CallMetric | undefined;
-      let error: string | undefined;
+      async function runCall<T extends TaskResult["output"]>(
+        kind: CallKind,
+        run: () => Promise<{
+          output?: T;
+          error?: string;
+          metric: CallMetric;
+        }>,
+      ): Promise<T | undefined> {
+        if (spendLimitReached) {
+          return undefined;
+        }
 
-      try {
-        if (task.kind === "extraction") {
+        let output: T | undefined;
+        let metric: CallMetric | undefined;
+        let error: string | undefined;
+        try {
+          const result = await run();
+          output = result.output;
+          metric = result.metric;
+          error = result.error;
+        } catch (cause) {
+          error =
+            cause instanceof Error
+              ? `${cause.name}: ${cause.message}`
+              : String(cause);
+        }
+
+        if (error) {
+          error = redactSecrets(error);
+        } else if (output === undefined) {
+          error = "AI call returned no output.";
+        }
+
+        const costUsd = metric
+          ? costFor(metric, inputPrice, outputPrice)
+          : null;
+        if (costUsd !== null) {
+          spentUsd += costUsd;
+          if (spentUsd >= maxCostUsd) {
+            spendLimitReached = true;
+          }
+        }
+
+        results.push({
+          caseId: task.testCase.id,
+          repetition: task.repetition,
+          kind,
+          ...(output === undefined ? {} : { output }),
+          ...(error === undefined ? {} : { error }),
+          ...(metric === undefined ? {} : { metric }),
+          costUsd,
+        });
+        console.log(
+          `${task.testCase.id} run ${task.repetition} ${kind}: ${error ? `ERROR ${error}` : "done"}`,
+        );
+        return output;
+      }
+
+      const extraction = await runCall<ReceiptExtraction>(
+        "extraction",
+        async () => {
           const data = await readFile(
             resolve(examplesDir, `${task.testCase.id}.png`),
           );
-          const result = await extractReceipt(
+          return extractReceipt(
             { data, filename: `${task.testCase.id}.png` },
             timeoutMs,
           );
-          output = result.output;
-          metric = result.metric;
-          error = result.error;
-        } else {
-          const result = await recommendReceipt(
-            task.testCase.expected.extraction,
-            task.testCase.budgetContext,
-            timeoutMs,
-          );
-          output = result.output;
-          metric = result.metric;
-          error = result.error;
-        }
-      } catch (cause) {
-        error =
-          cause instanceof Error
-            ? `${cause.name}: ${cause.message}`
-            : String(cause);
-      }
-
-      if (error) {
-        error = redactSecrets(error);
-      } else if (output === undefined) {
-        error = "AI call returned no output.";
-      }
-
-      const costUsd = metric ? costFor(metric, inputPrice, outputPrice) : null;
-      if (costUsd !== null) {
-        spentUsd += costUsd;
-        if (spentUsd >= maxCostUsd) {
-          spendLimitReached = true;
-        }
-      }
-
-      results.push({
-        caseId: task.testCase.id,
-        repetition: task.repetition,
-        kind: task.kind,
-        ...(output === undefined ? {} : { output }),
-        ...(error === undefined ? {} : { error }),
-        ...(metric === undefined ? {} : { metric }),
-        costUsd,
-      });
-      console.log(
-        `${task.testCase.id} run ${task.repetition} ${task.kind}: ${error ? `ERROR ${error}` : "done"}`,
+        },
       );
+
+      await runCall("recommendation", () =>
+        recommendReceipt(
+          task.testCase.expected.extraction,
+          task.testCase.budgetContext,
+          timeoutMs,
+        ),
+      );
+
+      if (extraction !== undefined) {
+        await runCall("endToEndRecommendation", () =>
+          recommendReceipt(extraction, task.testCase.budgetContext, timeoutMs),
+        );
+      }
     }
   }
 
@@ -496,12 +562,16 @@ async function main(): Promise<void> {
   await writeFile(resultPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 
   const accuracy = report.summary.recommendation.accuracyPercent;
+  const endToEndAccuracy =
+    report.summary.endToEndRecommendation.accuracyPercent;
   console.log(`Evaluation report saved to ${resultPath}`);
   console.log(
     `Extraction field accuracy: ${report.summary.extraction.accuracyPercent.toFixed(1)}% ` +
       `(${report.summary.extraction.inventedValues} invented values); ` +
       `recommendation accuracy: ${accuracy.toFixed(1)}% ` +
       `(${report.summary.recommendation.falseApprovals} false approvals); ` +
+      `end-to-end recommendation accuracy: ${endToEndAccuracy.toFixed(1)}% ` +
+      `(${report.summary.endToEndRecommendation.falseApprovals} false approvals); ` +
       `measured cost: $${report.summary.cost.measuredUsd.toFixed(4)}.`,
   );
   if (report.summary.calls.errors > 0 || spendLimitReached) {
@@ -509,9 +579,16 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch((error: unknown) => {
-  const message =
-    error instanceof Error ? `${error.name}: ${error.message}` : String(error);
-  console.error(redactSecrets(message));
-  process.exitCode = 1;
-});
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(resolve(process.argv[1])).href
+) {
+  main().catch((error: unknown) => {
+    const message =
+      error instanceof Error
+        ? `${error.name}: ${error.message}`
+        : String(error);
+    console.error(redactSecrets(message));
+    process.exitCode = 1;
+  });
+}

@@ -6,11 +6,34 @@ with the configured OpenAI model; it does not start the Nest application or
 write `LlmCall` records to a database.
 
 The ground truth specifies a recommendation and budget context for every
-receipt. Each run performs two independent measurements three times:
+receipt. Each run performs three measurements three times:
 
 - Extraction sends the PNG to the real extraction prompt and schema.
 - Recommendation sends the ground-truth extraction and budget context to the
-  real recommendation prompt and server-side decision rules.
+  real recommendation prompt and server-side decision rules. This isolates
+  recommendation quality from extraction errors.
+- End-to-end recommendation sends the extraction model's output and the same
+  budget context through that recommendation flow. This captures the combined
+  effect of extraction and recommendation on the final decision.
+
+The original 15 cases remain a regression set for the deterministic check-digit
+rules. The evaluation showed six false approvals because the model did not
+validate check digits; moving that validation into code reduced false approvals
+to zero on that set. This is a regression result, not evidence of performance on
+unseen receipts. The corpus currently has 15 receipts; add 15 independently
+sourced, authorized cases before reporting performance on unseen data. Image
+variants of existing receipts should not be counted as independent cases.
+
+Known validation limitations:
+
+- `isValidCnpj` currently accepts numeric CNPJs only. Receita Federal says the
+  first alphanumeric CNPJ was implemented on 31 July 2026; new registrations
+  with alphanumeric CNPJs can therefore be sent to review until this validator
+  is updated. See [Receita Federal's CNPJ Alfanumérico timeline](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/programas-e-atividades/cnpj-alfanumerico).
+- If an NFS-e extraction includes an access key, the current rule treats it as
+  an NF-e/NFC-e/CF-e SAT 44-digit key. National NFS-e identifiers use a
+  different format, so such receipts can be sent to review. The current eval
+  has no case covering this.
 
 The shared server-side rules downgrade an approval to review when required
 fields are missing, the issuer CNPJ check digits are invalid, or a required
@@ -35,7 +58,8 @@ the cap. A few already in-flight calls can still complete. Actual reported
 token usage is used to calculate costs.
 
 Reports are written to the ignored `eval-results/` directory. Each evaluation
-contains expected and actual outputs, field comparisons for extraction, the
-recommendation decision, any error, and measured cost. The summary includes
-per-field accuracy, invented extraction values, recommendation accuracy and
-confusion matrix, false approvals, and total cost.
+contains expected and actual outputs, field comparisons for extraction, both
+recommendation decisions, any error, and measured cost. The summary includes
+per-field accuracy, invented extraction values, separate recommendation and
+end-to-end accuracy/confusion matrices/false approvals, calls not run, and
+total cost. The cost estimate includes all three model calls per sample.

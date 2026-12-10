@@ -2,7 +2,8 @@ import type { ReceiptExtraction } from "../src/llm/dto/receipt-extraction.dto.js
 import type { ReceiptRecommendation } from "../src/llm/dto/receipt-recommendation.dto.js";
 import type { GroundTruthCase } from "./schemas.js";
 
-export type CallKind = "extraction" | "recommendation";
+export type CallKind =
+  "extraction" | "recommendation" | "endToEndRecommendation";
 
 export type CallMetric = {
   inputTokens: number | null;
@@ -28,7 +29,6 @@ export type TaskResult = {
 export type EvalTask = {
   testCase: GroundTruthCase;
   repetition: number;
-  kind: CallKind;
 };
 
 export type FieldName =
