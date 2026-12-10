@@ -7,7 +7,7 @@ RUN npm ci
 
 FROM build-dependencies AS build
 
-COPY prisma/schema.prisma ./prisma/schema.prisma
+COPY prisma ./prisma
 COPY prisma7.config.ts nest-cli.json tsconfig.json tsconfig.build.json ./
 COPY src ./src
 
