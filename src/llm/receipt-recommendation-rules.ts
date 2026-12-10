@@ -23,12 +23,12 @@ export function applyReceiptRecommendationRules(
             !budget.allowExceed,
         );
 
-  const missingApprovalFields: string[] = [];
+  const approvalBlockers: string[] = [];
   const issuerCnpj = receiptExtraction.issuer.cnpj;
   if (!issuerCnpj?.trim()) {
-    missingApprovalFields.push("issuer CNPJ");
+    approvalBlockers.push("issuer CNPJ is missing");
   } else if (!isValidCnpj(issuerCnpj)) {
-    missingApprovalFields.push("issuer CNPJ has invalid check digits");
+    approvalBlockers.push("issuer CNPJ has invalid check digits");
   }
 
   const fiscalDocumentRequiresAccessKey = [
@@ -38,27 +38,27 @@ export function applyReceiptRecommendationRules(
   ].includes(receiptExtraction.type);
   const accessKey = receiptExtraction.document.accessKey;
   if (fiscalDocumentRequiresAccessKey && !accessKey) {
-    missingApprovalFields.push("fiscal access key is missing");
+    approvalBlockers.push("fiscal access key is missing");
   } else if (accessKey && !isValidFiscalAccessKey(accessKey, issuerCnpj)) {
-    missingApprovalFields.push(
+    approvalBlockers.push(
       "fiscal access key is invalid or does not match the issuer CNPJ",
     );
   }
+
   if (receiptExtraction.totals.total === null) {
-    missingApprovalFields.push("total amount");
+    approvalBlockers.push("total amount is missing");
   }
   if (!receiptExtraction.document.issuedAt?.trim()) {
-    missingApprovalFields.push("issue date");
+    approvalBlockers.push("issue date is missing");
   }
 
   const mustReview =
-    missingApprovalFields.length > 0 &&
-    recommendation.recommendation === "APPROVE";
+    approvalBlockers.length > 0 && recommendation.recommendation === "APPROVE";
   const serverReason =
     exceededBudget && receiptAmountCents !== null
       ? `Automatic rejection: the ${exceededBudget.categoryCode} receipt amount (${formatReais(receiptAmountCents)}) exceeds the configured limit (${formatReais(exceededBudget.maxAmountCents)}), and exceeding it is not allowed.`
       : mustReview
-        ? `Automatic review: approval is blocked because the receipt is missing ${missingApprovalFields.join(", ")}.`
+        ? `Automatic review: approval is blocked because required receipt information is missing or invalid: ${approvalBlockers.join(", ")}.`
         : null;
 
   return {
