@@ -45,6 +45,14 @@ describe("CompanyService", () => {
     );
   });
 
+  it("reports a missing company in Brazilian Portuguese", async () => {
+    prisma.company.findFirst.mockResolvedValue(null);
+
+    await expect(service.findOne("company-id")).rejects.toMatchObject({
+      message: "Empresa não encontrada.",
+    });
+  });
+
   it("soft-deletes a company and invalidates its users' refresh tokens", async () => {
     transaction.company.updateMany.mockResolvedValue({ count: 1 });
     transaction.user.updateMany.mockResolvedValue({ count: 2 });

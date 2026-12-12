@@ -87,13 +87,16 @@ export class CompanyService {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === "P2002"
       ) {
-        throw new Problem("email-taken", "Company email is already in use");
+        throw new Problem(
+          "email-taken",
+          "Já existe uma empresa cadastrada com este e-mail.",
+        );
       }
       throw error;
     }
   }
 
   private notFound() {
-    return new Problem("not-found", "Company not found");
+    return new Problem("not-found", "Empresa não encontrada.");
   }
 }
