@@ -142,6 +142,12 @@ tokens de atualização duram 7 dias.
 A documentação interativa fica em `/docs`, e a especificação OpenAPI gerada a
 partir do código, em `/openapi.yaml` e `/openapi.json`.
 
+A API limita as requisições a 60 por minuto, contadas por usuário autenticado
+ou, sem autenticação, por IP. `POST /auth/login` e `POST /auth/refresh` aceitam
+5 por minuto; o envio e o reprocessamento de comprovantes, 10 por minuto. Acima
+do limite, a resposta é `429` em `application/problem+json`, com o cabeçalho
+`Retry-After` e o campo `retryAfter` em segundos.
+
 | Método   | Caminho                                       | Acesso          | Descrição                                                                                                                                                      |
 | -------- | --------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `POST`   | `/auth/register`                              | Gestor          | Cadastra um funcionário em uma empresa ativa.                                                                                                                  |
@@ -397,6 +403,12 @@ Protected endpoints require an access token in the `Authorization: Bearer
 
 Interactive documentation is served at `/docs`, and the OpenAPI specification
 generated from the code at `/openapi.yaml` and `/openapi.json`.
+
+The API allows 60 requests per minute, counted per authenticated user or, when
+unauthenticated, per IP. `POST /auth/login` and `POST /auth/refresh` allow 5 per
+minute; receipt submission and reprocessing allow 10 per minute. Beyond the
+limit the response is `429` as `application/problem+json`, with a `Retry-After`
+header and a `retryAfter` field in seconds.
 
 | Method | Path                                         | Access        | Description                                                                                                                                                    |
 | ------ | -------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |

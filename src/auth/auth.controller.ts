@@ -1,9 +1,11 @@
 import { Body, Controller, Get, HttpCode, Post } from "@nestjs/common";
 import { ApiBody, ApiTags } from "@nestjs/swagger";
+import { Throttle } from "@nestjs/throttler";
 import { Public } from "../common/decorators/public.decorator.js";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import { Roles } from "../common/decorators/roles.decorator.js";
 import { Role } from "../prisma/generated/enums.js";
+import { AUTH_RATE_LIMIT } from "../rate-limit/rate-limit.module.js";
 import { AuthService } from "./auth.service.js";
 import { loginDtoSchema, type LoginDto } from "./dto/login.dto.js";
 import { registerDtoSchema, type RegisterDto } from "./dto/register.dto.js";
@@ -13,6 +15,7 @@ import { registerDtoSchema, type RegisterDto } from "./dto/register.dto.js";
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
+  @Throttle({ default: AUTH_RATE_LIMIT })
   @Public()
   @Post("login")
   @HttpCode(200)
@@ -33,6 +36,7 @@ export class AuthController {
       properties: { refreshToken: { type: "string" } },
     },
   })
+  @Throttle({ default: AUTH_RATE_LIMIT })
   @Public()
   @Post("refresh")
   refresh(@Body("refreshToken") refreshToken: string) {
