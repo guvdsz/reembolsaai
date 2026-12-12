@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import { PrismaModule } from "../prisma/prsima.module.js";
+import { PrismaModule } from "../prisma/prisma.module.js";
 import { LlmService } from "./llm.service.js";
 
 @Module({

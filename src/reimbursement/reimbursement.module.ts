@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common";
 import { LlmModule } from "../llm/llm.module.js";
-import { PrismaModule } from "../prisma/prsima.module.js";
+import { PrismaModule } from "../prisma/prisma.module.js";
 import { StorageModule } from "../storage/storage.module.js";
 import { BudgetService } from "./budget.service.js";
 import { ReimbursementController } from "./reimbursement.controller.js";

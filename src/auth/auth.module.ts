@@ -1,5 +1,5 @@
 import { Module } from "@nestjs/common";
-import { PrismaModule } from "../prisma/prsima.module.js";
+import { PrismaModule } from "../prisma/prisma.module.js";
 import { TokenService } from "../token/token.service.js";
 import { AuthService } from "./auth.service.js";
 import { AuthController } from "./auth.controller.js";
