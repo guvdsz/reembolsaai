@@ -5,6 +5,7 @@ import { Prisma } from "../prisma/generated/client.js";
 import {
   DecisionType,
   ReimbursementStatus,
+  type Recommendation,
 } from "../prisma/generated/enums.js";
 import { LlmService } from "../llm/llm.service.js";
 import type { ReceiptExtraction } from "../llm/dto/receipt-extraction.dto.js";
@@ -13,6 +14,11 @@ import { PrismaService } from "../prisma/prisma.service.js";
 import { Role } from "../prisma/generated/enums.js";
 import { BudgetService } from "./budget.service.js";
 import type { Reimbursement } from "../prisma/generated/client.js";
+
+export type ReimbursementWithRecommendation = Reimbursement & {
+  recommendation: Recommendation;
+  reason: string;
+};
 
 type ReceiptAnalysisDecision = Omit<ReceiptRecommendation, "category"> & {
   category?: ReceiptRecommendation["category"];
@@ -133,7 +139,7 @@ export class ReimbursementService {
   async processReceipt(
     reimbursement: Pick<Reimbursement, "id" | "companyId">,
     file: { data: Buffer; mediaType: string; filename: string },
-  ): Promise<Reimbursement> {
+  ): Promise<ReimbursementWithRecommendation> {
     let receiptExtraction: ReceiptExtraction;
 
     try {
@@ -304,7 +310,13 @@ export class ReimbursementService {
             select: { id: true },
           },
           proposals: {
-            select: { id: true },
+            select: {
+              id: true,
+              recommendation: true,
+              reason: true,
+              createdAt: true,
+            },
+            orderBy: { createdAt: "desc" },
           },
         },
       }),
@@ -314,10 +326,13 @@ export class ReimbursementService {
     return {
       items: reimbursements.map((reimbursement) => {
         const { decision, proposals, ...item } = reimbursement;
+        const latestProposal = proposals[0];
         return {
           ...item,
+          recommendation: latestProposal?.recommendation ?? null,
+          reason: latestProposal?.reason ?? null,
           decisions: decision ? [{ id: decision.id }] : [],
-          proposals: proposals.map((proposal) => ({ id: proposal.id })),
+          proposals,
         };
       }),
       total,
@@ -395,7 +410,7 @@ export class ReimbursementService {
     reimbursementId: string;
     receiptExtraction: ReceiptExtraction;
     decision: ReceiptAnalysisDecision;
-  }) {
+  }): Promise<ReimbursementWithRecommendation> {
     return this.prisma.$transaction(async (transaction) => {
       const reimbursement = await transaction.reimbursement.findUnique({
         where: { id: input.reimbursementId },
@@ -479,7 +494,11 @@ export class ReimbursementService {
         },
       });
 
-      return updatedReimbursement;
+      return {
+        ...updatedReimbursement,
+        recommendation: input.decision.recommendation,
+        reason: input.decision.reason,
+      };
     });
   }
 

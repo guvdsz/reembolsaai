@@ -1,5 +1,20 @@
 # ReembolsaAI
 
+**Demonstração / Live demo:** <https://reembolsaai-production.up.railway.app/docs>
+
+A documentação interativa (Swagger) permite testar a API pelo navegador. Entre
+com uma das contas de demonstração em `POST /auth/login` e informe o
+`accessToken` em **Authorize**. / The interactive Swagger documentation lets you
+try the API from the browser: sign in with a demo account at `POST /auth/login`
+and paste the `accessToken` into **Authorize**.
+
+| E-mail                 | Senha / Password | Perfil / Role              |
+| ---------------------- | ---------------- | -------------------------- |
+| `employee@acme.test`   | `Seed123!`       | `FUNCIONARIO` (employee)   |
+| `manager@acme.test`    | `Seed123!`       | `GERENTE` (manager)        |
+| `employee@globex.test` | `Seed123!`       | `FUNCIONARIO` (employee)   |
+| `manager@globex.test`  | `Seed123!`       | `GERENTE` (manager)        |
+
 ## Português (Brasil)
 
 O ReembolsaAI é uma API de reembolso de despesas. Funcionários enviam
@@ -30,44 +45,9 @@ de reembolso no PostgreSQL e os arquivos dos comprovantes no Supabase Storage.
 ### Requisitos
 
 - Node.js 26.13.0 e npm
-- Docker Compose ou um banco PostgreSQL para desenvolvimento local
+- Um banco PostgreSQL
 - Uma chave de API da Anthropic
 - Um projeto Supabase com um bucket de Storage
-
-### Executar com Docker Compose
-
-Copie o arquivo de exemplo do ambiente e preencha os valores necessários:
-
-```sh
-cp .env.example .env
-```
-
-Defina valores fortes e seguros para URL em `POSTGRES_PASSWORD`,
-`JWT_ACCESS_SECRET` e `JWT_REFRESH_SECRET`. Configure `AI_GATEWAY_API_KEY`,
-`AI_MODEL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_BUCKET` e os preços
-de tokens de entrada e saída do modelo escolhido. Defina `LLM_TIMEOUT_MS` como
-um número positivo, por exemplo, `30000`.
-
-Inicie os serviços:
-
-```sh
-docker compose up --build -d
-```
-
-O Compose inicia o PostgreSQL, aplica as migrações, carrega os dados de
-desenvolvimento e, em seguida, inicia a API. A API escuta na porta `3000`; use
-`API_PORT` para escolher outra porta no host. Acompanhe os logs com
-`docker compose logs -f api` e pare os serviços com `docker compose down`. O
-volume `postgres_data` preserva os dados do banco quando os serviços são
-parados.
-
-A configuração do Compose monta a `DATABASE_URL` da API usando o nome interno
-do banco, `postgres`. Não use esse nome ao executar a API diretamente na máquina
-host.
-
-> **Somente contas de desenvolvimento:** o Compose cria contas com uma senha
-> compartilhada e previsível. Não exponha essas contas nem os dados de exemplo
-> em um ambiente de produção.
 
 ### Executar localmente
 
@@ -77,15 +57,19 @@ Inicie um banco PostgreSQL e copie o arquivo de exemplo do ambiente:
 cp .env.example .env
 ```
 
-Se a API for executada diretamente no host, edite `.env` para que
-`DATABASE_URL` use `localhost` em vez do nome Docker `postgres`. Por exemplo:
+Edite `.env` para que `DATABASE_URL` aponte para o seu banco. Por exemplo:
 
 ```dotenv
 DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/reembolsaai?schema=public
 ```
 
 Codifique em URL os caracteres especiais do usuário ou da senha na string de
-conexão. Configure as demais variáveis necessárias conforme descrito acima.
+conexão. Defina valores fortes em `JWT_ACCESS_SECRET` e `JWT_REFRESH_SECRET`.
+Configure `AI_GATEWAY_API_KEY`, `AI_MODEL`, `SUPABASE_URL`,
+`SUPABASE_SECRET_KEY`, `SUPABASE_BUCKET` e os preços de tokens de entrada e
+saída do modelo escolhido. Defina `LLM_TIMEOUT_MS` como um número positivo, por
+exemplo, `30000`.
+
 Depois, instale as dependências, gere o Prisma Client, aplique as migrações,
 carregue as contas de desenvolvimento e inicie a API:
 
@@ -114,21 +98,16 @@ acessível pelo host.
 | `SUPABASE_SECRET_KEY`                       | Armazenamento         | Chave secreta de servidor do Supabase. Mantenha-a privada.                                         |
 | `SUPABASE_BUCKET`                           | Armazenamento         | Bucket existente do Supabase Storage para os comprovantes.                                         |
 | `LLM_TIMEOUT_MS`                            | API                   | Tempo limite positivo, em milissegundos, para chamadas ao modelo.                                  |
-| `PORT`                                      | API local             | Porta da API; o padrão é `3000`.                                                                    |
+| `PORT`                                      | API                   | Porta da API; o padrão é `3000`.                                                                    |
 | `NODE_ENV`                                  | API                   | Ambiente NestJS; o padrão é `development`.                                                         |
-| `POSTGRES_DB`                               | Docker Compose        | Nome do banco; o arquivo de exemplo usa `reembolsaai`.                                             |
-| `POSTGRES_USER`                             | Docker Compose        | Usuário do banco; o arquivo de exemplo usa `reembolsaai`.                                         |
-| `POSTGRES_PASSWORD`                         | Docker Compose        | Senha do banco. Use um valor seguro para URL.                                                      |
-| `API_PORT`                                  | Docker Compose        | Porta publicada da API; o arquivo de exemplo usa `3000`.                                          |
 | `TEST_DATABASE_URL`                         | Testes de integração  | Banco PostgreSQL separado, com migrações aplicadas antes dos testes de integração.                 |
 | `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`   | API e avaliações      | Preço atual dos tokens de entrada; necessário para calcular os gastos de IA da empresa.            |
 | `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS`  | API e avaliações      | Preço atual dos tokens de saída; necessário para calcular os gastos de IA da empresa.              |
 | `EVAL_MAX_COST_USD`                         | Avaliações de IA      | Gasto máximo das avaliações; o padrão é `5`.                                                       |
 | `EVAL_PARALLEL_CALLS`                       | Avaliações de IA      | Chamadas simultâneas nas avaliações; o padrão é `3` (máximo `4`).                                  |
 
-Mantenha `.env` fora do controle de versão. As variáveis usadas pela API e pelo
-Compose estão listadas em `.env.example`; as variáveis específicas das
-avaliações estão descritas em [evals/README.md](./evals/README.md).
+Mantenha `.env` fora do controle de versão. As variáveis usadas pela API
+estão listadas em `.env.example`; as variáveis específicas das avaliações estão descritas em [evals/README.md](./evals/README.md).
 
 Atualmente, o processamento por IA oferece suporte ao Claude por meio do
 provider `@ai-sdk/anthropic`. Use uma chave de API da Anthropic em
@@ -137,9 +116,8 @@ provider `@ai-sdk/anthropic`. Use uma chave de API da Anthropic em
 ### Contas de exemplo
 
 O comando `npx prisma db seed` cria duas empresas de desenvolvimento, um gestor
-e um funcionário para cada empresa, uma empresa de sistema com uma conta de
-administrador e as categorias de reembolso. Todas as contas de exemplo usam a
-senha `Seed123!`.
+e um funcionário para cada empresa e as categorias de reembolso. Todas as contas
+de exemplo usam a senha `Seed123!`.
 
 | Empresa            | Nome               | E-mail                     | Perfil           |
 | ------------------ | ------------------ | -------------------------- | ---------------- |
@@ -147,16 +125,22 @@ senha `Seed123!`.
 | Acme               | Charlie Employee   | `employee@acme.test`       | `FUNCIONARIO`    |
 | Globex             | Bob Manager        | `manager@globex.test`      | `GERENTE`        |
 | Globex             | Diana Employee     | `employee@globex.test`     | `FUNCIONARIO`    |
-| ReembolsaAI System | SYSTEM             | `system@reembolsaai.test`  | `ADMINISTRADOR`  |
 
 Os IDs das empresas e dos usuários de exemplo são gerados pelo banco de dados e
 podem variar entre ambientes.
+
+> **Somente contas de desenvolvimento:** essas contas usam uma senha
+> compartilhada e previsível. Não as exponha, nem os dados de exemplo, em um
+> ambiente de produção.
 
 ### API
 
 Os endpoints protegidos exigem um token de acesso no cabeçalho
 `Authorization: Bearer <token>`. Os tokens de acesso duram 15 minutos; os
 tokens de atualização duram 7 dias.
+
+A documentação interativa fica em `/docs`, e a especificação OpenAPI gerada a
+partir do código, em `/openapi.yaml` e `/openapi.json`.
 
 | Método   | Caminho                                       | Acesso          | Descrição                                                                                                                                                      |
 | -------- | --------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -206,6 +190,11 @@ curl -X POST http://localhost:3000/reimbursements \
   -H 'Authorization: Bearer ACCESS_TOKEN' \
   -F 'file=@receipt.pdf'
 ```
+
+A resposta do envio traz o reembolso com `recommendation` (`APROVAR`, `REVISAR`
+ou `REJEITAR`) e `reason`, a justificativa da IA. A listagem devolve os mesmos
+dois campos com a recomendação mais recente de cada reembolso (`null` enquanto
+o comprovante não foi analisado) e o histórico em `proposals`.
 
 Gestores podem registrar uma decisão com:
 
@@ -314,43 +303,9 @@ PostgreSQL and receipt files in Supabase Storage.
 ### Requirements
 
 - Node.js 26.13.0 and npm
-- Docker Compose, or a PostgreSQL database for local development
+- A PostgreSQL database
 - An Anthropic API key
 - A Supabase project with a Storage bucket
-
-### Run with Docker Compose
-
-Copy the example environment file and fill in the required values:
-
-```sh
-cp .env.example .env
-```
-
-Set a strong, URL-safe `POSTGRES_PASSWORD`, `JWT_ACCESS_SECRET`, and
-`JWT_REFRESH_SECRET`. Configure `AI_GATEWAY_API_KEY`, `AI_MODEL`,
-`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_BUCKET`, and the input/output
-token prices for your selected model. Set `LLM_TIMEOUT_MS` to a positive
-number, such as `30000`.
-
-Start the services:
-
-```sh
-docker compose up --build -d
-```
-
-Compose starts PostgreSQL, applies migrations, loads the development seed data,
-and then starts the API. The API listens on port `3000`; set `API_PORT` to use
-another host port. Follow logs with `docker compose logs -f api` and stop the
-services with `docker compose down`. The `postgres_data` volume preserves
-database contents when the services stop.
-
-The Compose configuration builds `DATABASE_URL` for the API using the internal
-database hostname `postgres`. Do not use that hostname when running the API
-directly on your host machine.
-
-> **Development accounts only:** Compose seeds accounts with a shared,
-> predictable password. Do not expose these accounts or the seeded data in a
-> production deployment.
 
 ### Run locally
 
@@ -360,17 +315,20 @@ Start a PostgreSQL database and copy the example environment file:
 cp .env.example .env
 ```
 
-For an API running directly on your host, edit `.env` so `DATABASE_URL` uses
-`localhost` instead of Docker's `postgres` hostname. For example:
+Edit `.env` so `DATABASE_URL` points to your database. For example:
 
 ```dotenv
 DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/reembolsaai?schema=public
 ```
 
 URL-encode special characters in the connection-string username or password.
-Configure the other required variables as described above. Then install
-dependencies, generate the Prisma Client, apply migrations, seed the
-development accounts, and start the API:
+Set strong values for `JWT_ACCESS_SECRET` and `JWT_REFRESH_SECRET`. Configure
+`AI_GATEWAY_API_KEY`, `AI_MODEL`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`,
+`SUPABASE_BUCKET`, and the input/output token prices for your selected model.
+Set `LLM_TIMEOUT_MS` to a positive number, such as `30000`.
+
+Then install dependencies, generate the Prisma Client, apply migrations, seed
+the development accounts, and start the API:
 
 ```sh
 npm ci
@@ -397,20 +355,16 @@ host.
 | `SUPABASE_SECRET_KEY`                      | File storage       | Supabase server-side secret key. Keep it private.                                               |
 | `SUPABASE_BUCKET`                          | File storage       | Existing Supabase Storage bucket for receipts.                                                  |
 | `LLM_TIMEOUT_MS`                           | API                | Positive integer timeout for model calls.                                                       |
-| `PORT`                                     | Local API          | Port the API listens on; defaults to `3000`.                                                    |
+| `PORT`                                     | API                | Port the API listens on; defaults to `3000`.                                                    |
 | `NODE_ENV`                                 | API                | NestJS environment; defaults to `development`.                                                  |
-| `POSTGRES_DB`                              | Docker Compose     | Database name; the example file sets it to `reembolsaai`.                                       |
-| `POSTGRES_USER`                            | Docker Compose     | Database user; the example file sets it to `reembolsaai`.                                       |
-| `POSTGRES_PASSWORD`                        | Docker Compose     | Database password. Use a URL-safe value.                                                        |
-| `API_PORT`                                 | Docker Compose     | Published API port; the example file sets it to `3000`.                                         |
 | `TEST_DATABASE_URL`                        | Integration tests  | Separate PostgreSQL database with migrations applied before running database integration tests. |
 | `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`  | API and evaluations | Current model input-token price; required to calculate company AI spend.                        |
 | `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS` | API and evaluations | Current model output-token price; required to calculate company AI spend.                       |
 | `EVAL_MAX_COST_USD`                        | AI evaluations     | Maximum evaluation spend; defaults to `5`.                                                      |
 | `EVAL_PARALLEL_CALLS`                      | AI evaluations     | Concurrent evaluation calls; defaults to `3` (maximum `4`).                                     |
 
-Keep `.env` out of version control. The variables used by the API and Compose
-are listed in `.env.example`; evaluation-specific variables are described in
+Keep `.env` out of version control. The variables used by the API are listed
+in `.env.example`; evaluation-specific variables are described in
 [evals/README.md](./evals/README.md).
 
 AI processing currently supports Claude through the `@ai-sdk/anthropic`
@@ -420,8 +374,8 @@ model ID in `AI_MODEL`.
 ### Seed accounts
 
 `npx prisma db seed` creates two development companies, one manager and one
-employee per company, a system company with an admin account, and the
-reimbursement categories. All seeded users use the password `Seed123!`.
+employee per company, and the reimbursement categories. All seeded users use
+the password `Seed123!`.
 
 | Company            | Name             | Email                      | Role             |
 | ------------------ | ---------------- | -------------------------- | ---------------- |
@@ -429,15 +383,20 @@ reimbursement categories. All seeded users use the password `Seed123!`.
 | Acme               | Charlie Employee | `employee@acme.test`       | `FUNCIONARIO`    |
 | Globex             | Bob Manager      | `manager@globex.test`      | `GERENTE`        |
 | Globex             | Diana Employee   | `employee@globex.test`     | `FUNCIONARIO`    |
-| ReembolsaAI System | SYSTEM           | `system@reembolsaai.test`  | `ADMINISTRADOR`  |
 
 Seeded company and user IDs are generated by the database and may differ between
 environments.
+
+> **Development accounts only:** these accounts share a predictable password.
+> Do not expose them or the seeded data in a production deployment.
 
 ### API
 
 Protected endpoints require an access token in the `Authorization: Bearer
 <token>` header. Access tokens last 15 minutes; refresh tokens last 7 days.
+
+Interactive documentation is served at `/docs`, and the OpenAPI specification
+generated from the code at `/openapi.yaml` and `/openapi.json`.
 
 | Method | Path                                         | Access        | Description                                                                                                                                                    |
 | ------ | -------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -484,6 +443,12 @@ curl -X POST http://localhost:3000/reimbursements \
   -H 'Authorization: Bearer ACCESS_TOKEN' \
   -F 'file=@receipt.pdf'
 ```
+
+The submission response returns the reimbursement with `recommendation`
+(`APROVAR`, `REVISAR`, or `REJEITAR`) and `reason`, the AI's justification. The
+listing returns the same two fields with each reimbursement's latest
+recommendation (`null` until the receipt has been analyzed) and the history in
+`proposals`.
 
 Managers can record a decision with:
 

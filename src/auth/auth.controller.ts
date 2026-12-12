@@ -1,4 +1,5 @@
 import { Body, Controller, Get, HttpCode, Post } from "@nestjs/common";
+import { ApiBody, ApiTags } from "@nestjs/swagger";
 import { Public } from "../common/decorators/public.decorator.js";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import { Roles } from "../common/decorators/roles.decorator.js";
@@ -7,6 +8,7 @@ import { AuthService } from "./auth.service.js";
 import { loginDtoSchema, type LoginDto } from "./dto/login.dto.js";
 import { registerDtoSchema, type RegisterDto } from "./dto/register.dto.js";
 
+@ApiTags("Autenticação")
 @Controller("auth")
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
@@ -24,6 +26,13 @@ export class AuthController {
     return this.auth.register(dto.email, dto.password, dto.name, dto.companyId);
   }
 
+  @ApiBody({
+    schema: {
+      type: "object",
+      required: ["refreshToken"],
+      properties: { refreshToken: { type: "string" } },
+    },
+  })
   @Public()
   @Post("refresh")
   refresh(@Body("refreshToken") refreshToken: string) {

@@ -8,6 +8,7 @@ import {
   Patch,
   Post,
 } from "@nestjs/common";
+import { ApiTags } from "@nestjs/swagger";
 import { z } from "zod";
 import { Roles } from "../common/decorators/roles.decorator.js";
 import { Role } from "../prisma/generated/enums.js";
@@ -19,6 +20,7 @@ import {
 } from "./dto/company.dto.js";
 import { CompanyService } from "./company.service.js";
 
+@ApiTags("Empresas")
 @Controller("companies")
 @Roles([Role.ADMINISTRADOR])
 export class CompanyController {
