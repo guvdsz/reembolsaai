@@ -68,7 +68,7 @@ export class ReimbursementService {
       `);
 
       if (!reimbursement) {
-        throw new Problem("not-found", "Reimbursement not found");
+        throw new Problem("not-found", "Reembolso não encontrado.");
       }
 
       if (
@@ -76,7 +76,7 @@ export class ReimbursementService {
       ) {
         throw new Problem(
           "invalid-state",
-          "Reimbursement is not eligible for reprocessing",
+          "Este reembolso não pode ser reprocessado neste momento.",
         );
       }
 
@@ -108,13 +108,13 @@ export class ReimbursementService {
     });
 
     if (!reimbursement) {
-      throw new Problem("not-found", "Reimbursement not found");
+      throw new Problem("not-found", "Reembolso não encontrado.");
     }
 
     if (!this.isReprocessable(reimbursement.status, reimbursement.updatedAt)) {
       throw new Problem(
         "invalid-state",
-        "Reimbursement is not eligible for reprocessing",
+        "Este reembolso não pode ser reprocessado neste momento.",
       );
     }
 
@@ -162,7 +162,7 @@ export class ReimbursementService {
           receiptExtraction,
           decision: {
             recommendation: "REVISAR",
-            reason: `Possible duplicate of reimbursement ${duplicateReimbursement.id} with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.`,
+            reason: `Possível duplicidade do reembolso ${duplicateReimbursement.id}, com o mesmo CNPJ do emissor, data de emissão e valor total. Compare os comprovantes para verificar se são duplicados.`,
             categoryId: duplicateReimbursement.categoryId ?? undefined,
           },
         });
@@ -285,7 +285,7 @@ export class ReimbursementService {
     });
 
     if (!user) {
-      throw new Problem("unauthenticated", "User not found");
+      throw new Problem("unauthenticated", "Usuário não encontrado.");
     }
 
     const where =
@@ -338,7 +338,7 @@ export class ReimbursementService {
     });
 
     if (!employee) {
-      throw new Problem("not-found", "Employee not found");
+      throw new Problem("not-found", "Funcionário não encontrado.");
     }
 
     try {
@@ -358,7 +358,7 @@ export class ReimbursementService {
       ) {
         throw new Problem(
           "duplicate-file",
-          "This receipt has already been submitted for this company",
+          "Este comprovante já foi enviado para esta empresa.",
         );
       }
       throw error;
@@ -372,7 +372,7 @@ export class ReimbursementService {
     });
 
     if (!user) {
-      throw new Problem("not-found", "Employee not found");
+      throw new Problem("not-found", "Funcionário não encontrado.");
     }
 
     const existingReimbursement = await this.prisma.reimbursement.findFirst({
@@ -386,7 +386,7 @@ export class ReimbursementService {
     if (existingReimbursement) {
       throw new Problem(
         "duplicate-file",
-        "This receipt has already been submitted for this company",
+        "Este comprovante já foi enviado para esta empresa.",
       );
     }
   }
@@ -408,7 +408,7 @@ export class ReimbursementService {
       });
 
       if (!reimbursement) {
-        throw new Problem("not-found", "Reimbursement not found");
+        throw new Problem("not-found", "Reembolso não encontrado.");
       }
 
       const updateData: Prisma.ReimbursementUpdateInput = {
@@ -456,7 +456,10 @@ export class ReimbursementService {
           });
 
           if (!category) {
-            throw new Problem("not-found", "Reimbursement category not found");
+            throw new Problem(
+              "not-found",
+              "Categoria de reembolso não encontrada.",
+            );
           }
 
           updateData.category = { connect: { id: category.id } };
@@ -493,7 +496,7 @@ export class ReimbursementService {
       });
 
       if (!reimbursement) {
-        throw new Problem("not-found", "Reimbursement not found");
+        throw new Problem("not-found", "Reembolso não encontrado.");
       }
 
       const manager = await transaction.user.findUnique({
@@ -504,14 +507,14 @@ export class ReimbursementService {
       if (!manager || manager.companyId !== reimbursement.companyId) {
         throw new Problem(
           "forbidden",
-          "Manager does not belong to the reimbursement company",
+          "O gerente não pertence à empresa do reembolso.",
         );
       }
 
       if (reimbursement.status !== ReimbursementStatus.PENDENTE_DE_APROVACAO) {
         throw new Problem(
           "invalid-state",
-          "Reimbursement is not pending approval",
+          "O reembolso não está aguardando aprovação.",
         );
       }
 
@@ -530,7 +533,7 @@ export class ReimbursementService {
       if (updated.count === 0) {
         throw new Problem(
           "invalid-state",
-          "Reimbursement is not pending approval",
+          "O reembolso não está aguardando aprovação.",
         );
       }
 

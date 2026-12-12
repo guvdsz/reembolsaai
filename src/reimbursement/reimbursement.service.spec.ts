@@ -260,7 +260,7 @@ describe("ReimbursementService", () => {
         reimbursementId: "reimbursement-id",
         recommendation: "REVISAR",
         reason:
-          "Possible duplicate of reimbursement existing-reimbursement-id with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.",
+          "Possível duplicidade do reembolso existing-reimbursement-id, com o mesmo CNPJ do emissor, data de emissão e valor total. Compare os comprovantes para verificar se são duplicados.",
       },
     });
     expect(transaction.reimbursementCategory.findUnique).not.toHaveBeenCalled();
@@ -545,6 +545,7 @@ describe("ReimbursementService", () => {
       }),
     ).rejects.toMatchObject({
       code: "forbidden",
+      message: "O gerente não pertence à empresa do reembolso.",
     });
 
     expect(transaction.reimbursement.updateMany).not.toHaveBeenCalled();

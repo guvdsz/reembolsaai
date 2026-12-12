@@ -10,14 +10,18 @@ export const receiptFilePipe = new ParseFilePipe({
     new FileTypeValidator({
       fileType: RECEIPT_FILE_TYPES,
       overrideMimeType: true,
-      errorMessage: "The receipt must be a JPEG, PNG, WebP or PDF file",
+      errorMessage: "O comprovante deve ser um arquivo JPEG, PNG, WebP ou PDF.",
     }),
   ],
 
-  exceptionFactory: (message) =>
-    message === "File is required"
-      ? new Problem("validation", message, {
-          fields: [{ field: "file", message }],
-        })
-      : new Problem("unsupported-type", message),
+  exceptionFactory: (message) => {
+    if (message === "File is required") {
+      const detail = "O comprovante é obrigatório.";
+      return new Problem("validation", detail, {
+        fields: [{ field: "file", message: detail }],
+      });
+    }
+
+    return new Problem("unsupported-type", message);
+  },
 });
