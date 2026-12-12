@@ -47,7 +47,7 @@ function integerFromEnv(name: string, fallback: number): number {
 }
 
 function redactSecrets(message: string): string {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.AI_GATEWAY_API_KEY;
   return apiKey ? message.replaceAll(apiKey, "[REDACTED]") : message;
 }
 
@@ -394,8 +394,14 @@ export function buildReport({
 }
 
 async function main(): Promise<void> {
-  if (!process.env.OPENAI_API_KEY?.trim()) {
-    throw new Error("OPENAI_API_KEY is required to run the LLM evaluations.");
+  if (!process.env.AI_GATEWAY_API_KEY?.trim()) {
+    throw new Error(
+      "AI_GATEWAY_API_KEY is required to run the LLM evaluations.",
+    );
+  }
+  const modelId = process.env.AI_MODEL?.trim();
+  if (!modelId) {
+    throw new Error("AI_MODEL is required to run the LLM evaluations.");
   }
 
   const inputPrice = positiveNumberFromEnv(
@@ -516,6 +522,7 @@ async function main(): Promise<void> {
           return extractReceipt(
             { data, filename: `${task.testCase.id}.png` },
             timeoutMs,
+            modelId,
           );
         },
       );
@@ -525,12 +532,18 @@ async function main(): Promise<void> {
           task.testCase.expected.extraction,
           task.testCase.budgetContext,
           timeoutMs,
+          modelId,
         ),
       );
 
       if (extraction !== undefined) {
         await runCall("endToEndRecommendation", () =>
-          recommendReceipt(extraction, task.testCase.budgetContext, timeoutMs),
+          recommendReceipt(
+            extraction,
+            task.testCase.budgetContext,
+            timeoutMs,
+            modelId,
+          ),
         );
       }
     }

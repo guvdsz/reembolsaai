@@ -19,7 +19,11 @@ import "./common/zod-locale.js";
           .enum(["development", "production", "test"])
           .default("development"),
         DATABASE_URL: z.string(),
+        AI_GATEWAY_API_KEY: z.string().trim().min(1),
+        AI_MODEL: z.string().trim().min(1),
         LLM_TIMEOUT_MS: z.coerce.number().int().positive(),
+        EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS: z.coerce.number().positive(),
+        EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS: z.coerce.number().positive(),
       }),
     }),
     AuthModule,

@@ -46,9 +46,14 @@ function makeMetric(usage: LanguageModelUsage | undefined): CallMetric {
 export function extractReceipt(
   file: { data: Buffer; filename: string },
   timeoutMs: number,
+  modelId: string,
 ): Promise<CallResult<ReceiptExtraction>> {
   return measureCall(() =>
-    generateReceiptExtraction({ ...file, mediaType: "image/png" }, timeoutMs),
+    generateReceiptExtraction(
+      { ...file, mediaType: "image/png" },
+      timeoutMs,
+      modelId,
+    ),
   );
 }
 
@@ -56,9 +61,15 @@ export async function recommendReceipt(
   receiptExtraction: ReceiptExtraction,
   budgetContext: ReceiptBudgetContext,
   timeoutMs: number,
+  modelId: string,
 ): Promise<CallResult<ReceiptRecommendation>> {
   const result = await measureCall(() =>
-    generateReceiptRecommendation(receiptExtraction, budgetContext, timeoutMs),
+    generateReceiptRecommendation(
+      receiptExtraction,
+      budgetContext,
+      timeoutMs,
+      modelId,
+    ),
   );
 
   if (result.output === undefined) {

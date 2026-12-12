@@ -42,14 +42,19 @@ issuer CNPJ.
 
 Configure these environment variables in `.env` or the shell before running:
 
-| Variable                                   | Default  | Purpose                              |
-| ------------------------------------------ | -------- | ------------------------------------ |
-| `OPENAI_API_KEY`                           | Required | Provider authentication              |
-| `LLM_TIMEOUT_MS`                           | `30000`  | Timeout for each AI SDK call         |
-| `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`  | Required | Current model input price            |
-| `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS` | Required | Current model output price           |
-| `EVAL_MAX_COST_USD`                        | `5`      | Maximum estimated and measured spend |
-| `EVAL_PARALLEL_CALLS`                      | `3`      | Concurrent model calls (maximum `4`) |
+| Variable                                   | Default  | Purpose                                       |
+| ------------------------------------------ | -------- | --------------------------------------------- |
+| `AI_GATEWAY_API_KEY`                       | Required | Vercel AI Gateway authentication              |
+| `AI_MODEL`                                 | Required | Gateway model ID, e.g. `openai/gpt-6-luna`    |
+| `LLM_TIMEOUT_MS`                           | `30000`  | Timeout for each AI SDK call                  |
+| `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`  | Required | Current model input price                     |
+| `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS` | Required | Current model output price                    |
+| `EVAL_MAX_COST_USD`                        | `5`      | Maximum estimated and measured spend          |
+| `EVAL_PARALLEL_CALLS`                      | `3`      | Concurrent model calls (maximum `4`)          |
+
+The input and output prices are also used by the API to account for each
+company's monthly AI budget. Keep them aligned with the model and provider
+pricing configured for the API.
 
 Before any calls, the runner estimates the full run using conservative
 per-call token assumptions in `run.ts` and exits if that estimate exceeds the

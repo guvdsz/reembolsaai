@@ -20,12 +20,22 @@ import {
 export class LlmService {
   private readonly logger = new Logger(LlmService.name);
   private readonly timeoutMs: number;
+  private readonly modelId: string;
+  private readonly inputPriceUsdPerMillionTokens: number;
+  private readonly outputPriceUsdPerMillionTokens: number;
 
   constructor(
     private readonly prisma: PrismaService,
     config: ConfigService,
   ) {
     this.timeoutMs = config.getOrThrow<number>("LLM_TIMEOUT_MS");
+    this.modelId = config.getOrThrow<string>("AI_MODEL");
+    this.inputPriceUsdPerMillionTokens = config.getOrThrow<number>(
+      "EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS",
+    );
+    this.outputPriceUsdPerMillionTokens = config.getOrThrow<number>(
+      "EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS",
+    );
   }
 
   /**
@@ -47,7 +57,11 @@ export class LlmService {
     let success = false;
 
     try {
-      const result = await generateReceiptExtraction(file, this.timeoutMs);
+      const result = await generateReceiptExtraction(
+        file,
+        this.timeoutMs,
+        this.modelId,
+      );
       usage = result.usage;
       const output = result.output;
       success = true;
@@ -96,6 +110,7 @@ export class LlmService {
         receiptExtraction,
         budgetContext,
         this.timeoutMs,
+        this.modelId,
       );
 
       usage = result.usage;
@@ -146,6 +161,8 @@ export class LlmService {
         costCents: calculateLlmCallCostCents(
           input.inputTokens,
           input.outputTokens,
+          this.inputPriceUsdPerMillionTokens,
+          this.outputPriceUsdPerMillionTokens,
         ),
       },
     });

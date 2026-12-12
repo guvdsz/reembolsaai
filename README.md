@@ -39,9 +39,10 @@ cp .env.example .env
 ```
 
 Set a strong, URL-safe `POSTGRES_PASSWORD`, `JWT_ACCESS_SECRET`, and
-`JWT_REFRESH_SECRET`. Configure `OPENAI_API_KEY`, `SUPABASE_URL`,
-`SUPABASE_SECRET_KEY`, and `SUPABASE_BUCKET`. Set `LLM_TIMEOUT_MS` to a
-positive number, such as `30000`.
+`JWT_REFRESH_SECRET`. Configure `AI_GATEWAY_API_KEY`, `AI_MODEL`,
+`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `SUPABASE_BUCKET`, and the input/output
+token prices for your selected model. Set `LLM_TIMEOUT_MS` to a positive
+number, such as `30000`.
 
 Start the services:
 
@@ -102,7 +103,8 @@ host.
 | `DATABASE_URL`                             | API and Prisma CLI | PostgreSQL connection string.                                                                   |
 | `JWT_ACCESS_SECRET`                        | Authentication     | Secret used to sign access tokens.                                                              |
 | `JWT_REFRESH_SECRET`                       | Authentication     | Secret used to sign refresh tokens.                                                             |
-| `OPENAI_API_KEY`                           | Receipt processing | OpenAI API key.                                                                                 |
+| `AI_GATEWAY_API_KEY`                       | AI processing      | API key for Vercel AI Gateway, which routes requests to supported providers.                    |
+| `AI_MODEL`                                 | AI processing      | Gateway model ID in `provider/model` format, e.g. `openai/gpt-6-luna`.                           |
 | `SUPABASE_URL`                             | File storage       | Supabase project URL.                                                                           |
 | `SUPABASE_SECRET_KEY`                      | File storage       | Supabase server-side secret key. Keep it private.                                               |
 | `SUPABASE_BUCKET`                          | File storage       | Existing Supabase Storage bucket for receipts.                                                  |
@@ -114,8 +116,8 @@ host.
 | `POSTGRES_PASSWORD`                        | Docker Compose     | Database password. Use a URL-safe value.                                                        |
 | `API_PORT`                                 | Docker Compose     | Published API port; the example file sets it to `3000`.                                         |
 | `TEST_DATABASE_URL`                        | Integration tests  | Separate PostgreSQL database with migrations applied before running database integration tests. |
-| `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`  | AI evaluations     | Current model input-token price.                                                                |
-| `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS` | AI evaluations     | Current model output-token price.                                                               |
+| `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`  | API and evaluations | Current model input-token price; required to calculate company AI spend.                        |
+| `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS` | API and evaluations | Current model output-token price; required to calculate company AI spend.                       |
 | `EVAL_MAX_COST_USD`                        | AI evaluations     | Maximum evaluation spend; defaults to `5`.                                                      |
 | `EVAL_PARALLEL_CALLS`                      | AI evaluations     | Concurrent evaluation calls; defaults to `3` (maximum `4`).                                     |
 

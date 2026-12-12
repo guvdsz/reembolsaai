@@ -6,6 +6,7 @@ import type { ReceiptExtraction } from "./dto/receipt-extraction.dto.js";
 
 const mocks = vi.hoisted(() => ({
   generateText: vi.fn(),
+  gateway: vi.fn((modelId: string) => ({ modelId })),
   isNoObjectGeneratedError: vi.fn(),
 }));
 
@@ -34,6 +35,7 @@ const createReceiptExtraction = ({
 
 vi.mock("ai", () => ({
   generateText: mocks.generateText,
+  gateway: mocks.gateway,
   NoObjectGeneratedError: { isInstance: mocks.isNoObjectGeneratedError },
   Output: { object: vi.fn((options) => options) },
 }));
@@ -75,7 +77,17 @@ describe("LlmService", () => {
         { provide: PrismaService, useValue: prisma },
         {
           provide: ConfigService,
-          useValue: { getOrThrow: vi.fn().mockReturnValue(30_000) },
+          useValue: {
+            getOrThrow: vi.fn((key: string) => {
+              const values: Record<string, number | string> = {
+                LLM_TIMEOUT_MS: 30_000,
+                AI_MODEL: "openai/gpt-6-luna",
+                EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS: 0.4,
+                EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS: 0.8,
+              };
+              return values[key];
+            }),
+          },
         },
       ],
     }).compile();
@@ -166,7 +178,7 @@ describe("LlmService", () => {
     });
 
     expect(prisma.llmCall.create).toHaveBeenCalledWith({
-      data: expect.objectContaining({ costCents: 5 }),
+      data: expect.objectContaining({ costCents: 6 }),
     });
   });
 
@@ -321,7 +333,10 @@ describe("LlmService", () => {
     });
 
     expect(mocks.generateText).toHaveBeenCalledWith(
-      expect.objectContaining({ timeout: 30_000 }),
+      expect.objectContaining({
+        model: { modelId: "openai/gpt-6-luna" },
+        timeout: 30_000,
+      }),
     );
     expect(prisma.llmCall.create).toHaveBeenCalledWith({
       data: expect.objectContaining({
