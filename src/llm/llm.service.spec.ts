@@ -6,9 +6,23 @@ import type { ReceiptExtraction } from "./dto/receipt-extraction.dto.js";
 
 const mocks = vi.hoisted(() => ({
   generateText: vi.fn(),
-  gateway: vi.fn((modelId: string) => ({ modelId })),
+  anthropic: vi.fn(() => (modelId: string) => ({ modelId })),
   isNoObjectGeneratedError: vi.fn(),
 }));
+
+const recommendationOutput = {
+  recommendation: "APROVAR",
+  reason: "O comprovante atende aos critérios para aprovação.",
+  category: "REFEICOES",
+};
+
+const modelResult = (
+  output: unknown,
+  usage?: { inputTokens: number; outputTokens: number },
+) => ({
+  output,
+  usage,
+});
 
 const createReceiptExtraction = ({
   type = "NFS-e",
@@ -35,9 +49,12 @@ const createReceiptExtraction = ({
 
 vi.mock("ai", () => ({
   generateText: mocks.generateText,
-  gateway: mocks.gateway,
   NoObjectGeneratedError: { isInstance: mocks.isNoObjectGeneratedError },
   Output: { object: vi.fn((options) => options) },
+}));
+
+vi.mock("@ai-sdk/anthropic", () => ({
+  createAnthropic: mocks.anthropic,
 }));
 
 describe("LlmService", () => {
@@ -54,15 +71,10 @@ describe("LlmService", () => {
 
   beforeEach(async () => {
     vi.clearAllMocks();
+    vi.stubEnv("AI_GATEWAY_API_KEY", "test-anthropic-api-key");
     mocks.isNoObjectGeneratedError.mockReturnValue(false);
-    mocks.generateText.mockResolvedValue({
-      output: {
-        recommendation: "APROVAR",
-        reason: "O comprovante atende aos critérios para aprovação.",
-        category: "REFEICOES",
-      },
-      usage: undefined,
-    });
+    mocks.generateText.mockResolvedValue(modelResult(recommendationOutput));
+
     prisma.company.findUnique.mockResolvedValue({
       aiMonthlyBudgetCents: 100,
     });
@@ -81,7 +93,7 @@ describe("LlmService", () => {
             getOrThrow: vi.fn((key: string) => {
               const values: Record<string, number | string> = {
                 LLM_TIMEOUT_MS: 30_000,
-                AI_MODEL: "openai/gpt-6-luna",
+                AI_MODEL: "claude-sonnet-4-5",
                 EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS: 0.4,
                 EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS: 0.8,
               };
@@ -93,6 +105,10 @@ describe("LlmService", () => {
     }).compile();
 
     service = module.get<LlmService>(LlmService);
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
   });
 
   it("blocks a model call when the company has reached its monthly budget", async () => {
@@ -137,6 +153,34 @@ describe("LlmService", () => {
     expect(prisma.llmCall.create).not.toHaveBeenCalled();
   });
 
+  it("records usage when extracted JSON does not match the receipt schema", async () => {
+    const error = Object.assign(new Error("No object generated."), {
+      usage: { inputTokens: 10, outputTokens: 5 },
+    });
+    mocks.isNoObjectGeneratedError.mockReturnValueOnce(true);
+    mocks.generateText.mockRejectedValueOnce(error);
+
+    await expect(
+      service.extractReceipt({
+        file: {
+          data: Buffer.from("receipt"),
+          mediaType: "image/jpeg",
+          filename: "receipt.jpg",
+        },
+        companyId: "company-id",
+        reimbursementId: "reimbursement-id",
+      }),
+    ).rejects.toMatchObject({ code: "ai-failure" });
+
+    expect(prisma.llmCall.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({
+        success: false,
+        inputTokens: 10,
+        outputTokens: 5,
+      }),
+    });
+  });
+
   it("counts usage only from the current UTC month", async () => {
     await service.recommendReceipt({
       receiptExtraction: createReceiptExtraction(),
@@ -161,14 +205,12 @@ describe("LlmService", () => {
   });
 
   it("records the estimated usage cost rounded up to whole cents", async () => {
-    mocks.generateText.mockResolvedValueOnce({
-      output: {
-        recommendation: "APROVAR",
-        reason: "O comprovante atende aos critérios para aprovação.",
-        category: "REFEICOES",
-      },
-      usage: { inputTokens: 50_000, outputTokens: 50_000 },
-    });
+    mocks.generateText.mockResolvedValueOnce(
+      modelResult(recommendationOutput, {
+        inputTokens: 50_000,
+        outputTokens: 50_000,
+      }),
+    );
 
     await service.recommendReceipt({
       receiptExtraction: createReceiptExtraction(),
@@ -257,14 +299,13 @@ describe("LlmService", () => {
   });
 
   it("does not turn a model REJEITAR into REVISAR when approval fields are missing", async () => {
-    mocks.generateText.mockResolvedValueOnce({
-      output: {
+    mocks.generateText.mockResolvedValueOnce(
+      modelResult({
         recommendation: "REJEITAR",
         reason: "O comprovante contém um item não reembolsável.",
         category: "REFEICOES",
-      },
-      usage: undefined,
-    });
+      }),
+    );
 
     const result = await service.recommendReceipt({
       receiptExtraction: createReceiptExtraction({
@@ -334,10 +375,14 @@ describe("LlmService", () => {
 
     expect(mocks.generateText).toHaveBeenCalledWith(
       expect.objectContaining({
-        model: { modelId: "openai/gpt-6-luna" },
+        model: { modelId: "claude-sonnet-4-5" },
         timeout: 30_000,
+        output: expect.objectContaining({ schema: expect.any(Object) }),
       }),
     );
+    expect(mocks.anthropic).toHaveBeenCalledWith({
+      apiKey: "test-anthropic-api-key",
+    });
     expect(prisma.llmCall.create).toHaveBeenCalledWith({
       data: expect.objectContaining({
         success: false,

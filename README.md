@@ -20,14 +20,14 @@ PostgreSQL and receipt files in Supabase Storage.
 - Node.js 26.13.0 and TypeScript
 - NestJS 12
 - PostgreSQL 19 and Prisma ORM 7
-- OpenAI via the Vercel AI SDK
+- Claude (Anthropic) via the Vercel AI SDK
 - Supabase Storage
 
 ## Requirements
 
 - Node.js 26.13.0 and npm
 - Docker Compose, or a PostgreSQL database for local development
-- An OpenAI API key
+- An Anthropic API key
 - A Supabase project with a Storage bucket
 
 ## Run with Docker Compose
@@ -103,8 +103,8 @@ host.
 | `DATABASE_URL`                             | API and Prisma CLI | PostgreSQL connection string.                                                                   |
 | `JWT_ACCESS_SECRET`                        | Authentication     | Secret used to sign access tokens.                                                              |
 | `JWT_REFRESH_SECRET`                       | Authentication     | Secret used to sign refresh tokens.                                                             |
-| `AI_GATEWAY_API_KEY`                       | AI processing      | API key for Vercel AI Gateway, which routes requests to supported providers.                    |
-| `AI_MODEL`                                 | AI processing      | Gateway model ID in `provider/model` format, e.g. `openai/gpt-6-luna`.                           |
+| `AI_GATEWAY_API_KEY`                       | AI processing      | Anthropic API key. The existing variable name is retained.                                      |
+| `AI_MODEL`                                 | AI processing      | Anthropic model ID, e.g. `claude-sonnet-4-5`.                                                    |
 | `SUPABASE_URL`                             | File storage       | Supabase project URL.                                                                           |
 | `SUPABASE_SECRET_KEY`                      | File storage       | Supabase server-side secret key. Keep it private.                                               |
 | `SUPABASE_BUCKET`                          | File storage       | Existing Supabase Storage bucket for receipts.                                                  |
@@ -124,6 +124,10 @@ host.
 Keep `.env` out of version control. The variables used by the API and Compose
 are listed in `.env.example`; evaluation-specific variables are described in
 [evals/README.md](./evals/README.md).
+
+AI processing currently supports Claude through the `@ai-sdk/anthropic`
+provider. Use an Anthropic API key in `AI_GATEWAY_API_KEY` and an Anthropic
+model ID in `AI_MODEL`.
 
 ## Seed accounts
 

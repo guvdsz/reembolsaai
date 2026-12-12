@@ -32,172 +32,114 @@ const money = (what: string) =>
       `${what} Em reais (BRL), como número decimal (por exemplo, o valor impresso "1.283,70" corresponde a 1283.70). Copie o valor impresso; não recalcule nem corrija.`,
     );
 
+const nullableText = (description: string) =>
+  z
+    .string()
+    .transform((value) => (value === "" ? null : value))
+    .describe(description);
+
 export const receiptDocumentSchema = z.strictObject({
-  number: z
-    .string()
-    .nullable()
-    .describe(
-      'Número do documento exatamente como impresso, por exemplo, "000.123.456". Use null quando estiver ausente ou ilegível.',
-    ),
-  series: z
-    .string()
-    .nullable()
-    .describe(
-      'Série do documento ("Série") exatamente como impressa. Use null quando estiver ausente.',
-    ),
-  accessKey: z
-    .string()
-    .nullable()
-    .describe(
-      'Chave de acesso de 44 dígitos ("Chave de Acesso") de uma NF-e, NFC-e ou CF-e SAT; somente dígitos, sem espaços. Transcreva exatamente como impressa, sem corrigir. Use null quando estiver ausente ou ilegível.',
-    ),
-  verificationCode: z
-    .string()
-    .nullable()
-    .describe(
-      'Código de verificação ("Código de Verificação") de uma NFS-e, exatamente como impresso. Use null quando estiver ausente ou ilegível.',
-    ),
-  issuedAt: z
-    .string()
-    .nullable()
-    .describe(
-      'Data e hora de emissão no formato ISO 8601 com fuso horário, por exemplo, "2026-03-04T12:47:19-03:00"; ' +
-        "considere -03:00 quando o documento não informar o fuso horário. " +
-        "Se o documento mostrar a data, mas não o horário, retorne somente a data como YYYY-MM-DD e não invente um horário.",
-    ),
-  remarks: z
-    .string()
-    .nullable()
-    .describe(
-      'Avisos impressos no documento que afetem sua validade, por exemplo, "SEM VALOR FISCAL" ou "VIA CLIENTE". Transcreva exatamente. Use null se não houver avisos ou se estiverem ilegíveis.',
-    ),
+  number: nullableText(
+    'Número do documento exatamente como impresso, por exemplo, "000.123.456". Retorne uma string vazia quando estiver ausente ou ilegível.',
+  ),
+  series: nullableText(
+    'Série do documento ("Série") exatamente como impressa. Retorne uma string vazia quando estiver ausente.',
+  ),
+  accessKey: nullableText(
+    'Chave de acesso de 44 dígitos ("Chave de Acesso") de uma NF-e, NFC-e ou CF-e SAT; somente dígitos, sem espaços. Transcreva exatamente como impressa, sem corrigir. Retorne uma string vazia quando estiver ausente ou ilegível.',
+  ),
+  verificationCode: nullableText(
+    'Código de verificação ("Código de Verificação") de uma NFS-e, exatamente como impresso. Retorne uma string vazia quando estiver ausente ou ilegível.',
+  ),
+  issuedAt: nullableText(
+    'Data e hora de emissão no formato ISO 8601 com fuso horário, por exemplo, "2026-03-04T12:47:19-03:00"; ' +
+      "considere -03:00 quando o documento não informar o fuso horário. " +
+      "Se o documento mostrar a data, mas não o horário, retorne somente a data como YYYY-MM-DD e não invente um horário. Retorne uma string vazia quando estiver ausente ou ilegível.",
+  ),
+  remarks: nullableText(
+    'Avisos impressos no documento que afetem sua validade, por exemplo, "SEM VALOR FISCAL" ou "VIA CLIENTE". Transcreva exatamente. Retorne uma string vazia se não houver avisos ou se estiverem ilegíveis.',
+  ),
 });
 
 export const receiptAddressSchema = z.strictObject({
-  street: z
-    .string()
-    .nullable()
-    .describe(
-      "Nome da rua exatamente como impresso. Use null quando estiver ausente ou ilegível.",
-    ),
-  number: z
-    .string()
-    .nullable()
-    .describe(
-      "Número do endereço exatamente como impresso. Use null quando estiver ausente.",
-    ),
-  district: z
-    .string()
-    .nullable()
-    .describe(
-      "Bairro exatamente como impresso. Use null quando estiver ausente.",
-    ),
-  city: z
-    .string()
-    .nullable()
-    .describe(
-      "Cidade exatamente como impressa. Use null quando estiver ausente ou ilegível.",
-    ),
-  state: z
-    .string()
-    .nullable()
-    .describe(
-      'Sigla de duas letras do estado brasileiro (UF), por exemplo, "SP". Use null quando estiver ausente.',
-    ),
-  zipCode: z
-    .string()
-    .nullable()
-    .describe(
-      'CEP exatamente como impresso, por exemplo, "05416-001". Use null quando estiver ausente.',
-    ),
+  street: nullableText(
+    'Nome da rua exatamente como impresso. Retorne uma string vazia quando estiver ausente ou ilegível.',
+  ),
+  number: nullableText(
+    "Número do endereço exatamente como impresso. Retorne uma string vazia quando estiver ausente.",
+  ),
+  district: nullableText(
+    "Bairro exatamente como impresso. Retorne uma string vazia quando estiver ausente.",
+  ),
+  city: nullableText(
+    "Cidade exatamente como impressa. Retorne uma string vazia quando estiver ausente ou ilegível.",
+  ),
+  state: nullableText(
+    'Sigla de duas letras do estado brasileiro (UF), por exemplo, "SP". Retorne uma string vazia quando estiver ausente.',
+  ),
+  zipCode: nullableText(
+    'CEP exatamente como impresso, por exemplo, "05416-001". Retorne uma string vazia quando estiver ausente.',
+  ),
 });
 
 export const receiptIssuerSchema = z
   .strictObject({
-    legalName: z
-      .string()
-      .nullable()
-      .describe(
-        'Razão social do emissor ("Razão Social") exatamente como impressa. Use null quando estiver ausente ou ilegível.',
-      ),
-    tradeName: z
-      .string()
-      .nullable()
-      .describe(
-        'Nome fantasia do emissor ("Nome Fantasia") exatamente como impresso. Use null quando estiver ausente.',
-      ),
-    cnpj: z
-      .string()
-      .nullable()
-      .describe(
-        'CNPJ do emissor exatamente como impresso, por exemplo, "31.840.276/0001-01". Não o corrija.',
-      ),
-    stateRegistration: z
-      .string()
-      .nullable()
-      .describe(
-        'Inscrição estadual ("Inscrição Estadual") exatamente como impressa. Use null quando estiver ausente.',
-      ),
-    municipalRegistration: z
-      .string()
-      .nullable()
-      .describe(
-        'Inscrição municipal ("Inscrição Municipal") exatamente como impressa. Use null quando estiver ausente.',
-      ),
+    legalName: nullableText(
+      'Razão social do emissor ("Razão Social") exatamente como impressa. Retorne uma string vazia quando estiver ausente ou ilegível.',
+    ),
+    tradeName: nullableText(
+      'Nome fantasia do emissor ("Nome Fantasia") exatamente como impresso. Retorne uma string vazia quando estiver ausente.',
+    ),
+    cnpj: nullableText(
+      'CNPJ do emissor exatamente como impresso, por exemplo, "31.840.276/0001-01". Não o corrija. Retorne uma string vazia quando estiver ausente ou ilegível.',
+    ),
+    stateRegistration: nullableText(
+      'Inscrição estadual ("Inscrição Estadual") exatamente como impressa. Retorne uma string vazia quando estiver ausente.',
+    ),
+    municipalRegistration: nullableText(
+      'Inscrição municipal ("Inscrição Municipal") exatamente como impressa. Retorne uma string vazia quando estiver ausente.',
+    ),
     address: receiptAddressSchema,
   })
   .describe("Pessoa ou empresa que vendeu os produtos ou prestou o serviço.");
 
 export const receiptRecipientSchema = z
   .strictObject({
-    name: z
-      .string()
-      .nullable()
-      .describe(
-        "Nome ou razão social do comprador exatamente como impresso. Use null quando estiver ausente.",
-      ),
-    taxId: z
-      .string()
-      .nullable()
-      .describe(
-        "CPF ou CNPJ do comprador exatamente como impresso; não corrija. Use null quando estiver ausente ou ilegível.",
-      ),
+    name: nullableText(
+      'Nome ou razão social do comprador exatamente como impresso. Retorne uma string vazia quando estiver ausente.',
+    ),
+    taxId: nullableText(
+      "CPF ou CNPJ do comprador exatamente como impresso; não corrija. Retorne uma string vazia quando estiver ausente ou ilegível.",
+    ),
   })
-  .describe('Pessoa ou empresa que comprou ("Destinatário" / "Tomador").');
+  .transform((recipient) =>
+    recipient.name === null && recipient.taxId === null ? null : recipient,
+  )
+  .describe(
+    'Pessoa ou empresa que comprou ("Destinatário" / "Tomador"). Retorne os dois campos como strings vazias se o comprador não estiver identificado.',
+  );
 
 export const receiptItemSchema = z.strictObject({
-  code: z
-    .string()
-    .nullable()
-    .describe(
-      "Código do produto ou, no caso de NFS-e, código do serviço, exatamente como impresso. Use null quando estiver ausente.",
-    ),
+  code: nullableText(
+    "Código do produto ou, no caso de NFS-e, código do serviço, exatamente como impresso. Retorne uma string vazia quando estiver ausente.",
+  ),
   description: z
     .string()
     .describe("Descrição do item exatamente como impressa; não resuma."),
-  ncm: z
-    .string()
-    .nullable()
-    .describe(
-      "Código NCM exatamente como impresso, somente dígitos. Use null quando estiver ausente.",
-    ),
-  cfop: z
-    .string()
-    .nullable()
-    .describe(
-      "Código CFOP exatamente como impresso, somente dígitos. Use null quando estiver ausente.",
-    ),
+  ncm: nullableText(
+    "Código NCM exatamente como impresso, somente dígitos. Retorne uma string vazia quando estiver ausente.",
+  ),
+  cfop: nullableText(
+    "Código CFOP exatamente como impresso, somente dígitos. Retorne uma string vazia quando estiver ausente.",
+  ),
   quantity: z
     .number()
     .describe(
       "Quantidade exatamente como impressa; pode ser fracionária (por exemplo, litros ou kg). Não deduza uma quantidade.",
     ),
-  unit: z
-    .string()
-    .nullable()
-    .describe(
-      'Unidade exatamente como impressa, por exemplo, "UN", "KG", "L". Use null quando estiver ausente.',
-    ),
+  unit: nullableText(
+    'Unidade exatamente como impressa, por exemplo, "UN", "KG", "L". Retorne uma string vazia quando estiver ausente.',
+  ),
   unitPrice: money("Preço de uma unidade."),
   totalPrice: money(
     "Total da linha do item, antes de qualquer desconto ou acréscimo informado separadamente.",
@@ -278,9 +220,7 @@ export const receiptExtractionSchema = z.strictObject({
   type: receiptTypeSchema,
   document: receiptDocumentSchema,
   issuer: receiptIssuerSchema,
-  recipient: receiptRecipientSchema
-    .nullable()
-    .describe("Use null quando o documento não identificar o comprador."),
+  recipient: receiptRecipientSchema,
   items: z
     .array(receiptItemSchema)
     .describe(

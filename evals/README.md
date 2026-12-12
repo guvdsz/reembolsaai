@@ -2,7 +2,7 @@
 
 Run the paid evaluations manually with `npm run evals`. They are intentionally
 separate from Vitest and CI. The standalone runner calls the AI SDK directly
-with the configured OpenAI model; it does not start the Nest application or
+with the configured Claude model; it does not start the Nest application or
 write `LlmCall` records to a database.
 
 The ground truth specifies a recommendation and budget context for every
@@ -44,8 +44,8 @@ Configure these environment variables in `.env` or the shell before running:
 
 | Variable                                   | Default  | Purpose                                       |
 | ------------------------------------------ | -------- | --------------------------------------------- |
-| `AI_GATEWAY_API_KEY`                       | Required | Vercel AI Gateway authentication              |
-| `AI_MODEL`                                 | Required | Gateway model ID, e.g. `openai/gpt-6-luna`    |
+| `AI_GATEWAY_API_KEY`                       | Required | Anthropic API key (existing variable name)    |
+| `AI_MODEL`                                 | Required | Anthropic model ID, e.g. `claude-sonnet-4-5`  |
 | `LLM_TIMEOUT_MS`                           | `30000`  | Timeout for each AI SDK call                  |
 | `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`  | Required | Current model input price                     |
 | `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS` | Required | Current model output price                    |
