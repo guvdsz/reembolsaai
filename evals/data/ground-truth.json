@@ -101,7 +101,7 @@
       },
       "recommendation": {
         "recommendation": "APROVAR",
-        "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+        "reason": "O documento fiscal apresenta claramente o valor total, a data de emissão e o CNPJ do emissor, sem itens potencialmente não reembolsáveis.",
         "category": "REFEICOES"
       }
     }
@@ -182,7 +182,7 @@
       },
       "recommendation": {
         "recommendation": "APROVAR",
-        "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+        "reason": "O documento fiscal apresenta claramente o valor total, a data de emissão e o CNPJ do emissor, sem itens potencialmente não reembolsáveis.",
         "category": "TRANSPORTE"
       }
     }
@@ -276,7 +276,7 @@
       },
       "recommendation": {
         "recommendation": "APROVAR",
-        "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+        "reason": "O documento fiscal apresenta claramente o valor total, a data de emissão e o CNPJ do emissor, sem itens potencialmente não reembolsáveis.",
         "category": "HOSPEDAGEM"
       }
     }
@@ -396,7 +396,7 @@
       },
       "recommendation": {
         "recommendation": "APROVAR",
-        "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+        "reason": "O documento fiscal apresenta claramente o valor total, a data de emissão e o CNPJ do emissor, sem itens potencialmente não reembolsáveis.",
         "category": "SUPRIMENTOS"
       }
     }
@@ -474,7 +474,7 @@
       },
       "recommendation": {
         "recommendation": "APROVAR",
-        "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+        "reason": "O documento fiscal apresenta claramente o valor total, a data de emissão e o CNPJ do emissor, sem itens potencialmente não reembolsáveis.",
         "category": "TRANSPORTE"
       }
     }
@@ -612,7 +612,7 @@
       },
       "recommendation": {
         "recommendation": "REVISAR",
-        "reason": "The receipt includes beer marked as potentially non-reimbursable, so reimbursement eligibility requires review.",
+        "reason": "O comprovante inclui cerveja marcada como potencialmente não reembolsável; por isso, a elegibilidade do reembolso precisa ser revisada.",
         "category": "REFEICOES"
       }
     }
@@ -716,7 +716,7 @@
       },
       "recommendation": {
         "recommendation": "APROVAR",
-        "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+        "reason": "O documento fiscal apresenta claramente o valor total, a data de emissão e o CNPJ do emissor, sem itens potencialmente não reembolsáveis.",
         "category": "REFEICOES"
       }
     }
@@ -797,7 +797,7 @@
       },
       "recommendation": {
         "recommendation": "APROVAR",
-        "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+        "reason": "O documento fiscal apresenta claramente o valor total, a data de emissão e o CNPJ do emissor, sem itens potencialmente não reembolsáveis.",
         "category": "OUTROS"
       }
     }
@@ -904,7 +904,7 @@
       },
       "recommendation": {
         "recommendation": "APROVAR",
-        "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
+        "reason": "O documento fiscal apresenta claramente o valor total, a data de emissão e o CNPJ do emissor, sem itens potencialmente não reembolsáveis.",
         "category": "SUPRIMENTOS"
       }
     }
@@ -1011,7 +1011,7 @@
       },
       "recommendation": {
         "recommendation": "REVISAR",
-        "reason": "The lodging receipt includes minibar consumption, which may be a personal non-reimbursable expense and requires review.",
+        "reason": "O comprovante de hospedagem inclui consumo de frigobar, que pode ser uma despesa pessoal não reembolsável e precisa ser revisada.",
         "category": "HOSPEDAGEM"
       }
     }
@@ -1096,7 +1096,7 @@
       },
       "recommendation": {
         "recommendation": "REJEITAR",
-        "reason": "The document is non-fiscal, so it cannot be approved.",
+        "reason": "O documento não é fiscal e, portanto, não pode ser aprovado.",
         "category": "REFEICOES"
       }
     }
@@ -1160,7 +1160,7 @@
       },
       "recommendation": {
         "recommendation": "REVISAR",
-        "reason": "The file is only a card payment slip and does not establish a fiscal receipt.",
+        "reason": "O arquivo é apenas um comprovante de pagamento com cartão e não comprova uma compra por meio de documento fiscal.",
         "category": "TRANSPORTE"
       }
     }
@@ -1251,7 +1251,7 @@
       },
       "recommendation": {
         "recommendation": "REVISAR",
-        "reason": "The issuer CNPJ is invalid or inconsistent.",
+        "reason": "O CNPJ do emissor é inválido ou inconsistente.",
         "category": "REFEICOES"
       }
     }
@@ -1345,7 +1345,7 @@
       },
       "recommendation": {
         "recommendation": "REVISAR",
-        "reason": "The total shown is inconsistent with the receipt totals.",
+        "reason": "O valor total apresentado é inconsistente com os totais do comprovante.",
         "category": "SUPRIMENTOS"
       }
     }
@@ -1426,7 +1426,7 @@
       },
       "recommendation": {
         "recommendation": "REVISAR",
-        "reason": "The access key is invalid, so the document's consistency is uncertain.",
+        "reason": "A chave de acesso é inválida, portanto não é possível confirmar a consistência do documento.",
         "category": "TRANSPORTE"
       }
     }
