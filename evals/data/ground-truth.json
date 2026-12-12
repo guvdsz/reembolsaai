@@ -983,7 +983,7 @@
             "totalPrice": 38.5,
             "discount": null,
             "surcharge": null,
-            "isPotentiallyNonReimbursable": false
+            "isPotentiallyNonReimbursable": true
           }
         ],
         "totals": {

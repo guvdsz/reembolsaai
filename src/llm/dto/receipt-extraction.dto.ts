@@ -7,8 +7,9 @@ export const receiptTypeSchema = z
       'CF-e SAT: cupom fiscal eletrônico do estado de São Paulo (modelo 59, "Cupom Fiscal Eletrônico - SAT"); é semelhante a uma NFC-e, também possui chave de acesso de 44 dígitos e é um documento fiscal válido. ' +
       "NF-e: nota fiscal eletrônica de produtos (modelo 55, DANFE). " +
       "NFS-e: nota fiscal eletrônica de serviços (hotéis, estacionamento, treinamento). " +
-      'NAO_FISCAL: qualquer comprovante marcado como "SEM VALOR FISCAL" ou que não seja documento fiscal (pré-conta, pedido, orçamento). ' +
-      "COMPROVANTE_CARTAO: somente comprovante de pagamento da máquina de cartão.",
+      'NAO_FISCAL: comprovante marcado como "SEM VALOR FISCAL" ou outro documento que não seja fiscal nem comprovante de cartão (pré-conta, pedido, orçamento). ' +
+      'COMPROVANTE_CARTAO: comprovante de pagamento emitido pela máquina de cartão, reconhecível por marcas como "VIA CLIENTE", número do cartão mascarado ou código de autorização, sem os itens da compra. ' +
+      "Quando o documento for um comprovante de cartão, use COMPROVANTE_CARTAO, e não NAO_FISCAL, mesmo que ele não tenha valor fiscal.",
   );
 
 export const paymentMethodSchema = z
@@ -159,7 +160,7 @@ export const receiptItemSchema = z.strictObject({
   isPotentiallyNonReimbursable: z
     .boolean()
     .describe(
-      "Use true quando o item for bebida alcoólica, tabaco ou claramente de uso pessoal (cosméticos, presentes, entretenimento). Use false nos demais casos ou quando houver dúvida.",
+      "Use true quando o item for bebida alcoólica, tabaco, consumo de frigobar ou minibar, ou claramente de uso pessoal (cosméticos, presentes, entretenimento). Use false nos demais casos ou quando houver dúvida.",
     ),
 });
 

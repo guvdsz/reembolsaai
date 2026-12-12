@@ -38,7 +38,8 @@ export type FieldName =
   | "issuerCnpj"
   | "accessKey"
   | "recipientTaxId"
-  | "itemCount";
+  | "itemCount"
+  | "nonReimbursableItemCount";
 
 export type FieldComparison = {
   field: FieldName;

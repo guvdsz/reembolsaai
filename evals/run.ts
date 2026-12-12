@@ -103,6 +103,7 @@ const extractionFields: FieldName[] = [
   "accessKey",
   "recipientTaxId",
   "itemCount",
+  "nonReimbursableItemCount",
 ];
 
 function normalizeDigits(
@@ -131,6 +132,11 @@ function compareField(
         ? "correct"
         : "wrong";
   return { field, expected, actual, status };
+}
+
+function countNonReimbursableItems(extraction: ReceiptExtraction): number {
+  return extraction.items.filter((item) => item.isPotentiallyNonReimbursable)
+    .length;
 }
 
 function compareExtraction(
@@ -175,6 +181,11 @@ function compareExtraction(
       (left, right) => normalizeDigits(left) === normalizeDigits(right),
     ),
     compareField("itemCount", expected.items.length, actual.items.length),
+    compareField(
+      "nonReimbursableItemCount",
+      countNonReimbursableItems(expected),
+      countNonReimbursableItems(actual),
+    ),
   ];
 }
 

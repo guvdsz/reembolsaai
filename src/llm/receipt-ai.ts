@@ -26,6 +26,7 @@ export function generateReceiptExtraction(
     timeout: timeoutMs,
     output: Output.object({ schema: receiptExtractionSchema }),
     allowSystemInMessages: true,
+    reasoning: "high",
     messages: [
       { role: "system", content: RECEIPT_EXTRACTION_PROMPT },
       {
