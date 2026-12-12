@@ -1,5 +1,4 @@
 import { Test, TestingModule } from "@nestjs/testing";
-import { UnauthorizedException } from "@nestjs/common";
 import { PrismaService } from "../prisma/prisma.service.js";
 import { Role } from "../prisma/generated/enums.js";
 import { TokenService } from "../token/token.service.js";
@@ -42,7 +41,7 @@ describe("AuthService", () => {
 
     await expect(
       service.login("user@example.test", "password"),
-    ).rejects.toBeInstanceOf(UnauthorizedException);
+    ).rejects.toMatchObject({ message: "Credenciais inválidas." });
   });
 
   it("rejects refresh tokens for users whose company is deleted", async () => {
@@ -54,9 +53,9 @@ describe("AuthService", () => {
       company: { deletedAt: new Date() },
     });
 
-    await expect(service.refresh("refresh-token")).rejects.toBeInstanceOf(
-      UnauthorizedException,
-    );
+    await expect(service.refresh("refresh-token")).rejects.toMatchObject({
+      message: "Token de atualização inválido ou expirado.",
+    });
   });
 
   it("does not register users in deleted companies", async () => {
@@ -69,7 +68,10 @@ describe("AuthService", () => {
         "New User",
         "company-id",
       ),
-    ).rejects.toMatchObject({ status: 404 });
+    ).rejects.toMatchObject({
+      status: 404,
+      message: "Empresa não encontrada ou inativa.",
+    });
     expect(passwords.hash).not.toHaveBeenCalled();
   });
 });

@@ -28,16 +28,20 @@ export class AuthGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
     const [type, token] = request.headers.authorization?.split(" ") ?? [];
 
-    if (type !== "Bearer" || !token) throw new UnauthorizedException();
+    if (type !== "Bearer" || !token) {
+      throw new UnauthorizedException("Token de acesso ausente.");
+    }
 
     let payload: Awaited<ReturnType<TokenService["verifyAccess"]>>;
     try {
       payload = await this.tokensService.verifyAccess(token);
     } catch {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException("Token de acesso inválido ou expirado.");
     }
 
-    if (typeof payload.sub !== "string") throw new UnauthorizedException();
+    if (typeof payload.sub !== "string") {
+      throw new UnauthorizedException("Token de acesso inválido ou expirado.");
+    }
 
     const user = await this.prisma.user.findUnique({
       where: { id: payload.sub },
@@ -47,8 +51,10 @@ export class AuthGuard implements CanActivate {
         company: { select: { deletedAt: true } },
       },
     });
-    
-    if (!user || user.company.deletedAt) throw new UnauthorizedException();
+
+    if (!user || user.company.deletedAt) {
+      throw new UnauthorizedException("Conta inativa ou sessão inválida.");
+    }
 
     request.user = { id: user.id, role: user.role };
     return true;

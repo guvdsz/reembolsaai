@@ -1,4 +1,4 @@
-import { ExecutionContext, UnauthorizedException } from "@nestjs/common";
+import { ExecutionContext } from "@nestjs/common";
 import { Test, TestingModule } from "@nestjs/testing";
 import { Reflector } from "@nestjs/core";
 import { AuthController } from "../../auth/auth.controller.js";
@@ -52,9 +52,9 @@ describe("AuthGuard", () => {
       company: { deletedAt: new Date() },
     });
 
-    await expect(guard.canActivate(context)).rejects.toBeInstanceOf(
-      UnauthorizedException,
-    );
+    await expect(guard.canActivate(context)).rejects.toMatchObject({
+      message: "Conta inativa ou sessão inválida.",
+    });
   });
 
   it("uses the current database role for active users", async () => {

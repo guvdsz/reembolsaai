@@ -25,7 +25,7 @@ export class AuthService {
       select: { id: true },
     });
     if (!company) {
-      throw new Problem("not-found", "Company not found");
+      throw new Problem("not-found", "Empresa não encontrada ou inativa.");
     }
 
     const passwordHash = await this.passwordService.hash(password);
@@ -42,7 +42,7 @@ export class AuthService {
       !(await this.passwordService.verify(user.passwordHash, password)) ||
       user.company.deletedAt
     ) {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException("Credenciais inválidas.");
     }
     return this.issuePair(user.id, user.tokenVersion, user.role);
   }
@@ -52,7 +52,9 @@ export class AuthService {
     try {
       payload = await this.tokensService.verifyRefresh(refreshToken);
     } catch {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException(
+        "Token de atualização inválido ou expirado.",
+      );
     }
 
     const user = await this.prismaService.user.findUnique({
@@ -60,7 +62,9 @@ export class AuthService {
       include: { company: { select: { deletedAt: true } } },
     });
     if (!user || user.tokenVersion !== payload.tv || user.company.deletedAt) {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException(
+        "Token de atualização inválido ou expirado.",
+      );
     }
     return this.issuePair(user.id, user.tokenVersion, user.role);
   }
@@ -79,7 +83,7 @@ export class AuthService {
     });
 
     if (!user) {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException("Usuário não autenticado.");
     }
 
     return {
@@ -106,7 +110,9 @@ export class AuthService {
       typeof accessPayload.exp !== "number" ||
       typeof refreshPayload.exp !== "number"
     ) {
-      throw new UnauthorizedException();
+      throw new UnauthorizedException(
+        "Não foi possível validar os tokens gerados.",
+      );
     }
 
     return {
@@ -141,7 +147,7 @@ export class AuthService {
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === "P2002"
       ) {
-        throw new Problem("email-taken", "Email is already registered");
+        throw new Problem("email-taken", "Este e-mail já está cadastrado.");
       }
       throw error;
     }
