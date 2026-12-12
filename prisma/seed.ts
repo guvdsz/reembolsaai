@@ -82,7 +82,7 @@ try {
   for (const companySeed of companies) {
     const company = await prisma.company.upsert({
       where: { email: companySeed.email },
-      update: { name: companySeed.name },
+      update: { name: companySeed.name, deletedAt: null },
       create: {
         name: companySeed.name,
         email: companySeed.email,

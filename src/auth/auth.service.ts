@@ -20,15 +20,27 @@ export class AuthService {
     name: string,
     companyId: string,
   ): Promise<void> {
+    const company = await this.prismaService.company.findFirst({
+      where: { id: companyId, deletedAt: null },
+      select: { id: true },
+    });
+    if (!company) {
+      throw new Problem("not-found", "Company not found");
+    }
+
     const passwordHash = await this.passwordService.hash(password);
     await this.createUser(name, email, passwordHash, companyId);
   }
 
   async login(email: string, password: string) {
-    const user = await this.prismaService.user.findUnique({ where: { email } });
+    const user = await this.prismaService.user.findUnique({
+      where: { email },
+      include: { company: { select: { deletedAt: true } } },
+    });
     if (
       !user ||
-      !(await this.passwordService.verify(user.passwordHash, password))
+      !(await this.passwordService.verify(user.passwordHash, password)) ||
+      user.company.deletedAt
     ) {
       throw new UnauthorizedException();
     }
@@ -45,8 +57,9 @@ export class AuthService {
 
     const user = await this.prismaService.user.findUnique({
       where: { id: payload.sub },
+      include: { company: { select: { deletedAt: true } } },
     });
-    if (!user || user.tokenVersion !== payload.tv) {
+    if (!user || user.tokenVersion !== payload.tv || user.company.deletedAt) {
       throw new UnauthorizedException();
     }
     return this.issuePair(user.id, user.tokenVersion, user.role);

@@ -7,6 +7,7 @@ import { ReimbursementModule } from "./reimbursement/reimbursement.module.js";
 import { LlmModule } from "./llm/llm.module.js";
 import { Problem, ProblemFilter } from "./common/filters/problem.filter.js";
 import { StorageModule } from "./storage/storage.module.js";
+import { CompanyModule } from "./company/company.module.js";
 
 @Module({
   imports: [
@@ -24,6 +25,7 @@ import { StorageModule } from "./storage/storage.module.js";
     ReimbursementModule,
     LlmModule,
     StorageModule,
+    CompanyModule,
   ],
   controllers: [],
   providers: [

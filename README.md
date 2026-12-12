@@ -146,19 +146,25 @@ Protected endpoints require an access token in the `Authorization: Bearer
 
 | Method | Path                                         | Access        | Description                                                                                                                                                    |
 | ------ | -------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST` | `/auth/register`                             | Public        | Register an employee under an existing company.                                                                                                                |
+| `POST` | `/auth/register`                             | Manager       | Register an employee under an active company.                                                                                                                  |
 | `POST` | `/auth/login`                                | Public        | Exchange an email and password for access and refresh tokens.                                                                                                  |
 | `POST` | `/auth/refresh`                              | Public        | Exchange a refresh token for a new token pair.                                                                                                                 |
 | `POST` | `/auth/logout`                               | Authenticated | Revoke refresh tokens for the current user.                                                                                                                    |
 | `GET`  | `/auth/me`                                   | Authenticated | Return the current user's profile.                                                                                                                             |
+| `POST` | `/companies`                                 | Admin         | Create a company.                                                                                                                                              |
+| `GET`  | `/companies`                                 | Admin         | List active companies.                                                                                                                                         |
+| `GET`  | `/companies/:companyId`                      | Admin         | Get an active company.                                                                                                                                         |
+| `PATCH`  | `/companies/:companyId`                      | Admin         | Update an active company.                                                                                                                                       |
+| `DELETE` | `/companies/:companyId`                      | Admin         | Soft-delete a company and disable its users.                                                                                                                   |
 | `GET`  | `/reimbursements`                            | Authenticated | List reimbursements. Employees see their own; managers see their company's. Supports `page` and `pageSize` (defaults: `1` and `20`; maximum page size: `100`). |
 | `POST` | `/reimbursements`                            | Employee      | Submit a receipt as multipart form data in the `file` field.                                                                                                   |
 | `POST` | `/reimbursements/:reimbursementId/reprocess` | Employee      | Retry processing an eligible reimbursement owned by the employee.                                                                                              |
 | `POST` | `/reimbursements/:reimbursementId/decision`  | Manager       | Record an `APPROVED` or `REJECTED` decision, with an optional comment.                                                                                         |
 
 Receipt uploads accept JPEG, PNG, WebP, or PDF files up to 5 MB. Registration
-requires an existing `companyId`; seed companies can be used for local
-development.
+requires an existing, active `companyId`; seed companies can be used for local
+development. Soft-deleted companies are omitted from reads, and their users
+cannot log in, refresh tokens, or use existing access tokens.
 
 Example login with a seeded employee account:
 

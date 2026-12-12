@@ -7,12 +7,14 @@ import {
 import { Reflector } from "@nestjs/core";
 import { IS_PUBLIC_KEY } from "../decorators/public.decorator.js";
 import { TokenService } from "../../token/token.service.js";
+import { PrismaService } from "../../prisma/prisma.service.js";
 
 @Injectable()
 export class AuthGuard implements CanActivate {
   constructor(
     private readonly tokensService: TokenService,
     private readonly reflector: Reflector,
+    private readonly prisma: PrismaService,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
@@ -28,13 +30,27 @@ export class AuthGuard implements CanActivate {
 
     if (type !== "Bearer" || !token) throw new UnauthorizedException();
 
+    let payload: Awaited<ReturnType<TokenService["verifyAccess"]>>;
     try {
-      const payload = await this.tokensService.verifyAccess(token);
-      request.user = { id: payload.sub, role: payload.role };
-    } catch (e) {
-      console.log(e);
+      payload = await this.tokensService.verifyAccess(token);
+    } catch {
       throw new UnauthorizedException();
     }
+
+    if (typeof payload.sub !== "string") throw new UnauthorizedException();
+
+    const user = await this.prisma.user.findUnique({
+      where: { id: payload.sub },
+      select: {
+        id: true,
+        role: true,
+        company: { select: { deletedAt: true } },
+      },
+    });
+    
+    if (!user || user.company.deletedAt) throw new UnauthorizedException();
+
+    request.user = { id: user.id, role: user.role };
     return true;
   }
 }

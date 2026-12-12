@@ -747,10 +747,6 @@ export type EnumReimbursementStatusFieldUpdateOperationsInput = {
   set?: $Enums.ReimbursementStatus
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number

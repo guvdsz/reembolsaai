@@ -38,9 +38,10 @@ enum ReimbursementStatus {
 }
 
 model Company {
-  id    String @id @default(uuid())
-  name  String
-  email String @unique
+  id        String    @id @default(uuid())
+  name      String
+  email     String    @unique
+  deletedAt DateTime?
 
   users          User[]
   reimbursements Reimbursement[]
