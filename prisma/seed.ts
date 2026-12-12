@@ -1,6 +1,7 @@
 import "dotenv/config";
+import * as argon2 from "argon2";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { PrismaClient } from "../src/prisma/generated/client.js";
+import { PrismaClient, Role } from "../src/prisma/generated/client.js";
 
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
@@ -19,6 +20,43 @@ const categories = [
   { code: "OTHER", name: "Other" },
 ] as const;
 
+const seedPassword = "Seed123!";
+
+const companies = [
+  {
+    name: "Acme",
+    email: "contact@acme.test",
+    users: [
+      {
+        name: "Alice Manager",
+        email: "manager@acme.test",
+        role: Role.MANAGER,
+      },
+      {
+        name: "Charlie Employee",
+        email: "employee@acme.test",
+        role: Role.EMPLOYEE,
+      },
+    ],
+  },
+  {
+    name: "Globex",
+    email: "contact@globex.test",
+    users: [
+      {
+        name: "Bob Manager",
+        email: "manager@globex.test",
+        role: Role.MANAGER,
+      },
+      {
+        name: "Diana Employee",
+        email: "employee@globex.test",
+        role: Role.EMPLOYEE,
+      },
+    ],
+  },
+] as const;
+
 try {
   for (const category of categories) {
     await prisma.reimbursementCategory.upsert({
@@ -26,6 +64,39 @@ try {
       update: {},
       create: category,
     });
+  }
+
+  const passwordHash = await argon2.hash(seedPassword);
+
+  for (const companySeed of companies) {
+    const company = await prisma.company.upsert({
+      where: { email: companySeed.email },
+      update: { name: companySeed.name },
+      create: {
+        name: companySeed.name,
+        email: companySeed.email,
+      },
+    });
+
+    for (const userSeed of companySeed.users) {
+      await prisma.user.upsert({
+        where: { email: userSeed.email },
+        update: {
+          name: userSeed.name,
+          passwordHash,
+          role: userSeed.role,
+          companyId: company.id,
+          tokenVersion: 0,
+        },
+        create: {
+          name: userSeed.name,
+          email: userSeed.email,
+          passwordHash,
+          role: userSeed.role,
+          companyId: company.id,
+        },
+      });
+    }
   }
 } finally {
   await prisma.$disconnect();
