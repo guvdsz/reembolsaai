@@ -8,22 +8,22 @@ import {
 import type { Request, Response } from "express";
 
 const CODES = {
-  validation: [400, "Validation failed"],
-  unauthenticated: [401, "Unauthenticated"],
-  forbidden: [403, "Forbidden"],
-  "not-found": [404, "Not found"],
-  "email-taken": [409, "Email already registered"],
-  "duplicate-file": [409, "Duplicate file"],
-  "invalid-state": [409, "Invalid state"],
-  "no-budget": [409, "No budget"],
-  "insufficient-budget": [409, "Insufficient budget"],
-  "file-too-large": [413, "File too large"],
-  "unsupported-type": [415, "Unsupported file type"],
-  "missing-fields": [422, "Missing fields"],
-  "too-many-requests": [429, "Too many requests"],
-  "ai-daily-limit": [429, "AI daily limit reached"],
-  "ai-failure": [502, "AI failure"],
-  internal: [500, "Internal error"],
+  validation: [400, "Falha na validação"],
+  unauthenticated: [401, "Não autenticado"],
+  forbidden: [403, "Acesso negado"],
+  "not-found": [404, "Não encontrado"],
+  "email-taken": [409, "E-mail já cadastrado"],
+  "duplicate-file": [409, "Arquivo duplicado"],
+  "invalid-state": [409, "Estado inválido"],
+  "no-budget": [409, "Orçamento não disponível"],
+  "insufficient-budget": [409, "Orçamento insuficiente"],
+  "file-too-large": [413, "Arquivo muito grande"],
+  "unsupported-type": [415, "Tipo de arquivo não suportado"],
+  "missing-fields": [422, "Campos obrigatórios ausentes"],
+  "too-many-requests": [429, "Muitas solicitações"],
+  "ai-daily-limit": [429, "Limite diário de IA atingido"],
+  "ai-failure": [502, "Falha no processamento por IA"],
+  internal: [500, "Erro interno"],
 } as const;
 
 export type ProblemCode = keyof typeof CODES;
@@ -62,7 +62,7 @@ export class ProblemFilter implements ExceptionFilter {
               BY_STATUS[error.getStatus()] ?? "internal",
               error.message,
             )
-          : new Problem("internal", "An unexpected error occurred.");
+          : new Problem("internal", "Ocorreu um erro inesperado.");
     const [status, title] = CODES[problem.code];
     if (status >= 500) this.logger.error(error);
 

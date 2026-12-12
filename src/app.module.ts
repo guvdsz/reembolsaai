@@ -8,6 +8,7 @@ import { LlmModule } from "./llm/llm.module.js";
 import { Problem, ProblemFilter } from "./common/filters/problem.filter.js";
 import { StorageModule } from "./storage/storage.module.js";
 import { CompanyModule } from "./company/company.module.js";
+import "./common/zod-locale.js";
 
 @Module({
   imports: [
@@ -34,7 +35,7 @@ import { CompanyModule } from "./company/company.module.js";
       provide: APP_PIPE,
       useValue: new StandardSchemaValidationPipe({
         exceptionFactory: (issues) =>
-          new Problem("validation", "The request is not valid.", {
+          new Problem("validation", "Os dados enviados são inválidos.", {
             fields: issues.map((issue) => ({
               field: (issue.path ?? [])
                 .map((s) => String(typeof s === "object" ? s.key : s))
