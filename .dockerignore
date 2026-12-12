@@ -1,0 +1,12 @@
+.git
+.env*
+.agents
+.claude
+.windsurf
+node_modules
+dist
+coverage
+test
+src/**/*.spec.ts
+*.tsbuildinfo
+*.log

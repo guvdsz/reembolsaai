@@ -1,0 +1,168 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/prisma/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMINISTRADOR
+  FUNCIONARIO
+  GERENTE
+}
+
+model User {
+  id           String @id @default(uuid())
+  name         String
+  email        String @unique
+  passwordHash String
+  tokenVersion Int    @default(0)
+  role         Role   @default(FUNCIONARIO)
+
+  companyId String
+  company   Company @relation(fields: [companyId], references: [id])
+
+  reimbursements Reimbursement[]
+  decisions      Decision[]
+}
+
+enum ReimbursementStatus {
+  ENVIADO
+  ERRO_DE_EXTRACAO
+  ERRO_DE_RECOMENDACAO
+  PENDENTE_DE_APROVACAO
+  APROVADO
+  REJEITADO
+}
+
+model Company {
+  id                   String    @id @default(uuid())
+  name                 String
+  email                String    @unique
+  deletedAt            DateTime?
+  aiMonthlyBudgetCents Int       @default(100)
+
+  users          User[]
+  reimbursements Reimbursement[]
+  llmCalls       LlmCall[]
+  budgets        Budget[]
+}
+
+model ReimbursementCategory {
+  id   String @id @default(uuid())
+  code String @unique
+  name String
+
+  reimbursements Reimbursement[]
+  budgets        Budget[]
+}
+
+model Budget {
+  id             String  @id @default(uuid())
+  companyId      String
+  categoryId     String
+  maxAmountCents Int
+  allowExceed    Boolean @default(false)
+
+  company  Company               @relation(fields: [companyId], references: [id])
+  category ReimbursementCategory @relation(fields: [categoryId], references: [id])
+
+  @@unique([companyId, categoryId])
+}
+
+enum Recommendation {
+  APROVAR
+  REJEITAR
+  REVISAR
+}
+
+enum DecisionType {
+  APROVADO
+  REJEITADO
+}
+
+enum LlmCallType {
+  EXTRACAO
+  DECISAO
+}
+
+model Reimbursement {
+  id          String              @id @default(uuid())
+  companyId   String
+  employeeId  String
+  status      ReimbursementStatus @default(ENVIADO)
+  processed   Boolean             @default(false)
+  processedAt DateTime?
+
+  filePath   String
+  fileMime   String
+  fileSha256 String
+
+  amountCents Int?
+  receiptDate DateTime?
+  cnpj        String?
+  categoryId  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company   Company                @relation(fields: [companyId], references: [id])
+  employee  User                   @relation(fields: [employeeId], references: [id])
+  category  ReimbursementCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  proposals AiProposal[]
+  decision  Decision?
+  llmCalls  LlmCall[]
+
+  @@unique([companyId, fileSha256])
+  @@index([companyId, status, createdAt(sort: Desc)])
+  @@index([employeeId, createdAt(sort: Desc)])
+  @@index([companyId, cnpj, receiptDate, amountCents])
+}
+
+model AiProposal {
+  id              String @id @default(uuid())
+  reimbursementId String
+
+  recommendation Recommendation
+  reason         String
+
+  createdAt DateTime @default(now())
+
+  reimbursement Reimbursement @relation(fields: [reimbursementId], references: [id])
+
+  @@index([reimbursementId, createdAt(sort: Desc)])
+}
+
+model Decision {
+  id              String       @id @default(uuid())
+  reimbursementId String       @unique
+  managerId       String
+  decision        DecisionType
+  comment         String?
+
+  createdAt DateTime @default(now())
+
+  reimbursement Reimbursement @relation(fields: [reimbursementId], references: [id])
+  manager       User          @relation(fields: [managerId], references: [id])
+}
+
+model LlmCall {
+  id              String      @id @default(uuid())
+  companyId       String
+  reimbursementId String
+  type            LlmCallType
+  inputTokens     Int?
+  outputTokens    Int?
+  costCents       Int         @default(1)
+  durationMs      Int
+  success         Boolean
+
+  createdAt DateTime @default(now())
+
+  company       Company       @relation(fields: [companyId], references: [id])
+  reimbursement Reimbursement @relation(fields: [reimbursementId], references: [id])
+
+  @@index([companyId, type, createdAt])
+}
