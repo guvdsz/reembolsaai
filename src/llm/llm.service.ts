@@ -53,10 +53,10 @@ export class LlmService {
       if (NoObjectGeneratedError.isInstance(error)) {
         usage ??= error.usage;
       }
-      this.logger.error("Receipt extraction failed", error);
+      this.logger.error("Falha na extração do comprovante.", error);
       throw new Problem(
         "ai-failure",
-        "The AI could not process the expense.",
+        "A IA não conseguiu processar o comprovante de despesa.",
         reimbursementId ? { expense_id: reimbursementId } : {},
       );
     } finally {
@@ -64,7 +64,7 @@ export class LlmService {
         await this.recordLlmCall({
           companyId,
           reimbursementId,
-          type: LlmCallType.EXTRACTION,
+          type: LlmCallType.EXTRACAO,
           durationMs: Math.round(performance.now() - startedAt),
           success,
           inputTokens: usage?.inputTokens,
@@ -107,17 +107,20 @@ export class LlmService {
       if (NoObjectGeneratedError.isInstance(error)) {
         usage ??= error.usage;
       }
-      this.logger.error("Receipt recommendation failed", error);
+      this.logger.error(
+        "Falha ao gerar recomendação para o comprovante.",
+        error,
+      );
       throw new Problem(
         "ai-failure",
-        "The AI could not recommend a decision for the expense.",
+        "A IA não conseguiu recomendar uma decisão para o reembolso.",
         { expense_id: reimbursementId },
       );
     } finally {
       await this.recordLlmCall({
         companyId,
         reimbursementId,
-        type: LlmCallType.DECISION,
+        type: LlmCallType.DECISAO,
         durationMs: Math.round(performance.now() - startedAt),
         success,
         inputTokens: usage?.inputTokens,
@@ -144,8 +147,10 @@ export class LlmService {
         },
       });
     } catch (error) {
+      const callType =
+        input.type === LlmCallType.EXTRACAO ? "extração" : "decisão";
       this.logger.error(
-        `Could not record the ${input.type} call of reimbursement ${input.reimbursementId}`,
+        `Não foi possível registrar a chamada de ${callType} do reembolso ${input.reimbursementId}.`,
         error instanceof Error ? error.stack : String(error),
       );
     }

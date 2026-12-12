@@ -202,14 +202,14 @@ export function buildReport({
     ]),
   );
   const expectedAgainstObtained = {
-    APPROVE: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
-    REVIEW: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
-    REJECT: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
+    APROVAR: { APROVAR: 0, REVISAR: 0, REJEITAR: 0 },
+    REVISAR: { APROVAR: 0, REVISAR: 0, REJEITAR: 0 },
+    REJEITAR: { APROVAR: 0, REVISAR: 0, REJEITAR: 0 },
   };
   const endToEndExpectedAgainstObtained = {
-    APPROVE: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
-    REVIEW: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
-    REJECT: { APPROVE: 0, REVIEW: 0, REJECT: 0 },
+    APROVAR: { APROVAR: 0, REVISAR: 0, REJEITAR: 0 },
+    REVISAR: { APROVAR: 0, REVISAR: 0, REJEITAR: 0 },
+    REJEITAR: { APROVAR: 0, REVISAR: 0, REJEITAR: 0 },
   };
   let extractionSamples = 0;
   let comparedFields = 0;
@@ -276,7 +276,7 @@ export function buildReport({
         if (correct) {
           correctRecommendations += 1;
         }
-        if (expected !== "APPROVE" && actual === "APPROVE") {
+        if (expected !== "APROVAR" && actual === "APROVAR") {
           falseApprovals += 1;
         }
       } else {
@@ -285,7 +285,7 @@ export function buildReport({
         if (correct) {
           correctEndToEndRecommendations += 1;
         }
-        if (expected !== "APPROVE" && actual === "APPROVE") {
+        if (expected !== "APROVAR" && actual === "APROVAR") {
           endToEndFalseApprovals += 1;
         }
       }

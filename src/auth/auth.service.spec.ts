@@ -33,7 +33,7 @@ describe("AuthService", () => {
     prisma.user.findUnique.mockResolvedValue({
       id: "user-id",
       tokenVersion: 0,
-      role: Role.EMPLOYEE,
+      role: Role.FUNCIONARIO,
       passwordHash: "hash",
       company: { deletedAt: new Date() },
     });
@@ -49,7 +49,7 @@ describe("AuthService", () => {
     prisma.user.findUnique.mockResolvedValue({
       id: "user-id",
       tokenVersion: 0,
-      role: Role.EMPLOYEE,
+      role: Role.FUNCIONARIO,
       company: { deletedAt: new Date() },
     });
 

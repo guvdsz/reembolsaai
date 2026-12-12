@@ -20,7 +20,7 @@ import {
 import { CompanyService } from "./company.service.js";
 
 @Controller("companies")
-@Roles([Role.ADMIN])
+@Roles([Role.ADMINISTRADOR])
 export class CompanyController {
   constructor(private readonly companies: CompanyService) {}
 

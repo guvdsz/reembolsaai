@@ -44,11 +44,11 @@ describe("AuthGuard", () => {
   it("rejects access tokens when the user's company is deleted", async () => {
     tokens.verifyAccess.mockResolvedValue({
       sub: "user-id",
-      role: Role.ADMIN,
+      role: Role.ADMINISTRADOR,
     });
     prisma.user.findUnique.mockResolvedValue({
       id: "user-id",
-      role: Role.ADMIN,
+      role: Role.ADMINISTRADOR,
       company: { deletedAt: new Date() },
     });
 
@@ -60,15 +60,15 @@ describe("AuthGuard", () => {
   it("uses the current database role for active users", async () => {
     tokens.verifyAccess.mockResolvedValue({
       sub: "user-id",
-      role: Role.ADMIN,
+      role: Role.ADMINISTRADOR,
     });
     prisma.user.findUnique.mockResolvedValue({
       id: "user-id",
-      role: Role.EMPLOYEE,
+      role: Role.FUNCIONARIO,
       company: { deletedAt: null },
     });
 
     await expect(guard.canActivate(context)).resolves.toBe(true);
-    expect(request.user).toEqual({ id: "user-id", role: Role.EMPLOYEE });
+    expect(request.user).toEqual({ id: "user-id", role: Role.FUNCIONARIO });
   });
 });

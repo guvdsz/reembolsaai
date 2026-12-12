@@ -60,7 +60,7 @@ describe("ReimbursementService", () => {
   beforeEach(async () => {
     vi.clearAllMocks();
     prisma.user.findUnique.mockResolvedValue({
-      role: Role.MANAGER,
+      role: Role.GERENTE,
       companyId: "company-id",
     });
     prisma.reimbursement.findMany.mockResolvedValue([]);
@@ -74,9 +74,9 @@ describe("ReimbursementService", () => {
       issuer: { cnpj: null },
     } as ReceiptExtraction);
     llmService.recommendReceipt.mockResolvedValue({
-      recommendation: "APPROVE",
+      recommendation: "APROVAR",
       reason: "The receipt meets the approval criteria.",
-      category: "MEALS",
+      category: "REFEICOES",
     });
     budgetService.getReceiptBudgetContext.mockResolvedValue({
       receiptAmountCents: null,
@@ -87,7 +87,7 @@ describe("ReimbursementService", () => {
       receiptDate: null,
       cnpj: null,
       categoryId: null,
-      status: ReimbursementStatus.PENDING_APPROVAL,
+      status: ReimbursementStatus.PENDENTE_DE_APROVACAO,
       companyId: "company-id",
     });
     transaction.reimbursementCategory.findUnique.mockResolvedValue({
@@ -122,7 +122,7 @@ describe("ReimbursementService", () => {
     vi.setSystemTime(now);
     prisma.reimbursement.findFirst.mockResolvedValue({
       filePath: "receipts/receipt.jpg",
-      status: ReimbursementStatus.SUBMITTED,
+      status: ReimbursementStatus.ENVIADO,
       updatedAt: new Date(now.getTime() - 3_000 + 1),
     });
 
@@ -138,7 +138,7 @@ describe("ReimbursementService", () => {
     const now = new Date("2026-03-04T12:00:00.000Z");
     const reimbursement = {
       filePath: "receipts/receipt.jpg",
-      status: ReimbursementStatus.SUBMITTED,
+      status: ReimbursementStatus.ENVIADO,
       updatedAt: new Date(now.getTime() - 3_000 - 1),
     };
     vi.useFakeTimers();
@@ -154,8 +154,8 @@ describe("ReimbursementService", () => {
   });
 
   it.each([
-    ReimbursementStatus.EXTRACTION_ERROR,
-    ReimbursementStatus.RECOMMENDATION_ERROR,
+    ReimbursementStatus.ERRO_DE_EXTRACAO,
+    ReimbursementStatus.ERRO_DE_RECOMENDACAO,
   ])("allows reprocessing from %s regardless of its age", async (status) => {
     prisma.reimbursement.findFirst.mockResolvedValue({
       filePath: "receipts/receipt.jpg",
@@ -172,8 +172,8 @@ describe("ReimbursementService", () => {
   });
 
   it.each([
-    ReimbursementStatus.EXTRACTION_ERROR,
-    ReimbursementStatus.RECOMMENDATION_ERROR,
+    ReimbursementStatus.ERRO_DE_EXTRACAO,
+    ReimbursementStatus.ERRO_DE_RECOMENDACAO,
   ])("sets a failed AI processing status to %s", async (status) => {
     await service.markProcessingError("reimbursement-id", status);
 
@@ -203,7 +203,7 @@ describe("ReimbursementService", () => {
 
     expect(prisma.reimbursement.update).toHaveBeenCalledWith({
       where: { id: "reimbursement-id" },
-      data: { status: ReimbursementStatus.EXTRACTION_ERROR },
+      data: { status: ReimbursementStatus.ERRO_DE_EXTRACAO },
     });
   });
 
@@ -227,7 +227,7 @@ describe("ReimbursementService", () => {
 
     expect(prisma.reimbursement.update).toHaveBeenCalledWith({
       where: { id: "reimbursement-id" },
-      data: { status: ReimbursementStatus.RECOMMENDATION_ERROR },
+      data: { status: ReimbursementStatus.ERRO_DE_RECOMENDACAO },
     });
   });
 
@@ -258,7 +258,7 @@ describe("ReimbursementService", () => {
     expect(transaction.aiProposal.create).toHaveBeenCalledWith({
       data: {
         reimbursementId: "reimbursement-id",
-        recommendation: "REVIEW",
+        recommendation: "REVISAR",
         reason:
           "Possible duplicate of reimbursement existing-reimbursement-id with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.",
       },
@@ -392,9 +392,9 @@ describe("ReimbursementService", () => {
         issuer: { cnpj: null },
       } as ReceiptExtraction,
       decision: {
-        recommendation: "REJECT",
+        recommendation: "REJEITAR",
         reason: "The receipt is not reimbursable",
-        category: "MEALS",
+        category: "REFEICOES",
       },
     });
 
@@ -403,12 +403,12 @@ describe("ReimbursementService", () => {
       data: expect.objectContaining({
         processed: true,
         processedAt: expect.any(Date),
-        status: ReimbursementStatus.PENDING_APPROVAL,
+        status: ReimbursementStatus.PENDENTE_DE_APROVACAO,
         category: { connect: { id: "category-id" } },
       }),
     });
     expect(transaction.reimbursementCategory.findUnique).toHaveBeenCalledWith({
-      where: { code: "MEALS" },
+      where: { code: "REFEICOES" },
       select: { id: true },
     });
   });
@@ -422,9 +422,9 @@ describe("ReimbursementService", () => {
         issuer: { cnpj: "31.840.276/0001-01" },
       } as ReceiptExtraction,
       decision: {
-        recommendation: "APPROVE",
+        recommendation: "APROVAR",
         reason: "The receipt meets the approval criteria.",
-        category: "MEALS",
+        category: "REFEICOES",
       },
     });
 
@@ -462,8 +462,8 @@ describe("ReimbursementService", () => {
   });
 
   it.each([
-    ["APPROVED", ReimbursementStatus.APPROVED],
-    ["REJECTED", ReimbursementStatus.REJECTED],
+    ["APROVADO", ReimbursementStatus.APROVADO],
+    ["REJEITADO", ReimbursementStatus.REJEITADO],
   ] as const)(
     "saves the manager's %s decision and updates the reimbursement status",
     async (decision, status) => {
@@ -477,7 +477,7 @@ describe("ReimbursementService", () => {
       expect(transaction.reimbursement.updateMany).toHaveBeenCalledWith({
         where: {
           id: "reimbursement-id",
-          status: ReimbursementStatus.PENDING_APPROVAL,
+          status: ReimbursementStatus.PENDENTE_DE_APROVACAO,
         },
         data: { status },
       });
@@ -498,7 +498,7 @@ describe("ReimbursementService", () => {
         id: "reimbursement-id",
         companyId: "company-id",
         employeeId: "employee-id",
-        status: ReimbursementStatus.PENDING_APPROVAL,
+        status: ReimbursementStatus.PENDENTE_DE_APROVACAO,
         decision: { id: "decision-id" },
         proposals: [{ id: "proposal-id" }],
       },
@@ -541,7 +541,7 @@ describe("ReimbursementService", () => {
       service.createDecision({
         reimbursementId: "reimbursement-id",
         managerId: "manager-id",
-        decision: "APPROVED",
+        decision: "APROVADO",
       }),
     ).rejects.toMatchObject({
       code: "forbidden",

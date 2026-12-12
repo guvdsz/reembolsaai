@@ -49,7 +49,7 @@ export class ReimbursementController {
     });
   }
 
-  @Roles([Role.EMPLOYEE])
+  @Roles([Role.FUNCIONARIO])
   @Post()
   @UseInterceptors(
     FileInterceptor("file", {
@@ -82,7 +82,7 @@ export class ReimbursementController {
     });
   }
 
-  @Roles([Role.EMPLOYEE])
+  @Roles([Role.FUNCIONARIO])
   @Post(":reimbursementId/reprocess")
   async reprocessReimbursement(
     @Param("reimbursementId") reimbursementId: string,
@@ -107,7 +107,7 @@ export class ReimbursementController {
     });
   }
 
-  @Roles([Role.MANAGER])
+  @Roles([Role.GERENTE])
   @Post(":reimbursementId/decision")
   createDecision(
     @Param("reimbursementId") reimbursementId: string,

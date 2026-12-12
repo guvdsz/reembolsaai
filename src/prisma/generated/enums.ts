@@ -10,46 +10,46 @@
 */
 
 export const Role = {
-  ADMIN: 'ADMIN',
-  EMPLOYEE: 'EMPLOYEE',
-  MANAGER: 'MANAGER'
+  ADMINISTRADOR: 'ADMINISTRADOR',
+  FUNCIONARIO: 'FUNCIONARIO',
+  GERENTE: 'GERENTE'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
 
 
 export const ReimbursementStatus = {
-  SUBMITTED: 'SUBMITTED',
-  EXTRACTION_ERROR: 'EXTRACTION_ERROR',
-  RECOMMENDATION_ERROR: 'RECOMMENDATION_ERROR',
-  PENDING_APPROVAL: 'PENDING_APPROVAL',
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED'
+  ENVIADO: 'ENVIADO',
+  ERRO_DE_EXTRACAO: 'ERRO_DE_EXTRACAO',
+  ERRO_DE_RECOMENDACAO: 'ERRO_DE_RECOMENDACAO',
+  PENDENTE_DE_APROVACAO: 'PENDENTE_DE_APROVACAO',
+  APROVADO: 'APROVADO',
+  REJEITADO: 'REJEITADO'
 } as const
 
 export type ReimbursementStatus = (typeof ReimbursementStatus)[keyof typeof ReimbursementStatus]
 
 
 export const Recommendation = {
-  APPROVE: 'APPROVE',
-  REJECT: 'REJECT',
-  REVIEW: 'REVIEW'
+  APROVAR: 'APROVAR',
+  REJEITAR: 'REJEITAR',
+  REVISAR: 'REVISAR'
 } as const
 
 export type Recommendation = (typeof Recommendation)[keyof typeof Recommendation]
 
 
 export const DecisionType = {
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED'
+  APROVADO: 'APROVADO',
+  REJEITADO: 'REJEITADO'
 } as const
 
 export type DecisionType = (typeof DecisionType)[keyof typeof DecisionType]
 
 
 export const LlmCallType = {
-  EXTRACTION: 'EXTRACTION',
-  DECISION: 'DECISION'
+  EXTRACAO: 'EXTRACAO',
+  DECISAO: 'DECISAO'
 } as const
 
 export type LlmCallType = (typeof LlmCallType)[keyof typeof LlmCallType]

@@ -69,7 +69,7 @@ describe("CompanyService", () => {
     });
   });
 
-  it("requires ADMIN role for all company routes", () => {
-    expect(new Reflector().get(Roles, CompanyController)).toEqual([Role.ADMIN]);
+  it("requires ADMINISTRADOR role for all company routes", () => {
+    expect(new Reflector().get(Roles, CompanyController)).toEqual([Role.ADMINISTRADOR]);
   });
 });

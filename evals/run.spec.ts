@@ -18,9 +18,9 @@ describe("buildReport end-to-end recommendation", () => {
         repetition: 1,
         kind: "recommendation",
         output: {
-          recommendation: "APPROVE",
+          recommendation: "APROVAR",
           reason: "Ground-truth extraction recommendation",
-          category: "MEALS",
+          category: "REFEICOES",
         },
         costUsd: 0,
       },
@@ -29,9 +29,9 @@ describe("buildReport end-to-end recommendation", () => {
         repetition: 1,
         kind: "endToEndRecommendation",
         output: {
-          recommendation: "REVIEW",
+          recommendation: "REVISAR",
           reason: "Extracted fields failed validation",
-          category: "MEALS",
+          category: "REFEICOES",
         },
         costUsd: 0,
       },
@@ -51,8 +51,8 @@ describe("buildReport end-to-end recommendation", () => {
     expect(report.summary.endToEndRecommendation.accuracyPercent).toBe(100);
     expect(report.summary.endToEndRecommendation.falseApprovals).toBe(0);
     expect(
-      report.summary.endToEndRecommendation.expectedAgainstObtained.REVIEW
-        .REVIEW,
+      report.summary.endToEndRecommendation.expectedAgainstObtained.REVISAR
+        .REVISAR,
     ).toBe(1);
     expect(report).not.toHaveProperty("promptVersions");
   });

@@ -29,7 +29,7 @@ describe("AuthController", () => {
       id: "user-id",
       nome: "Pessoa Exemplo",
       email: "pessoa@example.com",
-      papel: "EMPLOYEE",
+      papel: "FUNCIONARIO",
     };
     me.mockResolvedValue(profile);
 
@@ -44,7 +44,7 @@ describe("AuthController", () => {
       "register",
     )?.value;
 
-    expect(reflector.get(Roles, registerHandler)).toEqual([Role.MANAGER]);
+    expect(reflector.get(Roles, registerHandler)).toEqual([Role.GERENTE]);
     expect(reflector.get(IS_PUBLIC_KEY, registerHandler)).not.toBe(true);
   });
 });

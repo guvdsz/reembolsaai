@@ -4,7 +4,7 @@ import { Role } from "../../prisma/generated/enums.js";
 import { Roles } from "../decorators/roles.decorator.js";
 import { RolesGuard } from "./roles.guard.js";
 
-@Roles([Role.MANAGER])
+@Roles([Role.GERENTE])
 class ManagerRoute {
   run() {}
 }
@@ -19,7 +19,7 @@ describe("RolesGuard", () => {
       getHandler: () => handler,
       getClass: () => ManagerRoute,
       switchToHttp: () => ({
-        getRequest: () => ({ user: { role: Role.EMPLOYEE } }),
+        getRequest: () => ({ user: { role: Role.FUNCIONARIO } }),
       }),
     } as ExecutionContext;
     const guard = new RolesGuard(new Reflector());

@@ -18,7 +18,7 @@ export class AuthController {
     return this.auth.login(dto.email, dto.password);
   }
 
-  @Roles([Role.MANAGER])
+  @Roles([Role.GERENTE])
   @Post("register")
   register(@Body({ schema: registerDtoSchema }) dto: RegisterDto) {
     return this.auth.register(dto.email, dto.password, dto.name, dto.companyId);

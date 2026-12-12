@@ -8,9 +8,9 @@ datasource db {
 }
 
 enum Role {
-  ADMIN
-  EMPLOYEE
-  MANAGER
+  ADMINISTRADOR
+  FUNCIONARIO
+  GERENTE
 }
 
 model User {
@@ -19,7 +19,7 @@ model User {
   email        String @unique
   passwordHash String
   tokenVersion Int    @default(0)
-  role         Role   @default(EMPLOYEE)
+  role         Role   @default(FUNCIONARIO)
 
   companyId String
   company   Company @relation(fields: [companyId], references: [id])
@@ -29,12 +29,12 @@ model User {
 }
 
 enum ReimbursementStatus {
-  SUBMITTED
-  EXTRACTION_ERROR
-  RECOMMENDATION_ERROR
-  PENDING_APPROVAL
-  APPROVED
-  REJECTED
+  ENVIADO
+  ERRO_DE_EXTRACAO
+  ERRO_DE_RECOMENDACAO
+  PENDENTE_DE_APROVACAO
+  APROVADO
+  REJEITADO
 }
 
 model Company {
@@ -72,26 +72,26 @@ model Budget {
 }
 
 enum Recommendation {
-  APPROVE
-  REJECT
-  REVIEW
+  APROVAR
+  REJEITAR
+  REVISAR
 }
 
 enum DecisionType {
-  APPROVED
-  REJECTED
+  APROVADO
+  REJEITADO
 }
 
 enum LlmCallType {
-  EXTRACTION
-  DECISION
+  EXTRACAO
+  DECISAO
 }
 
 model Reimbursement {
   id          String              @id @default(uuid())
   companyId   String
   employeeId  String
-  status      ReimbursementStatus @default(SUBMITTED)
+  status      ReimbursementStatus @default(ENVIADO)
   processed   Boolean             @default(false)
   processedAt DateTime?
 

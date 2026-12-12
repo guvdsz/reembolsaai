@@ -51,9 +51,9 @@ describe("LlmService", () => {
     mocks.isNoObjectGeneratedError.mockReturnValue(false);
     mocks.generateText.mockResolvedValue({
       output: {
-        recommendation: "APPROVE",
-        reason: "The receipt meets the approval criteria.",
-        category: "MEALS",
+        recommendation: "APROVAR",
+        reason: "O comprovante atende aos critérios para aprovação.",
+        category: "REFEICOES",
       },
       usage: undefined,
     });
@@ -73,7 +73,7 @@ describe("LlmService", () => {
     service = module.get<LlmService>(LlmService);
   });
 
-  it("forces REVIEW when issuer CNPJ is missing and the model approves", async () => {
+  it("forces REVISAR when issuer CNPJ is missing and the model approves", async () => {
     const result = await service.recommendReceipt({
       receiptExtraction: createReceiptExtraction({ issuerCnpj: null }),
       budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
@@ -82,13 +82,15 @@ describe("LlmService", () => {
     });
 
     expect(result).toMatchObject({
-      recommendation: "REVIEW",
-      reason: expect.stringContaining("issuer CNPJ"),
+      recommendation: "REVISAR",
+      reason: expect.stringContaining("CNPJ do emissor não informado"),
     });
-    expect(result.reason).toContain("The receipt meets the approval criteria.");
+    expect(result.reason).toContain(
+      "O comprovante atende aos critérios para aprovação.",
+    );
   });
 
-  it("forces REVIEW when issuer CNPJ check digits are invalid", async () => {
+  it("forces REVISAR when issuer CNPJ check digits are invalid", async () => {
     const result = await service.recommendReceipt({
       receiptExtraction: createReceiptExtraction({
         issuerCnpj: "70.518.246/0001-65",
@@ -98,11 +100,13 @@ describe("LlmService", () => {
       reimbursementId: "reimbursement-id",
     });
 
-    expect(result.recommendation).toBe("REVIEW");
-    expect(result.reason).toContain("issuer CNPJ has invalid check digits");
+    expect(result.recommendation).toBe("REVISAR");
+    expect(result.reason).toContain(
+      "CNPJ do emissor tem dígitos verificadores inválidos",
+    );
   });
 
-  it("forces REVIEW when a fiscal access key has an invalid check digit", async () => {
+  it("forces REVISAR when a fiscal access key has an invalid check digit", async () => {
     const result = await service.recommendReceipt({
       receiptExtraction: createReceiptExtraction({
         type: "NFC-e",
@@ -113,11 +117,11 @@ describe("LlmService", () => {
       reimbursementId: "reimbursement-id",
     });
 
-    expect(result.recommendation).toBe("REVIEW");
-    expect(result.reason).toContain("fiscal access key is invalid");
+    expect(result.recommendation).toBe("REVISAR");
+    expect(result.reason).toContain("chave de acesso fiscal inválida");
   });
 
-  it("forces REVIEW when a fiscal access key is missing", async () => {
+  it("forces REVISAR when a fiscal access key is missing", async () => {
     const result = await service.recommendReceipt({
       receiptExtraction: createReceiptExtraction({ type: "NFC-e" }),
       budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
@@ -125,11 +129,11 @@ describe("LlmService", () => {
       reimbursementId: "reimbursement-id",
     });
 
-    expect(result.recommendation).toBe("REVIEW");
-    expect(result.reason).toContain("fiscal access key is missing");
+    expect(result.recommendation).toBe("REVISAR");
+    expect(result.reason).toContain("chave de acesso fiscal não informada");
   });
 
-  it("keeps APPROVE when the fiscal CNPJ and access key are valid", async () => {
+  it("keeps APROVAR when the fiscal CNPJ and access key are valid", async () => {
     const result = await service.recommendReceipt({
       receiptExtraction: createReceiptExtraction({
         type: "NFC-e",
@@ -140,15 +144,15 @@ describe("LlmService", () => {
       reimbursementId: "reimbursement-id",
     });
 
-    expect(result.recommendation).toBe("APPROVE");
+    expect(result.recommendation).toBe("APROVAR");
   });
 
-  it("does not turn a model REJECT into REVIEW when approval fields are missing", async () => {
+  it("does not turn a model REJEITAR into REVISAR when approval fields are missing", async () => {
     mocks.generateText.mockResolvedValueOnce({
       output: {
-        recommendation: "REJECT",
-        reason: "The receipt contains a non-reimbursable item.",
-        category: "MEALS",
+        recommendation: "REJEITAR",
+        reason: "O comprovante contém um item não reembolsável.",
+        category: "REFEICOES",
       },
       usage: undefined,
     });
@@ -164,18 +168,18 @@ describe("LlmService", () => {
       reimbursementId: "reimbursement-id",
     });
 
-    expect(result.recommendation).toBe("REJECT");
+    expect(result.recommendation).toBe("REJEITAR");
     expect(result.reason).toContain(
-      "The receipt contains a non-reimbursable item.",
+      "O comprovante contém um item não reembolsável.",
     );
   });
 
   it.each([
-    ["total amount", { total: null }],
-    ["issue date", { issuedAt: null }],
+    ["valor total", { total: null }, "valor total não informado"],
+    ["data de emissão", { issuedAt: null }, "data de emissão não informada"],
   ])(
-    "forces REVIEW when the %s is missing and the model approves",
-    async (field, missingField) => {
+    "forces REVISAR when the %s is missing and the model approves",
+    async (field, missingField, expectedReason) => {
       const result = await service.recommendReceipt({
         receiptExtraction: createReceiptExtraction(missingField),
         budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
@@ -183,8 +187,8 @@ describe("LlmService", () => {
         reimbursementId: "reimbursement-id",
       });
 
-      expect(result.recommendation).toBe("REVIEW");
-      expect(result.reason).toContain(field);
+      expect(result.recommendation).toBe("REVISAR");
+      expect(result.reason).toContain(expectedReason);
     },
   );
 
@@ -196,7 +200,7 @@ describe("LlmService", () => {
       reimbursementId: "reimbursement-id",
     });
 
-    expect(result.recommendation).toBe("APPROVE");
+    expect(result.recommendation).toBe("APROVAR");
   });
 
   it("turns an extraction timeout into an ai-failure and records the failed call", async () => {
@@ -214,7 +218,10 @@ describe("LlmService", () => {
         companyId: "company-id",
         reimbursementId: "reimbursement-id",
       }),
-    ).rejects.toMatchObject({ code: "ai-failure" });
+    ).rejects.toMatchObject({
+      code: "ai-failure",
+      message: "A IA não conseguiu processar o comprovante de despesa.",
+    });
 
     expect(mocks.generateText).toHaveBeenCalledWith(
       expect.objectContaining({ timeout: 30_000 }),
@@ -239,7 +246,10 @@ describe("LlmService", () => {
         companyId: "company-id",
         reimbursementId: "reimbursement-id",
       }),
-    ).rejects.toMatchObject({ code: "ai-failure" });
+    ).rejects.toMatchObject({
+      code: "ai-failure",
+      message: "A IA não conseguiu recomendar uma decisão para o reembolso.",
+    });
 
     expect(mocks.generateText).toHaveBeenCalledWith(
       expect.objectContaining({ timeout: 30_000 }),
@@ -259,7 +269,7 @@ describe("LlmService", () => {
         receiptAmountCents: 7500,
         categoryBudgets: [
           {
-            categoryCode: "MEALS",
+            categoryCode: "REFEICOES",
             maxAmountCents: 5000,
             allowExceed: false,
           },
@@ -270,12 +280,14 @@ describe("LlmService", () => {
     });
 
     expect(result).toMatchObject({
-      recommendation: "REJECT",
+      recommendation: "REJEITAR",
     });
     expect(result.reason).toContain("R$");
     expect(result.reason).toContain("75,00");
     expect(result.reason).toContain("50,00");
-    expect(result.reason).toContain("The receipt meets the approval criteria.");
+    expect(result.reason).toContain(
+      "O comprovante atende aos critérios para aprovação.",
+    );
   });
 
   it("keeps the model recommendation when exceeding the limit is allowed", async () => {
@@ -285,7 +297,7 @@ describe("LlmService", () => {
         receiptAmountCents: 7500,
         categoryBudgets: [
           {
-            categoryCode: "MEALS",
+            categoryCode: "REFEICOES",
             maxAmountCents: 5000,
             allowExceed: true,
           },
@@ -295,7 +307,7 @@ describe("LlmService", () => {
       reimbursementId: "reimbursement-id",
     });
 
-    expect(result.recommendation).toBe("APPROVE");
+    expect(result.recommendation).toBe("APROVAR");
   });
 
   it("does not reject when the receipt amount is exactly at the limit", async () => {
@@ -305,7 +317,7 @@ describe("LlmService", () => {
         receiptAmountCents: 5000,
         categoryBudgets: [
           {
-            categoryCode: "MEALS",
+            categoryCode: "REFEICOES",
             maxAmountCents: 5000,
             allowExceed: false,
           },
@@ -315,6 +327,6 @@ describe("LlmService", () => {
       reimbursementId: "reimbursement-id",
     });
 
-    expect(result.recommendation).toBe("APPROVE");
+    expect(result.recommendation).toBe("APROVAR");
   });
 });

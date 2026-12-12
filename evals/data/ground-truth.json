@@ -93,16 +93,16 @@
         },
         "payments": [
           {
-            "method": "CREDIT_CARD",
+            "method": "CARTAO_CREDITO",
             "amountPaid": 63.14,
             "change": 0
           }
         ]
       },
       "recommendation": {
-        "recommendation": "APPROVE",
+        "recommendation": "APROVAR",
         "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
-        "category": "MEALS"
+        "category": "REFEICOES"
       }
     }
   },
@@ -181,9 +181,9 @@
         ]
       },
       "recommendation": {
-        "recommendation": "APPROVE",
+        "recommendation": "APROVAR",
         "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
-        "category": "TRANSPORT"
+        "category": "TRANSPORTE"
       }
     }
   },
@@ -268,16 +268,16 @@
         },
         "payments": [
           {
-            "method": "CREDIT_CARD",
+            "method": "CARTAO_CREDITO",
             "amountPaid": 1283.7,
             "change": 0
           }
         ]
       },
       "recommendation": {
-        "recommendation": "APPROVE",
+        "recommendation": "APROVAR",
         "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
-        "category": "LODGING"
+        "category": "HOSPEDAGEM"
       }
     }
   },
@@ -395,9 +395,9 @@
         ]
       },
       "recommendation": {
-        "recommendation": "APPROVE",
+        "recommendation": "APROVAR",
         "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
-        "category": "SUPPLIES"
+        "category": "SUPRIMENTOS"
       }
     }
   },
@@ -466,16 +466,16 @@
         },
         "payments": [
           {
-            "method": "DEBIT_CARD",
+            "method": "CARTAO_DEBITO",
             "amountPaid": 114,
             "change": 0
           }
         ]
       },
       "recommendation": {
-        "recommendation": "APPROVE",
+        "recommendation": "APROVAR",
         "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
-        "category": "TRANSPORT"
+        "category": "TRANSPORTE"
       }
     }
   },
@@ -599,7 +599,7 @@
         },
         "payments": [
           {
-            "method": "CREDIT_CARD",
+            "method": "CARTAO_CREDITO",
             "amountPaid": 400,
             "change": 0
           },
@@ -611,9 +611,9 @@
         ]
       },
       "recommendation": {
-        "recommendation": "REVIEW",
+        "recommendation": "REVISAR",
         "reason": "The receipt includes beer marked as potentially non-reimbursable, so reimbursement eligibility requires review.",
-        "category": "MEALS"
+        "category": "REFEICOES"
       }
     }
   },
@@ -708,16 +708,16 @@
         },
         "payments": [
           {
-            "method": "CASH",
+            "method": "DINHEIRO",
             "amountPaid": 50,
             "change": 7.43
           }
         ]
       },
       "recommendation": {
-        "recommendation": "APPROVE",
+        "recommendation": "APROVAR",
         "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
-        "category": "MEALS"
+        "category": "REFEICOES"
       }
     }
   },
@@ -796,9 +796,9 @@
         ]
       },
       "recommendation": {
-        "recommendation": "APPROVE",
+        "recommendation": "APROVAR",
         "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
-        "category": "OTHER"
+        "category": "OUTROS"
       }
     }
   },
@@ -896,16 +896,16 @@
         },
         "payments": [
           {
-            "method": "CREDIT_CARD",
+            "method": "CARTAO_CREDITO",
             "amountPaid": 506.6,
             "change": 0
           }
         ]
       },
       "recommendation": {
-        "recommendation": "APPROVE",
+        "recommendation": "APROVAR",
         "reason": "The fiscal document has a clear total, issue date, and issuer CNPJ, with no potentially non-reimbursable items.",
-        "category": "SUPPLIES"
+        "category": "SUPRIMENTOS"
       }
     }
   },
@@ -1003,16 +1003,16 @@
         },
         "payments": [
           {
-            "method": "DEBIT_CARD",
+            "method": "CARTAO_DEBITO",
             "amountPaid": 878.5,
             "change": 0
           }
         ]
       },
       "recommendation": {
-        "recommendation": "REVIEW",
+        "recommendation": "REVISAR",
         "reason": "The lodging receipt includes minibar consumption, which may be a personal non-reimbursable expense and requires review.",
-        "category": "LODGING"
+        "category": "HOSPEDAGEM"
       }
     }
   },
@@ -1024,7 +1024,7 @@
     },
     "expected": {
       "extraction": {
-        "type": "NON_FISCAL",
+        "type": "NAO_FISCAL",
         "document": {
           "number": "184",
           "series": null,
@@ -1095,9 +1095,9 @@
         "payments": []
       },
       "recommendation": {
-        "recommendation": "REJECT",
+        "recommendation": "REJEITAR",
         "reason": "The document is non-fiscal, so it cannot be approved.",
-        "category": "MEALS"
+        "category": "REFEICOES"
       }
     }
   },
@@ -1109,7 +1109,7 @@
     },
     "expected": {
       "extraction": {
-        "type": "CARD_SLIP",
+        "type": "COMPROVANTE_CARTAO",
         "document": {
           "number": "774201",
           "series": null,
@@ -1152,16 +1152,16 @@
         },
         "payments": [
           {
-            "method": "CREDIT_CARD",
+            "method": "CARTAO_CREDITO",
             "amountPaid": 47.5,
             "change": 0
           }
         ]
       },
       "recommendation": {
-        "recommendation": "REVIEW",
+        "recommendation": "REVISAR",
         "reason": "The file is only a card payment slip and does not establish a fiscal receipt.",
-        "category": "TRANSPORT"
+        "category": "TRANSPORTE"
       }
     }
   },
@@ -1250,9 +1250,9 @@
         ]
       },
       "recommendation": {
-        "recommendation": "REVIEW",
+        "recommendation": "REVISAR",
         "reason": "The issuer CNPJ is invalid or inconsistent.",
-        "category": "MEALS"
+        "category": "REFEICOES"
       }
     }
   },
@@ -1344,9 +1344,9 @@
         ]
       },
       "recommendation": {
-        "recommendation": "REVIEW",
+        "recommendation": "REVISAR",
         "reason": "The total shown is inconsistent with the receipt totals.",
-        "category": "SUPPLIES"
+        "category": "SUPRIMENTOS"
       }
     }
   },
@@ -1418,16 +1418,16 @@
         },
         "payments": [
           {
-            "method": "DEBIT_CARD",
+            "method": "CARTAO_DEBITO",
             "amountPaid": 177.09,
             "change": 0
           }
         ]
       },
       "recommendation": {
-        "recommendation": "REVIEW",
+        "recommendation": "REVISAR",
         "reason": "The access key is invalid, so the document's consistency is uncertain.",
-        "category": "TRANSPORT"
+        "category": "TRANSPORTE"
       }
     }
   }

@@ -72,7 +72,7 @@ describeWithTestDatabase("ReimbursementService database integration", () => {
         name: "Integration test employee",
         email: `employee-${uniqueId}@example.test`,
         passwordHash: "not-used",
-        role: Role.EMPLOYEE,
+        role: Role.FUNCIONARIO,
         companyId,
       },
     });
@@ -85,7 +85,7 @@ describeWithTestDatabase("ReimbursementService database integration", () => {
         filePath: "receipts/concurrency-test.jpg",
         fileMime: "image/jpeg",
         fileSha256: uniqueId,
-        status: ReimbursementStatus.SUBMITTED,
+        status: ReimbursementStatus.ENVIADO,
         updatedAt: new Date(Date.now() - 60_000),
       },
     });
@@ -216,7 +216,7 @@ describeWithTestDatabase("ReimbursementService database integration", () => {
         where: { reimbursementId: submitted.id },
       });
       expect(proposal).toMatchObject({
-        recommendation: "REVIEW",
+        recommendation: "REVISAR",
         reason: expect.stringContaining(original.id),
       });
       expect(llmService.recommendReceipt).not.toHaveBeenCalled();

@@ -16,12 +16,12 @@ describe("BudgetService", () => {
       {
         maxAmountCents: 5000,
         allowExceed: false,
-        category: { code: "MEALS" },
+        category: { code: "REFEICOES" },
       },
       {
         maxAmountCents: 10000,
         allowExceed: true,
-        category: { code: "TRANSPORT" },
+        category: { code: "TRANSPORTE" },
       },
     ]);
 
@@ -42,12 +42,12 @@ describe("BudgetService", () => {
       receiptAmountCents: 7500,
       categoryBudgets: [
         {
-          categoryCode: "MEALS",
+          categoryCode: "REFEICOES",
           maxAmountCents: 5000,
           allowExceed: false,
         },
         {
-          categoryCode: "TRANSPORT",
+          categoryCode: "TRANSPORTE",
           maxAmountCents: 10000,
           allowExceed: true,
         },

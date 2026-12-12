@@ -25,9 +25,11 @@ export function applyReceiptRecommendationRules(
   const approvalBlockers: string[] = [];
   const issuerCnpj = receiptExtraction.issuer.cnpj;
   if (!issuerCnpj?.trim()) {
-    approvalBlockers.push("issuer CNPJ is missing");
+    approvalBlockers.push("CNPJ do emissor não informado");
   } else if (!isValidCnpj(issuerCnpj)) {
-    approvalBlockers.push("issuer CNPJ has invalid check digits");
+    approvalBlockers.push(
+      "CNPJ do emissor tem dígitos verificadores inválidos",
+    );
   }
 
   const fiscalDocumentRequiresAccessKey = [
@@ -37,39 +39,39 @@ export function applyReceiptRecommendationRules(
   ].includes(receiptExtraction.type);
   const accessKey = receiptExtraction.document.accessKey;
   if (fiscalDocumentRequiresAccessKey && !accessKey) {
-    approvalBlockers.push("fiscal access key is missing");
+    approvalBlockers.push("chave de acesso fiscal não informada");
   } else if (accessKey && !isValidFiscalAccessKey(accessKey, issuerCnpj)) {
     approvalBlockers.push(
-      "fiscal access key is invalid or does not match the issuer CNPJ",
+      "chave de acesso fiscal inválida ou incompatível com o CNPJ do emissor",
     );
   }
 
   if (receiptExtraction.totals.total === null) {
-    approvalBlockers.push("total amount is missing");
+    approvalBlockers.push("valor total não informado");
   }
   if (!receiptExtraction.document.issuedAt?.trim()) {
-    approvalBlockers.push("issue date is missing");
+    approvalBlockers.push("data de emissão não informada");
   }
 
   const mustReview =
-    approvalBlockers.length > 0 && recommendation.recommendation === "APPROVE";
+    approvalBlockers.length > 0 && recommendation.recommendation === "APROVAR";
   const serverReason =
     exceededBudget && receiptAmountCents !== null
-      ? `Automatic rejection: the ${exceededBudget.categoryCode} receipt amount (${formatReais(receiptAmountCents)}) exceeds the configured limit (${formatReais(exceededBudget.maxAmountCents)}), and exceeding it is not allowed.`
+      ? `Reprovação automática: o valor do comprovante da categoria ${exceededBudget.categoryCode} (${formatReais(receiptAmountCents)}) excede o limite configurado (${formatReais(exceededBudget.maxAmountCents)}), e não é permitido ultrapassá-lo.`
       : mustReview
-        ? `Automatic review: approval is blocked because required receipt information is missing or invalid: ${approvalBlockers.join(", ")}.`
+        ? `Revisão automática: a aprovação está bloqueada porque há informações obrigatórias do comprovante ausentes ou inválidas: ${approvalBlockers.join(", ")}.`
         : null;
 
   return {
     ...recommendation,
     recommendation:
       exceededBudget !== undefined
-        ? "REJECT"
+        ? "REJEITAR"
         : mustReview
-          ? "REVIEW"
+          ? "REVISAR"
           : recommendation.recommendation,
     reason: serverReason
-      ? `${serverReason} Model assessment: ${recommendation.reason}`
+      ? `${serverReason} Avaliação do modelo: ${recommendation.reason}`
       : recommendation.reason,
   };
 }

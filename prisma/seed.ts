@@ -13,11 +13,11 @@ const prisma = new PrismaClient({
 });
 
 const categories = [
-  { code: "MEALS", name: "Meals" },
-  { code: "TRANSPORT", name: "Transport" },
-  { code: "LODGING", name: "Lodging" },
-  { code: "SUPPLIES", name: "Supplies" },
-  { code: "OTHER", name: "Other" },
+  { code: "REFEICOES", name: "Refeições" },
+  { code: "TRANSPORTE", name: "Transporte" },
+  { code: "HOSPEDAGEM", name: "Hospedagem" },
+  { code: "SUPRIMENTOS", name: "Suprimentos" },
+  { code: "OUTROS", name: "Outros" },
 ] as const;
 
 const seedPassword = "Seed123!";
@@ -30,12 +30,12 @@ const companies = [
       {
         name: "Alice Manager",
         email: "manager@acme.test",
-        role: Role.MANAGER,
+        role: Role.GERENTE,
       },
       {
         name: "Charlie Employee",
         email: "employee@acme.test",
-        role: Role.EMPLOYEE,
+        role: Role.FUNCIONARIO,
       },
     ],
   },
@@ -46,12 +46,12 @@ const companies = [
       {
         name: "Bob Manager",
         email: "manager@globex.test",
-        role: Role.MANAGER,
+        role: Role.GERENTE,
       },
       {
         name: "Diana Employee",
         email: "employee@globex.test",
-        role: Role.EMPLOYEE,
+        role: Role.FUNCIONARIO,
       },
     ],
   },
@@ -62,7 +62,7 @@ const companies = [
       {
         name: "SYSTEM",
         email: "system@reembolsaai.test",
-        role: Role.ADMIN,
+        role: Role.ADMINISTRADOR,
       },
     ],
   },

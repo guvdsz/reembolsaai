@@ -19,11 +19,11 @@ describe("TokenService", () => {
   });
 
   it("signs and verifies access tokens with the user's role", async () => {
-    const token = await service.signAccess("user-id", Role.EMPLOYEE);
+    const token = await service.signAccess("user-id", Role.FUNCIONARIO);
 
     await expect(service.verifyAccess(token)).resolves.toMatchObject({
       sub: "user-id",
-      role: Role.EMPLOYEE,
+      role: Role.FUNCIONARIO,
     });
   });
 
@@ -37,7 +37,7 @@ describe("TokenService", () => {
   });
 
   it("rejects a token signed with a different key", async () => {
-    const token = await service.signAccess("user-id", Role.EMPLOYEE);
+    const token = await service.signAccess("user-id", Role.FUNCIONARIO);
     vi.stubEnv(
       "JWT_ACCESS_SECRET",
       "another-access-secret-that-is-long-enough",

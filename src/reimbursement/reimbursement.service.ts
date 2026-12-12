@@ -36,8 +36,8 @@ export class ReimbursementService {
   async markProcessingError(
     reimbursementId: string,
     status:
-      | typeof ReimbursementStatus.EXTRACTION_ERROR
-      | typeof ReimbursementStatus.RECOMMENDATION_ERROR,
+      | typeof ReimbursementStatus.ERRO_DE_EXTRACAO
+      | typeof ReimbursementStatus.ERRO_DE_RECOMENDACAO,
   ) {
     await this.prisma.reimbursement.update({
       where: { id: reimbursementId },
@@ -83,7 +83,7 @@ export class ReimbursementService {
       await transaction.reimbursement.update({
         where: { id: reimbursement.id },
         data: {
-          status: ReimbursementStatus.SUBMITTED,
+          status: ReimbursementStatus.ENVIADO,
         },
       });
 
@@ -123,9 +123,9 @@ export class ReimbursementService {
 
   private isReprocessable(status: ReimbursementStatus, updatedAt: Date) {
     return (
-      status === ReimbursementStatus.EXTRACTION_ERROR ||
-      status === ReimbursementStatus.RECOMMENDATION_ERROR ||
-      (status === ReimbursementStatus.SUBMITTED &&
+      status === ReimbursementStatus.ERRO_DE_EXTRACAO ||
+      status === ReimbursementStatus.ERRO_DE_RECOMENDACAO ||
+      (status === ReimbursementStatus.ENVIADO &&
         updatedAt.getTime() < Date.now() - this.reprocessingStaleAfterMs)
     );
   }
@@ -145,7 +145,7 @@ export class ReimbursementService {
     } catch (error) {
       await this.markProcessingError(
         reimbursement.id,
-        ReimbursementStatus.EXTRACTION_ERROR,
+        ReimbursementStatus.ERRO_DE_EXTRACAO,
       );
       throw error;
     }
@@ -161,7 +161,7 @@ export class ReimbursementService {
           reimbursementId: reimbursement.id,
           receiptExtraction,
           decision: {
-            recommendation: "REVIEW",
+            recommendation: "REVISAR",
             reason: `Possible duplicate of reimbursement ${duplicateReimbursement.id} with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.`,
             categoryId: duplicateReimbursement.categoryId ?? undefined,
           },
@@ -191,7 +191,7 @@ export class ReimbursementService {
     } catch (error) {
       await this.markProcessingError(
         reimbursement.id,
-        ReimbursementStatus.RECOMMENDATION_ERROR,
+        ReimbursementStatus.ERRO_DE_RECOMENDACAO,
       );
       throw error;
     }
@@ -289,7 +289,7 @@ export class ReimbursementService {
     }
 
     const where =
-      user.role === Role.MANAGER
+      user.role === Role.GERENTE
         ? { companyId: user.companyId }
         : { companyId: user.companyId, employeeId: input.userId };
 
@@ -414,7 +414,7 @@ export class ReimbursementService {
       const updateData: Prisma.ReimbursementUpdateInput = {
         processed: true,
         processedAt: new Date(),
-        status: ReimbursementStatus.PENDING_APPROVAL,
+        status: ReimbursementStatus.PENDENTE_DE_APROVACAO,
       };
       const extractedAmount = input.receiptExtraction.totals.total;
       if (reimbursement.amountCents === null && extractedAmount !== null) {
@@ -508,7 +508,7 @@ export class ReimbursementService {
         );
       }
 
-      if (reimbursement.status !== ReimbursementStatus.PENDING_APPROVAL) {
+      if (reimbursement.status !== ReimbursementStatus.PENDENTE_DE_APROVACAO) {
         throw new Problem(
           "invalid-state",
           "Reimbursement is not pending approval",
@@ -516,13 +516,13 @@ export class ReimbursementService {
       }
 
       const status =
-        input.decision === DecisionType.APPROVED
-          ? ReimbursementStatus.APPROVED
-          : ReimbursementStatus.REJECTED;
+        input.decision === DecisionType.APROVADO
+          ? ReimbursementStatus.APROVADO
+          : ReimbursementStatus.REJEITADO;
       const updated = await transaction.reimbursement.updateMany({
         where: {
           id: input.reimbursementId,
-          status: ReimbursementStatus.PENDING_APPROVAL,
+          status: ReimbursementStatus.PENDENTE_DE_APROVACAO,
         },
         data: { status },
       });
