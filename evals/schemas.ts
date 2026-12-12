@@ -2,10 +2,7 @@ import { z } from "zod";
 import { receiptExtractionSchema } from "../src/llm/dto/receipt-extraction.dto.js";
 import { receiptRecommendationSchema } from "../src/llm/dto/receipt-recommendation.dto.js";
 
-function replaceNullTextFields(
-  value: unknown,
-  fields: string[],
-): unknown {
+function replaceNullTextFields(value: unknown, fields: string[]): unknown {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
     return value;
   }

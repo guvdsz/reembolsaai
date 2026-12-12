@@ -1,7 +1,14 @@
 import { z } from "zod";
 
 export const receiptTypeSchema = z
-  .enum(["NFC-e", "CF-e SAT", "NF-e", "NFS-e", "NAO_FISCAL", "COMPROVANTE_CARTAO"])
+  .enum([
+    "NFC-e",
+    "CF-e SAT",
+    "NF-e",
+    "NFS-e",
+    "NAO_FISCAL",
+    "COMPROVANTE_CARTAO",
+  ])
   .describe(
     "Tipo de documento. NFC-e: nota fiscal de consumidor eletrônica (modelo 65). " +
       'CF-e SAT: cupom fiscal eletrônico do estado de São Paulo (modelo 59, "Cupom Fiscal Eletrônico - SAT"); é semelhante a uma NFC-e, também possui chave de acesso de 44 dígitos e é um documento fiscal válido. ' +
@@ -64,7 +71,7 @@ export const receiptDocumentSchema = z.strictObject({
 
 export const receiptAddressSchema = z.strictObject({
   street: nullableText(
-    'Nome da rua exatamente como impresso. Retorne uma string vazia quando estiver ausente ou ilegível.',
+    "Nome da rua exatamente como impresso. Retorne uma string vazia quando estiver ausente ou ilegível.",
   ),
   number: nullableText(
     "Número do endereço exatamente como impresso. Retorne uma string vazia quando estiver ausente.",
@@ -107,7 +114,7 @@ export const receiptIssuerSchema = z
 export const receiptRecipientSchema = z
   .strictObject({
     name: nullableText(
-      'Nome ou razão social do comprador exatamente como impresso. Retorne uma string vazia quando estiver ausente.',
+      "Nome ou razão social do comprador exatamente como impresso. Retorne uma string vazia quando estiver ausente.",
     ),
     taxId: nullableText(
       "CPF ou CNPJ do comprador exatamente como impresso; não corrija. Retorne uma string vazia quando estiver ausente ou ilegível.",

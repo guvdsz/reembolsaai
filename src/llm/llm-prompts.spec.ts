@@ -6,10 +6,7 @@ import { RECEIPT_RECOMMENDATION_PROMPT } from "./prompts/receipt-recommendation.
 
 function countUnionSchemas(schema: unknown): number {
   if (Array.isArray(schema)) {
-    return schema.reduce(
-      (count, item) => count + countUnionSchemas(item),
-      0,
-    );
+    return schema.reduce((count, item) => count + countUnionSchemas(item), 0);
   }
   if (schema === null || typeof schema !== "object") {
     return 0;
