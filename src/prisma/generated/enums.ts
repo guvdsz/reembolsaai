@@ -10,6 +10,7 @@
 */
 
 export const Role = {
+  ADMIN: 'ADMIN',
   EMPLOYEE: 'EMPLOYEE',
   MANAGER: 'MANAGER'
 } as const

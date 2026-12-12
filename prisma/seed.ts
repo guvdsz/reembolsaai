@@ -55,6 +55,17 @@ const companies = [
       },
     ],
   },
+  {
+    name: "ReembolsaAI System",
+    email: "contact@system.reembolsaai.test",
+    users: [
+      {
+        name: "SYSTEM",
+        email: "system@reembolsaai.test",
+        role: Role.ADMIN,
+      },
+    ],
+  },
 ] as const;
 
 try {
