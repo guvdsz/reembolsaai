@@ -35,7 +35,6 @@ describeWithTestDatabase("ReimbursementService database integration", () => {
     const databaseUrl = new URL(testDatabaseUrl);
     databaseUrl.searchParams.set("options", "-c TimeZone=Pacific/Honolulu");
     prisma = new PrismaService({
-      get: () => undefined,
       getOrThrow: () => databaseUrl.toString(),
     } as unknown as ConfigService);
     await prisma.$connect();

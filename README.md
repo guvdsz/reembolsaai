@@ -100,7 +100,7 @@ acessível pelo host.
 | `LLM_TIMEOUT_MS`                            | API                   | Tempo limite positivo, em milissegundos, para chamadas ao modelo.                                  |
 | `PORT`                                      | API                   | Porta da API; o padrão é `3000`.                                                                    |
 | `NODE_ENV`                                  | API                   | Ambiente NestJS; o padrão é `development`.                                                         |
-| `TEST_DATABASE_URL`                         | Testes de integração  | Banco PostgreSQL separado, com migrações aplicadas antes dos testes de integração.                 |
+| `TEST_DATABASE_URL`                         | Testes de integração  | Banco PostgreSQL separado para os testes de integração. Aplique as migrações nele com `DATABASE_URL="$TEST_DATABASE_URL" npx prisma migrate deploy`. |
 | `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`   | API e avaliações      | Preço atual dos tokens de entrada; necessário para calcular os gastos de IA da empresa.            |
 | `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS`  | API e avaliações      | Preço atual dos tokens de saída; necessário para calcular os gastos de IA da empresa.              |
 | `EVAL_MAX_COST_USD`                         | Avaliações de IA      | Gasto máximo das avaliações; o padrão é `5`.                                                       |
@@ -357,7 +357,7 @@ host.
 | `LLM_TIMEOUT_MS`                           | API                | Positive integer timeout for model calls.                                                       |
 | `PORT`                                     | API                | Port the API listens on; defaults to `3000`.                                                    |
 | `NODE_ENV`                                 | API                | NestJS environment; defaults to `development`.                                                  |
-| `TEST_DATABASE_URL`                        | Integration tests  | Separate PostgreSQL database with migrations applied before running database integration tests. |
+| `TEST_DATABASE_URL`                        | Integration tests  | Separate PostgreSQL database for integration tests. Apply migrations to it with `DATABASE_URL="$TEST_DATABASE_URL" npx prisma migrate deploy`. |
 | `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`  | API and evaluations | Current model input-token price; required to calculate company AI spend.                        |
 | `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS` | API and evaluations | Current model output-token price; required to calculate company AI spend.                       |
 | `EVAL_MAX_COST_USD`                        | AI evaluations     | Maximum evaluation spend; defaults to `5`.                                                      |

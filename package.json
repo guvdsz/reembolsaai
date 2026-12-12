@@ -1,10 +1,10 @@
 {
   "name": "reembolsaai",
   "version": "0.0.1",
-  "description": "",
+  "description": "Expense reimbursement API with AI receipt extraction and approval recommendations.",
   "author": "",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "nest build",

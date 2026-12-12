@@ -9,10 +9,7 @@ export class PrismaService
   implements OnModuleInit, OnModuleDestroy
 {
   constructor(configService: ConfigService) {
-    const connectionString =
-      configService.get<string>("NODE_ENV") === "production"
-        ? configService.getOrThrow<string>("DATABASE_URL")
-        : configService.getOrThrow<string>("TEST_DATABASE_URL");
+    const connectionString = configService.getOrThrow<string>("DATABASE_URL");
 
     const adapter = new PrismaPg({ connectionString });
     super({ adapter });
