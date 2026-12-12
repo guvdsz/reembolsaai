@@ -54,5 +54,6 @@ describe("buildReport end-to-end recommendation", () => {
       report.summary.endToEndRecommendation.expectedAgainstObtained.REVIEW
         .REVIEW,
     ).toBe(1);
+    expect(report).not.toHaveProperty("promptVersions");
   });
 });
