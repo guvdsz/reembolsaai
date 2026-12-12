@@ -1,10 +1,14 @@
 import { NestFactory } from "@nestjs/core";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
-import type { Response } from "express";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import type { Request, Response } from "express";
 import { AppModule } from "./app.module.js";
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  // The platform's proxy is the only hop; without this every client would
+  // share the proxy's IP and the same rate-limit counter.
+  app.set("trust proxy", 1);
 
   const document = SwaggerModule.createDocument(
     app,
@@ -27,7 +31,8 @@ async function bootstrap() {
   });
   app
     .getHttpAdapter()
-    .get("/", (_request: unknown, response: Response) =>
+    .getInstance()
+    .get("/", (_request: Request, response: Response) =>
       response.redirect("/docs"),
     );
 

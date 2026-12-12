@@ -8,6 +8,7 @@ import { LlmModule } from "./llm/llm.module.js";
 import { Problem, ProblemFilter } from "./common/filters/problem.filter.js";
 import { StorageModule } from "./storage/storage.module.js";
 import { CompanyModule } from "./company/company.module.js";
+import { RateLimitModule } from "./rate-limit/rate-limit.module.js";
 import "./common/zod-locale.js";
 
 @Module({
@@ -27,6 +28,7 @@ import "./common/zod-locale.js";
       }),
     }),
     AuthModule,
+    RateLimitModule,
     ReimbursementModule,
     LlmModule,
     StorageModule,

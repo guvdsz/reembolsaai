@@ -17,9 +17,11 @@ import {
   ApiOperation,
   ApiTags,
 } from "@nestjs/swagger";
+import { Throttle } from "@nestjs/throttler";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import { Roles } from "../common/decorators/roles.decorator.js";
 import { Role } from "../prisma/generated/enums.js";
+import { RECEIPT_RATE_LIMIT } from "../rate-limit/rate-limit.module.js";
 import { StorageService } from "../storage/storage.service.js";
 import {
   createDecisionDtoSchema,
@@ -82,6 +84,7 @@ export class ReimbursementController {
     },
   })
   @ApiCreatedResponse({ schema: processedReimbursementSchema })
+  @Throttle({ default: RECEIPT_RATE_LIMIT })
   @Roles([Role.FUNCIONARIO])
   @Post()
   @UseInterceptors(
@@ -119,6 +122,7 @@ export class ReimbursementController {
     summary: "Reprocessa um comprovante cujo processamento falhou.",
   })
   @ApiCreatedResponse({ schema: processedReimbursementSchema })
+  @Throttle({ default: RECEIPT_RATE_LIMIT })
   @Roles([Role.FUNCIONARIO])
   @Post(":reimbursementId/reprocess")
   async reprocessReimbursement(

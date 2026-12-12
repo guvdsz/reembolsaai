@@ -100,7 +100,7 @@ acessível pelo host.
 | `LLM_TIMEOUT_MS`                            | API                   | Tempo limite positivo, em milissegundos, para chamadas ao modelo.                                  |
 | `PORT`                                      | API                   | Porta da API; o padrão é `3000`.                                                                    |
 | `NODE_ENV`                                  | API                   | Ambiente NestJS; o padrão é `development`.                                                         |
-| `TEST_DATABASE_URL`                         | Testes de integração  | Banco PostgreSQL separado, com migrações aplicadas antes dos testes de integração.                 |
+| `TEST_DATABASE_URL`                         | Testes de integração  | Banco PostgreSQL separado para os testes de integração. Aplique as migrações nele com `DATABASE_URL="$TEST_DATABASE_URL" npx prisma migrate deploy`. |
 | `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`   | API e avaliações      | Preço atual dos tokens de entrada; necessário para calcular os gastos de IA da empresa.            |
 | `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS`  | API e avaliações      | Preço atual dos tokens de saída; necessário para calcular os gastos de IA da empresa.              |
 | `EVAL_MAX_COST_USD`                         | Avaliações de IA      | Gasto máximo das avaliações; o padrão é `5`.                                                       |
@@ -141,6 +141,12 @@ tokens de atualização duram 7 dias.
 
 A documentação interativa fica em `/docs`, e a especificação OpenAPI gerada a
 partir do código, em `/openapi.yaml` e `/openapi.json`.
+
+A API limita as requisições a 60 por minuto, contadas por usuário autenticado
+ou, sem autenticação, por IP. `POST /auth/login` e `POST /auth/refresh` aceitam
+5 por minuto; o envio e o reprocessamento de comprovantes, 10 por minuto. Acima
+do limite, a resposta é `429` em `application/problem+json`, com o cabeçalho
+`Retry-After` e o campo `retryAfter` em segundos.
 
 | Método   | Caminho                                       | Acesso          | Descrição                                                                                                                                                      |
 | -------- | --------------------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -357,7 +363,7 @@ host.
 | `LLM_TIMEOUT_MS`                           | API                | Positive integer timeout for model calls.                                                       |
 | `PORT`                                     | API                | Port the API listens on; defaults to `3000`.                                                    |
 | `NODE_ENV`                                 | API                | NestJS environment; defaults to `development`.                                                  |
-| `TEST_DATABASE_URL`                        | Integration tests  | Separate PostgreSQL database with migrations applied before running database integration tests. |
+| `TEST_DATABASE_URL`                        | Integration tests  | Separate PostgreSQL database for integration tests. Apply migrations to it with `DATABASE_URL="$TEST_DATABASE_URL" npx prisma migrate deploy`. |
 | `EVAL_INPUT_PRICE_USD_PER_MILLION_TOKENS`  | API and evaluations | Current model input-token price; required to calculate company AI spend.                        |
 | `EVAL_OUTPUT_PRICE_USD_PER_MILLION_TOKENS` | API and evaluations | Current model output-token price; required to calculate company AI spend.                       |
 | `EVAL_MAX_COST_USD`                        | AI evaluations     | Maximum evaluation spend; defaults to `5`.                                                      |
@@ -397,6 +403,12 @@ Protected endpoints require an access token in the `Authorization: Bearer
 
 Interactive documentation is served at `/docs`, and the OpenAPI specification
 generated from the code at `/openapi.yaml` and `/openapi.json`.
+
+The API allows 60 requests per minute, counted per authenticated user or, when
+unauthenticated, per IP. `POST /auth/login` and `POST /auth/refresh` allow 5 per
+minute; receipt submission and reprocessing allow 10 per minute. Beyond the
+limit the response is `429` as `application/problem+json`, with a `Retry-After`
+header and a `retryAfter` field in seconds.
 
 | Method | Path                                         | Access        | Description                                                                                                                                                    |
 | ------ | -------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
