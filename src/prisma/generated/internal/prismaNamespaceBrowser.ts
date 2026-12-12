@@ -145,7 +145,6 @@ export const AiProposalScalarFieldEnum = {
   reimbursementId: 'reimbursementId',
   recommendation: 'recommendation',
   reason: 'reason',
-  model: 'model',
   createdAt: 'createdAt'
 } as const
 

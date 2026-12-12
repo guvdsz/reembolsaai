@@ -20,8 +20,4 @@ export const receiptRecommendationSchema = z.strictObject({
     ),
 });
 
-export type ReceiptRecommendation = z.infer<
-  typeof receiptRecommendationSchema
-> & {
-  model: string;
-};
+export type ReceiptRecommendation = z.infer<typeof receiptRecommendationSchema>;

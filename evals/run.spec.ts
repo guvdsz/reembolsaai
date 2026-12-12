@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { RECEIPT_EXTRACTION_MODEL_ID } from "../src/llm/llm.constants.js";
 import { groundTruthSchema } from "./schemas.js";
 import { buildReport } from "./run.js";
 import type { TaskResult } from "./types.js";
@@ -22,7 +21,6 @@ describe("buildReport end-to-end recommendation", () => {
           recommendation: "APPROVE",
           reason: "Ground-truth extraction recommendation",
           category: "MEALS",
-          model: RECEIPT_EXTRACTION_MODEL_ID,
         },
         costUsd: 0,
       },
@@ -34,7 +32,6 @@ describe("buildReport end-to-end recommendation", () => {
           recommendation: "REVIEW",
           reason: "Extracted fields failed validation",
           category: "MEALS",
-          model: RECEIPT_EXTRACTION_MODEL_ID,
         },
         costUsd: 0,
       },

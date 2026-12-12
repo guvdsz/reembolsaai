@@ -2,9 +2,6 @@ import "dotenv/config";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { RECEIPT_EXTRACTION_MODEL_ID } from "../src/llm/llm.constants.js";
-import { RECEIPT_EXTRACTION_PROMPT_VERSION } from "../src/llm/prompts/receipt-extraction.prompt.js";
-import { RECEIPT_RECOMMENDATION_PROMPT_VERSION } from "../src/llm/prompts/receipt-recommendation.prompt.js";
 import type { ReceiptExtraction } from "../src/llm/dto/receipt-extraction.dto.js";
 import { extractReceipt, recommendReceipt } from "./ai.js";
 import { groundTruthSchema, type GroundTruthCase } from "./schemas.js";
@@ -339,11 +336,6 @@ export function buildReport({
 
   return {
     createdAt: new Date().toISOString(),
-    model: RECEIPT_EXTRACTION_MODEL_ID,
-    promptVersions: {
-      extraction: RECEIPT_EXTRACTION_PROMPT_VERSION,
-      recommendation: RECEIPT_RECOMMENDATION_PROMPT_VERSION,
-    },
     summary: {
       calls: {
         expected: cases.length * repetitions * 3,
@@ -555,10 +547,7 @@ async function main(): Promise<void> {
   });
   await mkdir(resultsDir, { recursive: true });
   const timestamp = new Date().toISOString().replaceAll(":", "-");
-  const resultPath = resolve(
-    resultsDir,
-    `${timestamp}-${RECEIPT_EXTRACTION_MODEL_ID}.json`,
-  );
+  const resultPath = resolve(resultsDir, `${timestamp}.json`);
   await writeFile(resultPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 
   const accuracy = report.summary.recommendation.accuracyPercent;

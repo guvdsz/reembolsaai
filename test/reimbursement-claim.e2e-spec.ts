@@ -218,7 +218,6 @@ describeWithTestDatabase("ReimbursementService database integration", () => {
       expect(proposal).toMatchObject({
         recommendation: "REVIEW",
         reason: expect.stringContaining(original.id),
-        model: "duplicate-check",
       });
       expect(llmService.recommendReceipt).not.toHaveBeenCalled();
     }

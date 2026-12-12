@@ -1,17 +1,13 @@
-import { openai } from "@ai-sdk/openai";
 import { NoObjectGeneratedError, type LanguageModelUsage } from "ai";
 import type { ReceiptExtraction } from "../src/llm/dto/receipt-extraction.dto.js";
 import type { ReceiptRecommendation } from "../src/llm/dto/receipt-recommendation.dto.js";
 import type { ReceiptBudgetContext } from "../src/llm/interfaces/receipt-budget-context.interface.js";
-import { RECEIPT_EXTRACTION_MODEL_ID } from "../src/llm/llm.constants.js";
 import { applyReceiptRecommendationRules } from "../src/llm/receipt-recommendation-rules.js";
 import {
   generateReceiptExtraction,
   generateReceiptRecommendation,
 } from "../src/llm/receipt-ai.js";
 import type { CallMetric, CallResult } from "./types.js";
-
-const model = openai(RECEIPT_EXTRACTION_MODEL_ID);
 
 async function measureCall<T>(
   run: () => Promise<{ output: T; usage: LanguageModelUsage }>,
@@ -52,11 +48,7 @@ export function extractReceipt(
   timeoutMs: number,
 ): Promise<CallResult<ReceiptExtraction>> {
   return measureCall(() =>
-    generateReceiptExtraction(
-      model,
-      { ...file, mediaType: "image/png" },
-      timeoutMs,
-    ),
+    generateReceiptExtraction({ ...file, mediaType: "image/png" }, timeoutMs),
   );
 }
 
@@ -66,12 +58,7 @@ export async function recommendReceipt(
   timeoutMs: number,
 ): Promise<CallResult<ReceiptRecommendation>> {
   const result = await measureCall(() =>
-    generateReceiptRecommendation(
-      model,
-      receiptExtraction,
-      budgetContext,
-      timeoutMs,
-    ),
+    generateReceiptRecommendation(receiptExtraction, budgetContext, timeoutMs),
   );
 
   if (result.output === undefined) {

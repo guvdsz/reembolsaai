@@ -1,10 +1,6 @@
-import { Inject, Injectable, Logger } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
-import {
-  NoObjectGeneratedError,
-  type LanguageModel,
-  type LanguageModelUsage,
-} from "ai";
+import { NoObjectGeneratedError, type LanguageModelUsage } from "ai";
 import { Problem } from "../common/filters/problem.filter.js";
 import { LlmCallType } from "../prisma/generated/enums.js";
 import { PrismaService } from "../prisma/prisma.service.js";
@@ -13,7 +9,6 @@ import { type ReceiptExtraction } from "./dto/receipt-extraction.dto.js";
 import type { ExtractReceiptInput } from "./interfaces/extract-receipt-input.interface.js";
 import type { ReceiptBudgetContext } from "./interfaces/receipt-budget-context.interface.js";
 import type { RecordLlmCallInput } from "./interfaces/record-llm-call-input.interface.js";
-import { RECEIPT_EXTRACTION_MODEL } from "./llm.constants.js";
 import { applyReceiptRecommendationRules } from "./receipt-recommendation-rules.js";
 import {
   generateReceiptExtraction,
@@ -27,8 +22,6 @@ export class LlmService {
 
   constructor(
     private readonly prisma: PrismaService,
-    @Inject(RECEIPT_EXTRACTION_MODEL)
-    private readonly extractionModel: LanguageModel,
     config: ConfigService,
   ) {
     this.timeoutMs = config.getOrThrow<number>("LLM_TIMEOUT_MS");
@@ -51,11 +44,7 @@ export class LlmService {
     let success = false;
 
     try {
-      const result = await generateReceiptExtraction(
-        this.extractionModel,
-        file,
-        this.timeoutMs,
-      );
+      const result = await generateReceiptExtraction(file, this.timeoutMs);
       usage = result.usage;
       const output = result.output;
       success = true;
@@ -101,7 +90,6 @@ export class LlmService {
     let success = false;
     try {
       const result = await generateReceiptRecommendation(
-        this.extractionModel,
         receiptExtraction,
         budgetContext,
         this.timeoutMs,

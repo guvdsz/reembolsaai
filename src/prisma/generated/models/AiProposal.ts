@@ -29,7 +29,6 @@ export type AiProposalMinAggregateOutputType = {
   reimbursementId: string | null
   recommendation: $Enums.Recommendation | null
   reason: string | null
-  model: string | null
   createdAt: Date | null
 }
 
@@ -38,7 +37,6 @@ export type AiProposalMaxAggregateOutputType = {
   reimbursementId: string | null
   recommendation: $Enums.Recommendation | null
   reason: string | null
-  model: string | null
   createdAt: Date | null
 }
 
@@ -47,7 +45,6 @@ export type AiProposalCountAggregateOutputType = {
   reimbursementId: number
   recommendation: number
   reason: number
-  model: number
   createdAt: number
   _all: number
 }
@@ -58,7 +55,6 @@ export type AiProposalMinAggregateInputType = {
   reimbursementId?: true
   recommendation?: true
   reason?: true
-  model?: true
   createdAt?: true
 }
 
@@ -67,7 +63,6 @@ export type AiProposalMaxAggregateInputType = {
   reimbursementId?: true
   recommendation?: true
   reason?: true
-  model?: true
   createdAt?: true
 }
 
@@ -76,7 +71,6 @@ export type AiProposalCountAggregateInputType = {
   reimbursementId?: true
   recommendation?: true
   reason?: true
-  model?: true
   createdAt?: true
   _all?: true
 }
@@ -158,7 +152,6 @@ export type AiProposalGroupByOutputType = {
   reimbursementId: string
   recommendation: $Enums.Recommendation
   reason: string
-  model: string
   createdAt: Date
   _count: AiProposalCountAggregateOutputType | null
   _min: AiProposalMinAggregateOutputType | null
@@ -188,7 +181,6 @@ export type AiProposalWhereInput = {
   reimbursementId?: Prisma.StringFilter<"AiProposal"> | string
   recommendation?: Prisma.EnumRecommendationFilter<"AiProposal"> | $Enums.Recommendation
   reason?: Prisma.StringFilter<"AiProposal"> | string
-  model?: Prisma.StringFilter<"AiProposal"> | string
   createdAt?: Prisma.DateTimeFilter<"AiProposal"> | Date | string
   reimbursement?: Prisma.XOR<Prisma.ReimbursementScalarRelationFilter, Prisma.ReimbursementWhereInput>
 }
@@ -198,7 +190,6 @@ export type AiProposalOrderByWithRelationInput = {
   reimbursementId?: Prisma.SortOrder
   recommendation?: Prisma.SortOrder
   reason?: Prisma.SortOrder
-  model?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   reimbursement?: Prisma.ReimbursementOrderByWithRelationInput
 }
@@ -211,7 +202,6 @@ export type AiProposalWhereUniqueInput = Prisma.AtLeast<{
   reimbursementId?: Prisma.StringFilter<"AiProposal"> | string
   recommendation?: Prisma.EnumRecommendationFilter<"AiProposal"> | $Enums.Recommendation
   reason?: Prisma.StringFilter<"AiProposal"> | string
-  model?: Prisma.StringFilter<"AiProposal"> | string
   createdAt?: Prisma.DateTimeFilter<"AiProposal"> | Date | string
   reimbursement?: Prisma.XOR<Prisma.ReimbursementScalarRelationFilter, Prisma.ReimbursementWhereInput>
 }, "id">
@@ -221,7 +211,6 @@ export type AiProposalOrderByWithAggregationInput = {
   reimbursementId?: Prisma.SortOrder
   recommendation?: Prisma.SortOrder
   reason?: Prisma.SortOrder
-  model?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.AiProposalCountOrderByAggregateInput
   _max?: Prisma.AiProposalMaxOrderByAggregateInput
@@ -236,7 +225,6 @@ export type AiProposalScalarWhereWithAggregatesInput = {
   reimbursementId?: Prisma.StringWithAggregatesFilter<"AiProposal"> | string
   recommendation?: Prisma.EnumRecommendationWithAggregatesFilter<"AiProposal"> | $Enums.Recommendation
   reason?: Prisma.StringWithAggregatesFilter<"AiProposal"> | string
-  model?: Prisma.StringWithAggregatesFilter<"AiProposal"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AiProposal"> | Date | string
 }
 
@@ -244,7 +232,6 @@ export type AiProposalCreateInput = {
   id?: string
   recommendation: $Enums.Recommendation
   reason: string
-  model: string
   createdAt?: Date | string
   reimbursement: Prisma.ReimbursementCreateNestedOneWithoutProposalsInput
 }
@@ -254,7 +241,6 @@ export type AiProposalUncheckedCreateInput = {
   reimbursementId: string
   recommendation: $Enums.Recommendation
   reason: string
-  model: string
   createdAt?: Date | string
 }
 
@@ -262,7 +248,6 @@ export type AiProposalUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   recommendation?: Prisma.EnumRecommendationFieldUpdateOperationsInput | $Enums.Recommendation
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reimbursement?: Prisma.ReimbursementUpdateOneRequiredWithoutProposalsNestedInput
 }
@@ -272,7 +257,6 @@ export type AiProposalUncheckedUpdateInput = {
   reimbursementId?: Prisma.StringFieldUpdateOperationsInput | string
   recommendation?: Prisma.EnumRecommendationFieldUpdateOperationsInput | $Enums.Recommendation
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -281,7 +265,6 @@ export type AiProposalCreateManyInput = {
   reimbursementId: string
   recommendation: $Enums.Recommendation
   reason: string
-  model: string
   createdAt?: Date | string
 }
 
@@ -289,7 +272,6 @@ export type AiProposalUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   recommendation?: Prisma.EnumRecommendationFieldUpdateOperationsInput | $Enums.Recommendation
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -298,7 +280,6 @@ export type AiProposalUncheckedUpdateManyInput = {
   reimbursementId?: Prisma.StringFieldUpdateOperationsInput | string
   recommendation?: Prisma.EnumRecommendationFieldUpdateOperationsInput | $Enums.Recommendation
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -317,7 +298,6 @@ export type AiProposalCountOrderByAggregateInput = {
   reimbursementId?: Prisma.SortOrder
   recommendation?: Prisma.SortOrder
   reason?: Prisma.SortOrder
-  model?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -326,7 +306,6 @@ export type AiProposalMaxOrderByAggregateInput = {
   reimbursementId?: Prisma.SortOrder
   recommendation?: Prisma.SortOrder
   reason?: Prisma.SortOrder
-  model?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -335,7 +314,6 @@ export type AiProposalMinOrderByAggregateInput = {
   reimbursementId?: Prisma.SortOrder
   recommendation?: Prisma.SortOrder
   reason?: Prisma.SortOrder
-  model?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -389,7 +367,6 @@ export type AiProposalCreateWithoutReimbursementInput = {
   id?: string
   recommendation: $Enums.Recommendation
   reason: string
-  model: string
   createdAt?: Date | string
 }
 
@@ -397,7 +374,6 @@ export type AiProposalUncheckedCreateWithoutReimbursementInput = {
   id?: string
   recommendation: $Enums.Recommendation
   reason: string
-  model: string
   createdAt?: Date | string
 }
 
@@ -435,7 +411,6 @@ export type AiProposalScalarWhereInput = {
   reimbursementId?: Prisma.StringFilter<"AiProposal"> | string
   recommendation?: Prisma.EnumRecommendationFilter<"AiProposal"> | $Enums.Recommendation
   reason?: Prisma.StringFilter<"AiProposal"> | string
-  model?: Prisma.StringFilter<"AiProposal"> | string
   createdAt?: Prisma.DateTimeFilter<"AiProposal"> | Date | string
 }
 
@@ -443,7 +418,6 @@ export type AiProposalCreateManyReimbursementInput = {
   id?: string
   recommendation: $Enums.Recommendation
   reason: string
-  model: string
   createdAt?: Date | string
 }
 
@@ -451,7 +425,6 @@ export type AiProposalUpdateWithoutReimbursementInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   recommendation?: Prisma.EnumRecommendationFieldUpdateOperationsInput | $Enums.Recommendation
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -459,7 +432,6 @@ export type AiProposalUncheckedUpdateWithoutReimbursementInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   recommendation?: Prisma.EnumRecommendationFieldUpdateOperationsInput | $Enums.Recommendation
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -467,7 +439,6 @@ export type AiProposalUncheckedUpdateManyWithoutReimbursementInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   recommendation?: Prisma.EnumRecommendationFieldUpdateOperationsInput | $Enums.Recommendation
   reason?: Prisma.StringFieldUpdateOperationsInput | string
-  model?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -478,7 +449,6 @@ export type AiProposalSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   reimbursementId?: boolean
   recommendation?: boolean
   reason?: boolean
-  model?: boolean
   createdAt?: boolean
   reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aiProposal"]>
@@ -488,7 +458,6 @@ export type AiProposalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   reimbursementId?: boolean
   recommendation?: boolean
   reason?: boolean
-  model?: boolean
   createdAt?: boolean
   reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aiProposal"]>
@@ -498,7 +467,6 @@ export type AiProposalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   reimbursementId?: boolean
   recommendation?: boolean
   reason?: boolean
-  model?: boolean
   createdAt?: boolean
   reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aiProposal"]>
@@ -508,11 +476,10 @@ export type AiProposalSelectScalar = {
   reimbursementId?: boolean
   recommendation?: boolean
   reason?: boolean
-  model?: boolean
   createdAt?: boolean
 }
 
-export type AiProposalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reimbursementId" | "recommendation" | "reason" | "model" | "createdAt", ExtArgs["result"]["aiProposal"]>
+export type AiProposalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reimbursementId" | "recommendation" | "reason" | "createdAt", ExtArgs["result"]["aiProposal"]>
 export type AiProposalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>
 }
@@ -533,7 +500,6 @@ export type $AiProposalPayload<ExtArgs extends runtime.Types.Extensions.Internal
     reimbursementId: string
     recommendation: $Enums.Recommendation
     reason: string
-    model: string
     createdAt: Date
   }, ExtArgs["result"]["aiProposal"]>
   composites: {}
@@ -963,7 +929,6 @@ export interface AiProposalFieldRefs {
   readonly reimbursementId: Prisma.FieldRef<"AiProposal", 'String'>
   readonly recommendation: Prisma.FieldRef<"AiProposal", 'Recommendation'>
   readonly reason: Prisma.FieldRef<"AiProposal", 'String'>
-  readonly model: Prisma.FieldRef<"AiProposal", 'String'>
   readonly createdAt: Prisma.FieldRef<"AiProposal", 'DateTime'>
 }
     

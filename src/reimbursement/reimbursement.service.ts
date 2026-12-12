@@ -164,7 +164,6 @@ export class ReimbursementService {
             recommendation: "REVIEW",
             reason: `Possible duplicate of reimbursement ${duplicateReimbursement.id} with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.`,
             categoryId: duplicateReimbursement.categoryId ?? undefined,
-            model: "duplicate-check",
           },
         });
       }
@@ -474,7 +473,6 @@ export class ReimbursementService {
           reimbursementId: input.reimbursementId,
           recommendation: input.decision.recommendation,
           reason: input.decision.reason,
-          model: input.decision.model,
         },
       });
 

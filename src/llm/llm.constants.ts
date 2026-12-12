@@ -1,3 +1,0 @@
-export const RECEIPT_EXTRACTION_MODEL = Symbol("RECEIPT_EXTRACTION_MODEL");
-
-export const RECEIPT_EXTRACTION_MODEL_ID = "gpt-6-luna";

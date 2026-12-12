@@ -124,7 +124,6 @@ model AiProposal {
 
   recommendation Recommendation
   reason         String
-  model          String
 
   createdAt DateTime @default(now())
 

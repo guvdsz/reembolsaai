@@ -1,4 +1,5 @@
-import { generateText, Output, type LanguageModel } from "ai";
+import { openai } from "@ai-sdk/openai";
+import { generateText, Output } from "ai";
 import type { ReceiptExtraction } from "./dto/receipt-extraction.dto.js";
 import { receiptExtractionSchema } from "./dto/receipt-extraction.dto.js";
 import { receiptRecommendationSchema } from "./dto/receipt-recommendation.dto.js";
@@ -7,8 +8,9 @@ import type { ReceiptFile } from "./interfaces/receipt-file.interface.js";
 import { RECEIPT_EXTRACTION_PROMPT } from "./prompts/receipt-extraction.prompt.js";
 import { RECEIPT_RECOMMENDATION_PROMPT } from "./prompts/receipt-recommendation.prompt.js";
 
+const model = openai("gpt-6-luna");
+
 export function generateReceiptExtraction(
-  model: LanguageModel,
   file: ReceiptFile,
   timeoutMs: number,
 ) {
@@ -35,7 +37,6 @@ export function generateReceiptExtraction(
 }
 
 export function generateReceiptRecommendation(
-  model: LanguageModel,
   receiptExtraction: ReceiptExtraction,
   budgetContext: ReceiptBudgetContext,
   timeoutMs: number,

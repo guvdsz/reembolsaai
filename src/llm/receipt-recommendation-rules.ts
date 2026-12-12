@@ -1,14 +1,13 @@
 import type { ReceiptExtraction } from "./dto/receipt-extraction.dto.js";
 import { type ReceiptRecommendation } from "./dto/receipt-recommendation.dto.js";
 import type { ReceiptBudgetContext } from "./interfaces/receipt-budget-context.interface.js";
-import { RECEIPT_EXTRACTION_MODEL_ID } from "./llm.constants.js";
 import {
   isValidCnpj,
   isValidFiscalAccessKey,
 } from "./receipt-document-validation.js";
 
 export function applyReceiptRecommendationRules(
-  recommendation: Omit<ReceiptRecommendation, "model">,
+  recommendation: ReceiptRecommendation,
   receiptExtraction: ReceiptExtraction,
   budgetContext: ReceiptBudgetContext,
 ): ReceiptRecommendation {
@@ -72,7 +71,6 @@ export function applyReceiptRecommendationRules(
     reason: serverReason
       ? `${serverReason} Model assessment: ${recommendation.reason}`
       : recommendation.reason,
-    model: RECEIPT_EXTRACTION_MODEL_ID,
   };
 }
 

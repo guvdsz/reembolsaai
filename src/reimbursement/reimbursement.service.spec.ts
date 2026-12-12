@@ -77,7 +77,6 @@ describe("ReimbursementService", () => {
       recommendation: "APPROVE",
       reason: "The receipt meets the approval criteria.",
       category: "MEALS",
-      model: "test-model",
     });
     budgetService.getReceiptBudgetContext.mockResolvedValue({
       receiptAmountCents: null,
@@ -262,7 +261,6 @@ describe("ReimbursementService", () => {
         recommendation: "REVIEW",
         reason:
           "Possible duplicate of reimbursement existing-reimbursement-id with the same issuer CNPJ, issue date, and total amount. Compare the receipts to verify whether this is a duplicate.",
-        model: "duplicate-check",
       },
     });
     expect(transaction.reimbursementCategory.findUnique).not.toHaveBeenCalled();
@@ -397,7 +395,6 @@ describe("ReimbursementService", () => {
         recommendation: "REJECT",
         reason: "The receipt is not reimbursable",
         category: "MEALS",
-        model: "test-model",
       },
     });
 
@@ -428,7 +425,6 @@ describe("ReimbursementService", () => {
         recommendation: "APPROVE",
         reason: "The receipt meets the approval criteria.",
         category: "MEALS",
-        model: "test-model",
       },
     });
 
