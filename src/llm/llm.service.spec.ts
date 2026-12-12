@@ -41,8 +41,12 @@ vi.mock("ai", () => ({
 describe("LlmService", () => {
   let service: LlmService;
   const prisma = {
+    company: {
+      findUnique: vi.fn(),
+    },
     llmCall: {
       create: vi.fn(),
+      aggregate: vi.fn(),
     },
   };
 
@@ -57,7 +61,13 @@ describe("LlmService", () => {
       },
       usage: undefined,
     });
+    prisma.company.findUnique.mockResolvedValue({
+      aiMonthlyBudgetCents: 100,
+    });
     prisma.llmCall.create.mockResolvedValue({});
+    prisma.llmCall.aggregate.mockResolvedValue({
+      _sum: { costCents: 0 },
+    });
 
     const module: TestingModule = await Test.createTestingModule({
       providers: [
@@ -71,6 +81,93 @@ describe("LlmService", () => {
     }).compile();
 
     service = module.get<LlmService>(LlmService);
+  });
+
+  it("blocks a model call when the company has reached its monthly budget", async () => {
+    prisma.llmCall.aggregate.mockResolvedValue({
+      _sum: { costCents: 100 },
+    });
+
+    await expect(
+      service.recommendReceipt({
+        receiptExtraction: createReceiptExtraction(),
+        budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
+        companyId: "company-id",
+        reimbursementId: "reimbursement-id",
+      }),
+    ).rejects.toMatchObject({
+      code: "ai-monthly-limit",
+      message: "O limite mensal de gastos com IA desta empresa foi atingido.",
+    });
+
+    expect(mocks.generateText).not.toHaveBeenCalled();
+    expect(prisma.llmCall.create).not.toHaveBeenCalled();
+  });
+
+  it("blocks receipt extraction when the company has reached its monthly budget", async () => {
+    prisma.llmCall.aggregate.mockResolvedValue({
+      _sum: { costCents: 100 },
+    });
+
+    await expect(
+      service.extractReceipt({
+        file: {
+          data: Buffer.from("receipt"),
+          mediaType: "image/jpeg",
+          filename: "receipt.jpg",
+        },
+        companyId: "company-id",
+        reimbursementId: "reimbursement-id",
+      }),
+    ).rejects.toMatchObject({ code: "ai-monthly-limit" });
+
+    expect(mocks.generateText).not.toHaveBeenCalled();
+    expect(prisma.llmCall.create).not.toHaveBeenCalled();
+  });
+
+  it("counts usage only from the current UTC month", async () => {
+    await service.recommendReceipt({
+      receiptExtraction: createReceiptExtraction(),
+      budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
+      companyId: "company-id",
+      reimbursementId: "reimbursement-id",
+    });
+
+    const now = new Date();
+    expect(prisma.llmCall.aggregate).toHaveBeenCalledWith({
+      where: {
+        companyId: "company-id",
+        createdAt: {
+          gte: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)),
+          lt: new Date(
+            Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1),
+          ),
+        },
+      },
+      _sum: { costCents: true },
+    });
+  });
+
+  it("records the estimated usage cost rounded up to whole cents", async () => {
+    mocks.generateText.mockResolvedValueOnce({
+      output: {
+        recommendation: "APROVAR",
+        reason: "O comprovante atende aos critérios para aprovação.",
+        category: "REFEICOES",
+      },
+      usage: { inputTokens: 50_000, outputTokens: 50_000 },
+    });
+
+    await service.recommendReceipt({
+      receiptExtraction: createReceiptExtraction(),
+      budgetContext: { receiptAmountCents: 4200, categoryBudgets: [] },
+      companyId: "company-id",
+      reimbursementId: "reimbursement-id",
+    });
+
+    expect(prisma.llmCall.create).toHaveBeenCalledWith({
+      data: expect.objectContaining({ costCents: 5 }),
+    });
   });
 
   it("forces REVISAR when issuer CNPJ is missing and the model approves", async () => {

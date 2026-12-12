@@ -20,8 +20,18 @@ export type CompanyModel = runtime.Types.Result.DefaultSelection<Prisma.$Company
 
 export type AggregateCompany = {
   _count: CompanyCountAggregateOutputType | null
+  _avg: CompanyAvgAggregateOutputType | null
+  _sum: CompanySumAggregateOutputType | null
   _min: CompanyMinAggregateOutputType | null
   _max: CompanyMaxAggregateOutputType | null
+}
+
+export type CompanyAvgAggregateOutputType = {
+  aiMonthlyBudgetCents: number | null
+}
+
+export type CompanySumAggregateOutputType = {
+  aiMonthlyBudgetCents: number | null
 }
 
 export type CompanyMinAggregateOutputType = {
@@ -29,6 +39,7 @@ export type CompanyMinAggregateOutputType = {
   name: string | null
   email: string | null
   deletedAt: Date | null
+  aiMonthlyBudgetCents: number | null
 }
 
 export type CompanyMaxAggregateOutputType = {
@@ -36,6 +47,7 @@ export type CompanyMaxAggregateOutputType = {
   name: string | null
   email: string | null
   deletedAt: Date | null
+  aiMonthlyBudgetCents: number | null
 }
 
 export type CompanyCountAggregateOutputType = {
@@ -43,15 +55,25 @@ export type CompanyCountAggregateOutputType = {
   name: number
   email: number
   deletedAt: number
+  aiMonthlyBudgetCents: number
   _all: number
 }
 
+
+export type CompanyAvgAggregateInputType = {
+  aiMonthlyBudgetCents?: true
+}
+
+export type CompanySumAggregateInputType = {
+  aiMonthlyBudgetCents?: true
+}
 
 export type CompanyMinAggregateInputType = {
   id?: true
   name?: true
   email?: true
   deletedAt?: true
+  aiMonthlyBudgetCents?: true
 }
 
 export type CompanyMaxAggregateInputType = {
@@ -59,6 +81,7 @@ export type CompanyMaxAggregateInputType = {
   name?: true
   email?: true
   deletedAt?: true
+  aiMonthlyBudgetCents?: true
 }
 
 export type CompanyCountAggregateInputType = {
@@ -66,6 +89,7 @@ export type CompanyCountAggregateInputType = {
   name?: true
   email?: true
   deletedAt?: true
+  aiMonthlyBudgetCents?: true
   _all?: true
 }
 
@@ -107,6 +131,18 @@ export type CompanyAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: CompanyAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CompanySumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: CompanyMinAggregateInputType
@@ -137,6 +173,8 @@ export type CompanyGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   _count?: CompanyCountAggregateInputType | true
+  _avg?: CompanyAvgAggregateInputType
+  _sum?: CompanySumAggregateInputType
   _min?: CompanyMinAggregateInputType
   _max?: CompanyMaxAggregateInputType
 }
@@ -146,7 +184,10 @@ export type CompanyGroupByOutputType = {
   name: string
   email: string
   deletedAt: Date | null
+  aiMonthlyBudgetCents: number
   _count: CompanyCountAggregateOutputType | null
+  _avg: CompanyAvgAggregateOutputType | null
+  _sum: CompanySumAggregateOutputType | null
   _min: CompanyMinAggregateOutputType | null
   _max: CompanyMaxAggregateOutputType | null
 }
@@ -174,6 +215,7 @@ export type CompanyWhereInput = {
   name?: Prisma.StringFilter<"Company"> | string
   email?: Prisma.StringFilter<"Company"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Company"> | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFilter<"Company"> | number
   users?: Prisma.UserListRelationFilter
   reimbursements?: Prisma.ReimbursementListRelationFilter
   llmCalls?: Prisma.LlmCallListRelationFilter
@@ -185,6 +227,7 @@ export type CompanyOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  aiMonthlyBudgetCents?: Prisma.SortOrder
   users?: Prisma.UserOrderByRelationAggregateInput
   reimbursements?: Prisma.ReimbursementOrderByRelationAggregateInput
   llmCalls?: Prisma.LlmCallOrderByRelationAggregateInput
@@ -199,6 +242,7 @@ export type CompanyWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.CompanyWhereInput | Prisma.CompanyWhereInput[]
   name?: Prisma.StringFilter<"Company"> | string
   deletedAt?: Prisma.DateTimeNullableFilter<"Company"> | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFilter<"Company"> | number
   users?: Prisma.UserListRelationFilter
   reimbursements?: Prisma.ReimbursementListRelationFilter
   llmCalls?: Prisma.LlmCallListRelationFilter
@@ -210,9 +254,12 @@ export type CompanyOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  aiMonthlyBudgetCents?: Prisma.SortOrder
   _count?: Prisma.CompanyCountOrderByAggregateInput
+  _avg?: Prisma.CompanyAvgOrderByAggregateInput
   _max?: Prisma.CompanyMaxOrderByAggregateInput
   _min?: Prisma.CompanyMinOrderByAggregateInput
+  _sum?: Prisma.CompanySumOrderByAggregateInput
 }
 
 export type CompanyScalarWhereWithAggregatesInput = {
@@ -223,6 +270,7 @@ export type CompanyScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Company"> | string
   email?: Prisma.StringWithAggregatesFilter<"Company"> | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Company"> | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntWithAggregatesFilter<"Company"> | number
 }
 
 export type CompanyCreateInput = {
@@ -230,6 +278,7 @@ export type CompanyCreateInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput
   reimbursements?: Prisma.ReimbursementCreateNestedManyWithoutCompanyInput
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutCompanyInput
@@ -241,6 +290,7 @@ export type CompanyUncheckedCreateInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput
   reimbursements?: Prisma.ReimbursementUncheckedCreateNestedManyWithoutCompanyInput
   llmCalls?: Prisma.LlmCallUncheckedCreateNestedManyWithoutCompanyInput
@@ -252,6 +302,7 @@ export type CompanyUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput
   reimbursements?: Prisma.ReimbursementUpdateManyWithoutCompanyNestedInput
   llmCalls?: Prisma.LlmCallUpdateManyWithoutCompanyNestedInput
@@ -263,6 +314,7 @@ export type CompanyUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput
   reimbursements?: Prisma.ReimbursementUncheckedUpdateManyWithoutCompanyNestedInput
   llmCalls?: Prisma.LlmCallUncheckedUpdateManyWithoutCompanyNestedInput
@@ -274,6 +326,7 @@ export type CompanyCreateManyInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
 }
 
 export type CompanyUpdateManyMutationInput = {
@@ -281,6 +334,7 @@ export type CompanyUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type CompanyUncheckedUpdateManyInput = {
@@ -288,6 +342,7 @@ export type CompanyUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type CompanyScalarRelationFilter = {
@@ -300,6 +355,11 @@ export type CompanyCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  aiMonthlyBudgetCents?: Prisma.SortOrder
+}
+
+export type CompanyAvgOrderByAggregateInput = {
+  aiMonthlyBudgetCents?: Prisma.SortOrder
 }
 
 export type CompanyMaxOrderByAggregateInput = {
@@ -307,6 +367,7 @@ export type CompanyMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  aiMonthlyBudgetCents?: Prisma.SortOrder
 }
 
 export type CompanyMinOrderByAggregateInput = {
@@ -314,6 +375,11 @@ export type CompanyMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+  aiMonthlyBudgetCents?: Prisma.SortOrder
+}
+
+export type CompanySumOrderByAggregateInput = {
+  aiMonthlyBudgetCents?: Prisma.SortOrder
 }
 
 export type CompanyCreateNestedOneWithoutUsersInput = {
@@ -381,6 +447,7 @@ export type CompanyCreateWithoutUsersInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
   reimbursements?: Prisma.ReimbursementCreateNestedManyWithoutCompanyInput
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutCompanyInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCompanyInput
@@ -391,6 +458,7 @@ export type CompanyUncheckedCreateWithoutUsersInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
   reimbursements?: Prisma.ReimbursementUncheckedCreateNestedManyWithoutCompanyInput
   llmCalls?: Prisma.LlmCallUncheckedCreateNestedManyWithoutCompanyInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCompanyInput
@@ -417,6 +485,7 @@ export type CompanyUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
   reimbursements?: Prisma.ReimbursementUpdateManyWithoutCompanyNestedInput
   llmCalls?: Prisma.LlmCallUpdateManyWithoutCompanyNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCompanyNestedInput
@@ -427,6 +496,7 @@ export type CompanyUncheckedUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
   reimbursements?: Prisma.ReimbursementUncheckedUpdateManyWithoutCompanyNestedInput
   llmCalls?: Prisma.LlmCallUncheckedUpdateManyWithoutCompanyNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCompanyNestedInput
@@ -437,6 +507,7 @@ export type CompanyCreateWithoutBudgetsInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput
   reimbursements?: Prisma.ReimbursementCreateNestedManyWithoutCompanyInput
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutCompanyInput
@@ -447,6 +518,7 @@ export type CompanyUncheckedCreateWithoutBudgetsInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput
   reimbursements?: Prisma.ReimbursementUncheckedCreateNestedManyWithoutCompanyInput
   llmCalls?: Prisma.LlmCallUncheckedCreateNestedManyWithoutCompanyInput
@@ -473,6 +545,7 @@ export type CompanyUpdateWithoutBudgetsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput
   reimbursements?: Prisma.ReimbursementUpdateManyWithoutCompanyNestedInput
   llmCalls?: Prisma.LlmCallUpdateManyWithoutCompanyNestedInput
@@ -483,6 +556,7 @@ export type CompanyUncheckedUpdateWithoutBudgetsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput
   reimbursements?: Prisma.ReimbursementUncheckedUpdateManyWithoutCompanyNestedInput
   llmCalls?: Prisma.LlmCallUncheckedUpdateManyWithoutCompanyNestedInput
@@ -493,6 +567,7 @@ export type CompanyCreateWithoutReimbursementsInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput
   llmCalls?: Prisma.LlmCallCreateNestedManyWithoutCompanyInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCompanyInput
@@ -503,6 +578,7 @@ export type CompanyUncheckedCreateWithoutReimbursementsInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput
   llmCalls?: Prisma.LlmCallUncheckedCreateNestedManyWithoutCompanyInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCompanyInput
@@ -529,6 +605,7 @@ export type CompanyUpdateWithoutReimbursementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput
   llmCalls?: Prisma.LlmCallUpdateManyWithoutCompanyNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCompanyNestedInput
@@ -539,6 +616,7 @@ export type CompanyUncheckedUpdateWithoutReimbursementsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput
   llmCalls?: Prisma.LlmCallUncheckedUpdateManyWithoutCompanyNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCompanyNestedInput
@@ -549,6 +627,7 @@ export type CompanyCreateWithoutLlmCallsInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
   users?: Prisma.UserCreateNestedManyWithoutCompanyInput
   reimbursements?: Prisma.ReimbursementCreateNestedManyWithoutCompanyInput
   budgets?: Prisma.BudgetCreateNestedManyWithoutCompanyInput
@@ -559,6 +638,7 @@ export type CompanyUncheckedCreateWithoutLlmCallsInput = {
   name: string
   email: string
   deletedAt?: Date | string | null
+  aiMonthlyBudgetCents?: number
   users?: Prisma.UserUncheckedCreateNestedManyWithoutCompanyInput
   reimbursements?: Prisma.ReimbursementUncheckedCreateNestedManyWithoutCompanyInput
   budgets?: Prisma.BudgetUncheckedCreateNestedManyWithoutCompanyInput
@@ -585,6 +665,7 @@ export type CompanyUpdateWithoutLlmCallsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUpdateManyWithoutCompanyNestedInput
   reimbursements?: Prisma.ReimbursementUpdateManyWithoutCompanyNestedInput
   budgets?: Prisma.BudgetUpdateManyWithoutCompanyNestedInput
@@ -595,6 +676,7 @@ export type CompanyUncheckedUpdateWithoutLlmCallsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  aiMonthlyBudgetCents?: Prisma.IntFieldUpdateOperationsInput | number
   users?: Prisma.UserUncheckedUpdateManyWithoutCompanyNestedInput
   reimbursements?: Prisma.ReimbursementUncheckedUpdateManyWithoutCompanyNestedInput
   budgets?: Prisma.BudgetUncheckedUpdateManyWithoutCompanyNestedInput
@@ -663,6 +745,7 @@ export type CompanySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name?: boolean
   email?: boolean
   deletedAt?: boolean
+  aiMonthlyBudgetCents?: boolean
   users?: boolean | Prisma.Company$usersArgs<ExtArgs>
   reimbursements?: boolean | Prisma.Company$reimbursementsArgs<ExtArgs>
   llmCalls?: boolean | Prisma.Company$llmCallsArgs<ExtArgs>
@@ -675,6 +758,7 @@ export type CompanySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   email?: boolean
   deletedAt?: boolean
+  aiMonthlyBudgetCents?: boolean
 }, ExtArgs["result"]["company"]>
 
 export type CompanySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -682,6 +766,7 @@ export type CompanySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   name?: boolean
   email?: boolean
   deletedAt?: boolean
+  aiMonthlyBudgetCents?: boolean
 }, ExtArgs["result"]["company"]>
 
 export type CompanySelectScalar = {
@@ -689,9 +774,10 @@ export type CompanySelectScalar = {
   name?: boolean
   email?: boolean
   deletedAt?: boolean
+  aiMonthlyBudgetCents?: boolean
 }
 
-export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "deletedAt", ExtArgs["result"]["company"]>
+export type CompanyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "deletedAt" | "aiMonthlyBudgetCents", ExtArgs["result"]["company"]>
 export type CompanyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.Company$usersArgs<ExtArgs>
   reimbursements?: boolean | Prisma.Company$reimbursementsArgs<ExtArgs>
@@ -715,6 +801,7 @@ export type $CompanyPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     name: string
     email: string
     deletedAt: Date | null
+    aiMonthlyBudgetCents: number
   }, ExtArgs["result"]["company"]>
   composites: {}
 }
@@ -1146,6 +1233,7 @@ export interface CompanyFieldRefs {
   readonly name: Prisma.FieldRef<"Company", 'String'>
   readonly email: Prisma.FieldRef<"Company", 'String'>
   readonly deletedAt: Prisma.FieldRef<"Company", 'DateTime'>
+  readonly aiMonthlyBudgetCents: Prisma.FieldRef<"Company", 'Int'>
 }
     
 

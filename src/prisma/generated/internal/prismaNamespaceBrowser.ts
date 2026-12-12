@@ -94,7 +94,8 @@ export const CompanyScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
-  deletedAt: 'deletedAt'
+  deletedAt: 'deletedAt',
+  aiMonthlyBudgetCents: 'aiMonthlyBudgetCents'
 } as const
 
 export type CompanyScalarFieldEnum = (typeof CompanyScalarFieldEnum)[keyof typeof CompanyScalarFieldEnum]
@@ -171,6 +172,7 @@ export const LlmCallScalarFieldEnum = {
   type: 'type',
   inputTokens: 'inputTokens',
   outputTokens: 'outputTokens',
+  costCents: 'costCents',
   durationMs: 'durationMs',
   success: 'success',
   createdAt: 'createdAt'

@@ -9,6 +9,7 @@ import { type ReceiptExtraction } from "./dto/receipt-extraction.dto.js";
 import type { ExtractReceiptInput } from "./interfaces/extract-receipt-input.interface.js";
 import type { ReceiptBudgetContext } from "./interfaces/receipt-budget-context.interface.js";
 import type { RecordLlmCallInput } from "./interfaces/record-llm-call-input.interface.js";
+import { calculateLlmCallCostCents } from "./llm-cost.js";
 import { applyReceiptRecommendationRules } from "./receipt-recommendation-rules.js";
 import {
   generateReceiptExtraction,
@@ -39,6 +40,8 @@ export class LlmService {
     companyId,
     reimbursementId,
   }: ExtractReceiptInput): Promise<ReceiptExtraction> {
+    await this.assertCompanyAiBudget(companyId);
+
     const startedAt = performance.now();
     let usage: LanguageModelUsage | undefined;
     let success = false;
@@ -57,20 +60,18 @@ export class LlmService {
       throw new Problem(
         "ai-failure",
         "A IA não conseguiu processar o comprovante de despesa.",
-        reimbursementId ? { expense_id: reimbursementId } : {},
+        { expense_id: reimbursementId },
       );
     } finally {
-      if (companyId && reimbursementId) {
-        await this.recordLlmCall({
-          companyId,
-          reimbursementId,
-          type: LlmCallType.EXTRACAO,
-          durationMs: Math.round(performance.now() - startedAt),
-          success,
-          inputTokens: usage?.inputTokens,
-          outputTokens: usage?.outputTokens,
-        });
-      }
+      await this.recordLlmCall({
+        companyId,
+        reimbursementId,
+        type: LlmCallType.EXTRACAO,
+        durationMs: Math.round(performance.now() - startedAt),
+        success,
+        inputTokens: usage?.inputTokens,
+        outputTokens: usage?.outputTokens,
+      });
     }
   }
 
@@ -85,6 +86,8 @@ export class LlmService {
     companyId: string;
     reimbursementId: string;
   }): Promise<ReceiptRecommendation> {
+    await this.assertCompanyAiBudget(companyId);
+
     const startedAt = performance.now();
     let usage: LanguageModelUsage | undefined;
     let success = false;
@@ -129,29 +132,57 @@ export class LlmService {
     }
   }
 
-  /**
-   * Stores the metrics of one model call. It never throws: losing a metrics
-   * row must not fail the request that made the call.
-   */
+  /** Stores call usage so it can be included in the monthly company budget. */
   async recordLlmCall(input: RecordLlmCallInput): Promise<void> {
-    try {
-      await this.prisma.llmCall.create({
-        data: {
-          companyId: input.companyId,
-          reimbursementId: input.reimbursementId,
-          type: input.type,
-          durationMs: input.durationMs,
-          success: input.success,
-          inputTokens: input.inputTokens ?? null,
-          outputTokens: input.outputTokens ?? null,
+    await this.prisma.llmCall.create({
+      data: {
+        companyId: input.companyId,
+        reimbursementId: input.reimbursementId,
+        type: input.type,
+        durationMs: input.durationMs,
+        success: input.success,
+        inputTokens: input.inputTokens ?? null,
+        outputTokens: input.outputTokens ?? null,
+        costCents: calculateLlmCallCostCents(
+          input.inputTokens,
+          input.outputTokens,
+        ),
+      },
+    });
+  }
+
+  private async assertCompanyAiBudget(companyId: string): Promise<void> {
+    const now = new Date();
+    const monthStart = new Date(
+      Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1),
+    );
+    const nextMonthStart = new Date(
+      Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1),
+    );
+
+    const [company, usage] = await Promise.all([
+      this.prisma.company.findUnique({
+        where: { id: companyId },
+        select: { aiMonthlyBudgetCents: true },
+      }),
+      this.prisma.llmCall.aggregate({
+        where: {
+          companyId,
+          createdAt: { gte: monthStart, lt: nextMonthStart },
         },
-      });
-    } catch (error) {
-      const callType =
-        input.type === LlmCallType.EXTRACAO ? "extração" : "decisão";
-      this.logger.error(
-        `Não foi possível registrar a chamada de ${callType} do reembolso ${input.reimbursementId}.`,
-        error instanceof Error ? error.stack : String(error),
+        _sum: { costCents: true },
+      }),
+    ]);
+
+    if (!company) {
+      throw new Problem("not-found", "Empresa não encontrada.");
+    }
+
+    const spentCents = usage._sum.costCents ?? 0;
+    if (spentCents >= company.aiMonthlyBudgetCents) {
+      throw new Problem(
+        "ai-monthly-limit",
+        "O limite mensal de gastos com IA desta empresa foi atingido.",
       );
     }
   }

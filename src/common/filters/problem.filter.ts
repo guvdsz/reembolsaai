@@ -22,6 +22,7 @@ const CODES = {
   "missing-fields": [422, "Campos obrigatórios ausentes"],
   "too-many-requests": [429, "Muitas solicitações"],
   "ai-daily-limit": [429, "Limite diário de IA atingido"],
+  "ai-monthly-limit": [429, "Limite mensal de IA atingido"],
   "ai-failure": [502, "Falha no processamento por IA"],
   internal: [500, "Erro interno"],
 } as const;

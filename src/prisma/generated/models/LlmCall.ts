@@ -29,12 +29,14 @@ export type AggregateLlmCall = {
 export type LlmCallAvgAggregateOutputType = {
   inputTokens: number | null
   outputTokens: number | null
+  costCents: number | null
   durationMs: number | null
 }
 
 export type LlmCallSumAggregateOutputType = {
   inputTokens: number | null
   outputTokens: number | null
+  costCents: number | null
   durationMs: number | null
 }
 
@@ -45,6 +47,7 @@ export type LlmCallMinAggregateOutputType = {
   type: $Enums.LlmCallType | null
   inputTokens: number | null
   outputTokens: number | null
+  costCents: number | null
   durationMs: number | null
   success: boolean | null
   createdAt: Date | null
@@ -57,6 +60,7 @@ export type LlmCallMaxAggregateOutputType = {
   type: $Enums.LlmCallType | null
   inputTokens: number | null
   outputTokens: number | null
+  costCents: number | null
   durationMs: number | null
   success: boolean | null
   createdAt: Date | null
@@ -69,6 +73,7 @@ export type LlmCallCountAggregateOutputType = {
   type: number
   inputTokens: number
   outputTokens: number
+  costCents: number
   durationMs: number
   success: number
   createdAt: number
@@ -79,12 +84,14 @@ export type LlmCallCountAggregateOutputType = {
 export type LlmCallAvgAggregateInputType = {
   inputTokens?: true
   outputTokens?: true
+  costCents?: true
   durationMs?: true
 }
 
 export type LlmCallSumAggregateInputType = {
   inputTokens?: true
   outputTokens?: true
+  costCents?: true
   durationMs?: true
 }
 
@@ -95,6 +102,7 @@ export type LlmCallMinAggregateInputType = {
   type?: true
   inputTokens?: true
   outputTokens?: true
+  costCents?: true
   durationMs?: true
   success?: true
   createdAt?: true
@@ -107,6 +115,7 @@ export type LlmCallMaxAggregateInputType = {
   type?: true
   inputTokens?: true
   outputTokens?: true
+  costCents?: true
   durationMs?: true
   success?: true
   createdAt?: true
@@ -119,6 +128,7 @@ export type LlmCallCountAggregateInputType = {
   type?: true
   inputTokens?: true
   outputTokens?: true
+  costCents?: true
   durationMs?: true
   success?: true
   createdAt?: true
@@ -218,6 +228,7 @@ export type LlmCallGroupByOutputType = {
   type: $Enums.LlmCallType
   inputTokens: number | null
   outputTokens: number | null
+  costCents: number
   durationMs: number
   success: boolean
   createdAt: Date
@@ -253,6 +264,7 @@ export type LlmCallWhereInput = {
   type?: Prisma.EnumLlmCallTypeFilter<"LlmCall"> | $Enums.LlmCallType
   inputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null
   outputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null
+  costCents?: Prisma.IntFilter<"LlmCall"> | number
   durationMs?: Prisma.IntFilter<"LlmCall"> | number
   success?: Prisma.BoolFilter<"LlmCall"> | boolean
   createdAt?: Prisma.DateTimeFilter<"LlmCall"> | Date | string
@@ -267,6 +279,7 @@ export type LlmCallOrderByWithRelationInput = {
   type?: Prisma.SortOrder
   inputTokens?: Prisma.SortOrderInput | Prisma.SortOrder
   outputTokens?: Prisma.SortOrderInput | Prisma.SortOrder
+  costCents?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   success?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -284,6 +297,7 @@ export type LlmCallWhereUniqueInput = Prisma.AtLeast<{
   type?: Prisma.EnumLlmCallTypeFilter<"LlmCall"> | $Enums.LlmCallType
   inputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null
   outputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null
+  costCents?: Prisma.IntFilter<"LlmCall"> | number
   durationMs?: Prisma.IntFilter<"LlmCall"> | number
   success?: Prisma.BoolFilter<"LlmCall"> | boolean
   createdAt?: Prisma.DateTimeFilter<"LlmCall"> | Date | string
@@ -298,6 +312,7 @@ export type LlmCallOrderByWithAggregationInput = {
   type?: Prisma.SortOrder
   inputTokens?: Prisma.SortOrderInput | Prisma.SortOrder
   outputTokens?: Prisma.SortOrderInput | Prisma.SortOrder
+  costCents?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   success?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -318,6 +333,7 @@ export type LlmCallScalarWhereWithAggregatesInput = {
   type?: Prisma.EnumLlmCallTypeWithAggregatesFilter<"LlmCall"> | $Enums.LlmCallType
   inputTokens?: Prisma.IntNullableWithAggregatesFilter<"LlmCall"> | number | null
   outputTokens?: Prisma.IntNullableWithAggregatesFilter<"LlmCall"> | number | null
+  costCents?: Prisma.IntWithAggregatesFilter<"LlmCall"> | number
   durationMs?: Prisma.IntWithAggregatesFilter<"LlmCall"> | number
   success?: Prisma.BoolWithAggregatesFilter<"LlmCall"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LlmCall"> | Date | string
@@ -328,6 +344,7 @@ export type LlmCallCreateInput = {
   type: $Enums.LlmCallType
   inputTokens?: number | null
   outputTokens?: number | null
+  costCents?: number
   durationMs: number
   success: boolean
   createdAt?: Date | string
@@ -342,6 +359,7 @@ export type LlmCallUncheckedCreateInput = {
   type: $Enums.LlmCallType
   inputTokens?: number | null
   outputTokens?: number | null
+  costCents?: number
   durationMs: number
   success: boolean
   createdAt?: Date | string
@@ -352,6 +370,7 @@ export type LlmCallUpdateInput = {
   type?: Prisma.EnumLlmCallTypeFieldUpdateOperationsInput | $Enums.LlmCallType
   inputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   outputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costCents?: Prisma.IntFieldUpdateOperationsInput | number
   durationMs?: Prisma.IntFieldUpdateOperationsInput | number
   success?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -366,6 +385,7 @@ export type LlmCallUncheckedUpdateInput = {
   type?: Prisma.EnumLlmCallTypeFieldUpdateOperationsInput | $Enums.LlmCallType
   inputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   outputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costCents?: Prisma.IntFieldUpdateOperationsInput | number
   durationMs?: Prisma.IntFieldUpdateOperationsInput | number
   success?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -378,6 +398,7 @@ export type LlmCallCreateManyInput = {
   type: $Enums.LlmCallType
   inputTokens?: number | null
   outputTokens?: number | null
+  costCents?: number
   durationMs: number
   success: boolean
   createdAt?: Date | string
@@ -388,6 +409,7 @@ export type LlmCallUpdateManyMutationInput = {
   type?: Prisma.EnumLlmCallTypeFieldUpdateOperationsInput | $Enums.LlmCallType
   inputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   outputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costCents?: Prisma.IntFieldUpdateOperationsInput | number
   durationMs?: Prisma.IntFieldUpdateOperationsInput | number
   success?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -400,6 +422,7 @@ export type LlmCallUncheckedUpdateManyInput = {
   type?: Prisma.EnumLlmCallTypeFieldUpdateOperationsInput | $Enums.LlmCallType
   inputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   outputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costCents?: Prisma.IntFieldUpdateOperationsInput | number
   durationMs?: Prisma.IntFieldUpdateOperationsInput | number
   success?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -422,6 +445,7 @@ export type LlmCallCountOrderByAggregateInput = {
   type?: Prisma.SortOrder
   inputTokens?: Prisma.SortOrder
   outputTokens?: Prisma.SortOrder
+  costCents?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   success?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -430,6 +454,7 @@ export type LlmCallCountOrderByAggregateInput = {
 export type LlmCallAvgOrderByAggregateInput = {
   inputTokens?: Prisma.SortOrder
   outputTokens?: Prisma.SortOrder
+  costCents?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
 }
 
@@ -440,6 +465,7 @@ export type LlmCallMaxOrderByAggregateInput = {
   type?: Prisma.SortOrder
   inputTokens?: Prisma.SortOrder
   outputTokens?: Prisma.SortOrder
+  costCents?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   success?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -452,6 +478,7 @@ export type LlmCallMinOrderByAggregateInput = {
   type?: Prisma.SortOrder
   inputTokens?: Prisma.SortOrder
   outputTokens?: Prisma.SortOrder
+  costCents?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
   success?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -460,6 +487,7 @@ export type LlmCallMinOrderByAggregateInput = {
 export type LlmCallSumOrderByAggregateInput = {
   inputTokens?: Prisma.SortOrder
   outputTokens?: Prisma.SortOrder
+  costCents?: Prisma.SortOrder
   durationMs?: Prisma.SortOrder
 }
 
@@ -556,6 +584,7 @@ export type LlmCallCreateWithoutCompanyInput = {
   type: $Enums.LlmCallType
   inputTokens?: number | null
   outputTokens?: number | null
+  costCents?: number
   durationMs: number
   success: boolean
   createdAt?: Date | string
@@ -568,6 +597,7 @@ export type LlmCallUncheckedCreateWithoutCompanyInput = {
   type: $Enums.LlmCallType
   inputTokens?: number | null
   outputTokens?: number | null
+  costCents?: number
   durationMs: number
   success: boolean
   createdAt?: Date | string
@@ -609,6 +639,7 @@ export type LlmCallScalarWhereInput = {
   type?: Prisma.EnumLlmCallTypeFilter<"LlmCall"> | $Enums.LlmCallType
   inputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null
   outputTokens?: Prisma.IntNullableFilter<"LlmCall"> | number | null
+  costCents?: Prisma.IntFilter<"LlmCall"> | number
   durationMs?: Prisma.IntFilter<"LlmCall"> | number
   success?: Prisma.BoolFilter<"LlmCall"> | boolean
   createdAt?: Prisma.DateTimeFilter<"LlmCall"> | Date | string
@@ -619,6 +650,7 @@ export type LlmCallCreateWithoutReimbursementInput = {
   type: $Enums.LlmCallType
   inputTokens?: number | null
   outputTokens?: number | null
+  costCents?: number
   durationMs: number
   success: boolean
   createdAt?: Date | string
@@ -631,6 +663,7 @@ export type LlmCallUncheckedCreateWithoutReimbursementInput = {
   type: $Enums.LlmCallType
   inputTokens?: number | null
   outputTokens?: number | null
+  costCents?: number
   durationMs: number
   success: boolean
   createdAt?: Date | string
@@ -668,6 +701,7 @@ export type LlmCallCreateManyCompanyInput = {
   type: $Enums.LlmCallType
   inputTokens?: number | null
   outputTokens?: number | null
+  costCents?: number
   durationMs: number
   success: boolean
   createdAt?: Date | string
@@ -678,6 +712,7 @@ export type LlmCallUpdateWithoutCompanyInput = {
   type?: Prisma.EnumLlmCallTypeFieldUpdateOperationsInput | $Enums.LlmCallType
   inputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   outputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costCents?: Prisma.IntFieldUpdateOperationsInput | number
   durationMs?: Prisma.IntFieldUpdateOperationsInput | number
   success?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -690,6 +725,7 @@ export type LlmCallUncheckedUpdateWithoutCompanyInput = {
   type?: Prisma.EnumLlmCallTypeFieldUpdateOperationsInput | $Enums.LlmCallType
   inputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   outputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costCents?: Prisma.IntFieldUpdateOperationsInput | number
   durationMs?: Prisma.IntFieldUpdateOperationsInput | number
   success?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -701,6 +737,7 @@ export type LlmCallUncheckedUpdateManyWithoutCompanyInput = {
   type?: Prisma.EnumLlmCallTypeFieldUpdateOperationsInput | $Enums.LlmCallType
   inputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   outputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costCents?: Prisma.IntFieldUpdateOperationsInput | number
   durationMs?: Prisma.IntFieldUpdateOperationsInput | number
   success?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -712,6 +749,7 @@ export type LlmCallCreateManyReimbursementInput = {
   type: $Enums.LlmCallType
   inputTokens?: number | null
   outputTokens?: number | null
+  costCents?: number
   durationMs: number
   success: boolean
   createdAt?: Date | string
@@ -722,6 +760,7 @@ export type LlmCallUpdateWithoutReimbursementInput = {
   type?: Prisma.EnumLlmCallTypeFieldUpdateOperationsInput | $Enums.LlmCallType
   inputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   outputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costCents?: Prisma.IntFieldUpdateOperationsInput | number
   durationMs?: Prisma.IntFieldUpdateOperationsInput | number
   success?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -734,6 +773,7 @@ export type LlmCallUncheckedUpdateWithoutReimbursementInput = {
   type?: Prisma.EnumLlmCallTypeFieldUpdateOperationsInput | $Enums.LlmCallType
   inputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   outputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costCents?: Prisma.IntFieldUpdateOperationsInput | number
   durationMs?: Prisma.IntFieldUpdateOperationsInput | number
   success?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -745,6 +785,7 @@ export type LlmCallUncheckedUpdateManyWithoutReimbursementInput = {
   type?: Prisma.EnumLlmCallTypeFieldUpdateOperationsInput | $Enums.LlmCallType
   inputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   outputTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costCents?: Prisma.IntFieldUpdateOperationsInput | number
   durationMs?: Prisma.IntFieldUpdateOperationsInput | number
   success?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -759,6 +800,7 @@ export type LlmCallSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   type?: boolean
   inputTokens?: boolean
   outputTokens?: boolean
+  costCents?: boolean
   durationMs?: boolean
   success?: boolean
   createdAt?: boolean
@@ -773,6 +815,7 @@ export type LlmCallSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   type?: boolean
   inputTokens?: boolean
   outputTokens?: boolean
+  costCents?: boolean
   durationMs?: boolean
   success?: boolean
   createdAt?: boolean
@@ -787,6 +830,7 @@ export type LlmCallSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   type?: boolean
   inputTokens?: boolean
   outputTokens?: boolean
+  costCents?: boolean
   durationMs?: boolean
   success?: boolean
   createdAt?: boolean
@@ -801,12 +845,13 @@ export type LlmCallSelectScalar = {
   type?: boolean
   inputTokens?: boolean
   outputTokens?: boolean
+  costCents?: boolean
   durationMs?: boolean
   success?: boolean
   createdAt?: boolean
 }
 
-export type LlmCallOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "reimbursementId" | "type" | "inputTokens" | "outputTokens" | "durationMs" | "success" | "createdAt", ExtArgs["result"]["llmCall"]>
+export type LlmCallOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "companyId" | "reimbursementId" | "type" | "inputTokens" | "outputTokens" | "costCents" | "durationMs" | "success" | "createdAt", ExtArgs["result"]["llmCall"]>
 export type LlmCallInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   company?: boolean | Prisma.CompanyDefaultArgs<ExtArgs>
   reimbursement?: boolean | Prisma.ReimbursementDefaultArgs<ExtArgs>
@@ -833,6 +878,7 @@ export type $LlmCallPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     type: $Enums.LlmCallType
     inputTokens: number | null
     outputTokens: number | null
+    costCents: number
     durationMs: number
     success: boolean
     createdAt: Date
@@ -1267,6 +1313,7 @@ export interface LlmCallFieldRefs {
   readonly type: Prisma.FieldRef<"LlmCall", 'LlmCallType'>
   readonly inputTokens: Prisma.FieldRef<"LlmCall", 'Int'>
   readonly outputTokens: Prisma.FieldRef<"LlmCall", 'Int'>
+  readonly costCents: Prisma.FieldRef<"LlmCall", 'Int'>
   readonly durationMs: Prisma.FieldRef<"LlmCall", 'Int'>
   readonly success: Prisma.FieldRef<"LlmCall", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"LlmCall", 'DateTime'>
