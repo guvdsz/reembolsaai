@@ -1,4 +1,8 @@
 import { Test, TestingModule } from "@nestjs/testing";
+import { Reflector } from "@nestjs/core";
+import { Roles } from "../common/decorators/roles.decorator.js";
+import { IS_PUBLIC_KEY } from "../common/decorators/public.decorator.js";
+import { Role } from "../prisma/generated/enums.js";
 import { AuthController } from "./auth.controller.js";
 import { AuthService } from "./auth.service.js";
 
@@ -31,5 +35,16 @@ describe("AuthController", () => {
 
     await expect(controller.me("user-id")).resolves.toEqual(profile);
     expect(me).toHaveBeenCalledWith("user-id");
+  });
+
+  it("allows only managers to register users", () => {
+    const reflector = new Reflector();
+    const registerHandler = Object.getOwnPropertyDescriptor(
+      AuthController.prototype,
+      "register",
+    )?.value;
+
+    expect(reflector.get(Roles, registerHandler)).toEqual([Role.MANAGER]);
+    expect(reflector.get(IS_PUBLIC_KEY, registerHandler)).not.toBe(true);
   });
 });

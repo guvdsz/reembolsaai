@@ -1,6 +1,8 @@
 import { Body, Controller, Get, HttpCode, Post } from "@nestjs/common";
 import { Public } from "../common/decorators/public.decorator.js";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
+import { Roles } from "../common/decorators/roles.decorator.js";
+import { Role } from "../prisma/generated/enums.js";
 import { AuthService } from "./auth.service.js";
 import { loginDtoSchema, type LoginDto } from "./dto/login.dto.js";
 import { registerDtoSchema, type RegisterDto } from "./dto/register.dto.js";
@@ -16,7 +18,7 @@ export class AuthController {
     return this.auth.login(dto.email, dto.password);
   }
 
-  @Public()
+  @Roles([Role.MANAGER])
   @Post("register")
   register(@Body({ schema: registerDtoSchema }) dto: RegisterDto) {
     return this.auth.register(dto.email, dto.password, dto.name, dto.companyId);
