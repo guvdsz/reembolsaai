@@ -9,6 +9,14 @@ import {
   UseInterceptors,
 } from "@nestjs/common";
 import { FileInterceptor } from "@nestjs/platform-express";
+import {
+  ApiBody,
+  ApiConsumes,
+  ApiCreatedResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiTags,
+} from "@nestjs/swagger";
 import { CurrentUser } from "../common/decorators/current-user.decorator.js";
 import { Roles } from "../common/decorators/roles.decorator.js";
 import { Role } from "../prisma/generated/enums.js";
@@ -22,13 +30,20 @@ import {
   type GetReimbursementsQuery,
 } from "./dto/get-reimbursements.dto.js";
 import {
+  processedReimbursementSchema,
+  reimbursementListSchema,
+} from "./dto/reimbursement-response.openapi.js";
+import {
   RECEIPT_FILE_MAX_BYTES,
   receiptFilePipe,
 } from "./pipes/receipt-file.pipe.js";
-import { ReimbursementService } from "./reimbursement.service.js";
-import { Reimbursement } from "../prisma/generated/client.js";
+import {
+  ReimbursementService,
+  type ReimbursementWithRecommendation,
+} from "./reimbursement.service.js";
 import { createHash } from "crypto";
 
+@ApiTags("Reembolsos")
 @Controller("reimbursements")
 export class ReimbursementController {
   constructor(
@@ -36,6 +51,11 @@ export class ReimbursementController {
     private readonly reimbursementService: ReimbursementService,
   ) {}
 
+  @ApiOperation({
+    summary:
+      "Lista os reembolsos com a recomendação mais recente da IA e o motivo.",
+  })
+  @ApiOkResponse({ schema: reimbursementListSchema })
   @Get()
   getReimbursements(
     @CurrentUser("id") userId: string,
@@ -49,6 +69,19 @@ export class ReimbursementController {
     });
   }
 
+  @ApiOperation({
+    summary:
+      "Envia um comprovante e devolve o reembolso com a recomendação da IA e o motivo.",
+  })
+  @ApiConsumes("multipart/form-data")
+  @ApiBody({
+    schema: {
+      type: "object",
+      required: ["file"],
+      properties: { file: { type: "string", format: "binary" } },
+    },
+  })
+  @ApiCreatedResponse({ schema: processedReimbursementSchema })
   @Roles([Role.FUNCIONARIO])
   @Post()
   @UseInterceptors(
@@ -59,7 +92,7 @@ export class ReimbursementController {
   async createReimbursement(
     @UploadedFile(receiptFilePipe) file: Express.Multer.File,
     @CurrentUser("id") employeeId: string,
-  ): Promise<Reimbursement> {
+  ): Promise<ReimbursementWithRecommendation> {
     const sha256 = createHash("sha256").update(file.buffer).digest("hex");
 
     await this.reimbursementService.ensureReceiptIsNotDuplicate(
@@ -82,6 +115,10 @@ export class ReimbursementController {
     });
   }
 
+  @ApiOperation({
+    summary: "Reprocessa um comprovante cujo processamento falhou.",
+  })
+  @ApiCreatedResponse({ schema: processedReimbursementSchema })
   @Roles([Role.FUNCIONARIO])
   @Post(":reimbursementId/reprocess")
   async reprocessReimbursement(
@@ -107,6 +144,7 @@ export class ReimbursementController {
     });
   }
 
+  @ApiOperation({ summary: "Registra a decisão final do gestor." })
   @Roles([Role.GERENTE])
   @Post(":reimbursementId/decision")
   createDecision(

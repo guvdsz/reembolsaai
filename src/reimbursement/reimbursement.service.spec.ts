@@ -384,7 +384,7 @@ describe("ReimbursementService", () => {
   );
 
   it("marks the reimbursement processed and sends it for approval", async () => {
-    await service.applyReceiptAnalysis({
+    const result = await service.applyReceiptAnalysis({
       reimbursementId: "reimbursement-id",
       receiptExtraction: {
         totals: { total: null },
@@ -410,6 +410,10 @@ describe("ReimbursementService", () => {
     expect(transaction.reimbursementCategory.findUnique).toHaveBeenCalledWith({
       where: { code: "REFEICOES" },
       select: { id: true },
+    });
+    expect(result).toMatchObject({
+      recommendation: "REJEITAR",
+      reason: "The receipt is not reimbursable",
     });
   });
 
@@ -500,7 +504,22 @@ describe("ReimbursementService", () => {
         employeeId: "employee-id",
         status: ReimbursementStatus.PENDENTE_DE_APROVACAO,
         decision: { id: "decision-id" },
-        proposals: [{ id: "proposal-id" }],
+        proposals: [
+          {
+            id: "proposal-id",
+            recommendation: "REVISAR",
+            reason: "Possible duplicate",
+            createdAt: new Date("2026-12-12T12:00:00Z"),
+          },
+        ],
+      },
+      {
+        id: "unprocessed-id",
+        companyId: "company-id",
+        employeeId: "employee-id",
+        status: ReimbursementStatus.ERRO_DE_EXTRACAO,
+        decision: null,
+        proposals: [],
       },
     ]);
     prisma.reimbursement.count.mockResolvedValue(1);
@@ -522,8 +541,22 @@ describe("ReimbursementService", () => {
       items: [
         {
           id: "reimbursement-id",
+          recommendation: "REVISAR",
+          reason: "Possible duplicate",
           decisions: [{ id: "decision-id" }],
-          proposals: [{ id: "proposal-id" }],
+          proposals: [
+            {
+              id: "proposal-id",
+              recommendation: "REVISAR",
+              reason: "Possible duplicate",
+            },
+          ],
+        },
+        {
+          id: "unprocessed-id",
+          recommendation: null,
+          reason: null,
+          proposals: [],
         },
       ],
       total: 1,

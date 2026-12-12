@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { randomBytes } from "node:crypto";
 import * as argon2 from "argon2";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, Role } from "../src/prisma/generated/client.js";
@@ -21,6 +22,10 @@ const categories = [
 ] as const;
 
 const seedPassword = "Seed123!";
+
+const configuredSystemPassword = process.env.SEED_SYSTEM_PASSWORD?.trim();
+const systemPassword =
+  configuredSystemPassword || randomBytes(18).toString("base64url");
 
 const companies = [
   {
@@ -77,7 +82,8 @@ try {
     });
   }
 
-  const passwordHash = await argon2.hash(seedPassword);
+  const developmentPasswordHash = await argon2.hash(seedPassword);
+  const systemPasswordHash = await argon2.hash(systemPassword);
 
   for (const companySeed of companies) {
     const company = await prisma.company.upsert({
@@ -90,6 +96,10 @@ try {
     });
 
     for (const userSeed of companySeed.users) {
+      const passwordHash =
+        userSeed.role === Role.ADMINISTRADOR
+          ? systemPasswordHash
+          : developmentPasswordHash;
       await prisma.user.upsert({
         where: { email: userSeed.email },
         update: {
@@ -108,6 +118,12 @@ try {
         },
       });
     }
+  }
+
+  if (!configuredSystemPassword) {
+    console.log(
+      `Generated password for system@reembolsaai.test: ${systemPassword}`,
+    );
   }
 } finally {
   await prisma.$disconnect();
