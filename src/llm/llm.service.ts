@@ -74,7 +74,7 @@ export class LlmService {
       throw new Problem(
         "ai-failure",
         "A IA não conseguiu processar o comprovante de despesa.",
-        { expense_id: reimbursementId },
+        { reimbursement_id: reimbursementId },
       );
     } finally {
       await this.recordLlmCall({
@@ -132,7 +132,7 @@ export class LlmService {
       throw new Problem(
         "ai-failure",
         "A IA não conseguiu recomendar uma decisão para o reembolso.",
-        { expense_id: reimbursementId },
+        { reimbursement_id: reimbursementId },
       );
     } finally {
       await this.recordLlmCall({
