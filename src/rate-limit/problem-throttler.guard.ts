@@ -4,7 +4,6 @@ import { Problem } from "../common/filters/problem.filter.js";
 
 @Injectable()
 export class ProblemThrottlerGuard extends ThrottlerGuard {
-  // Authenticated requests are counted per user; the rest, per client IP.
   protected override getTracker(request: Record<string, any>): Promise<string> {
     const userId: unknown = request.user?.id;
     return typeof userId === "string"
